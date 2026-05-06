@@ -2,6 +2,13 @@ import AppKit
 import Foundation
 import os
 
+extension Notification.Name {
+    /// Posted from `AppDelegate.applicationDidFinishLaunching` so the SwiftUI
+    /// App layer can start the mode coordinator regardless of whether the
+    /// user has clicked the menubar icon yet.
+    static let eyeGuardDidFinishLaunching = Notification.Name("eyeguard.didFinishLaunching")
+}
+
 /// Application delegate handling system-level setup.
 ///
 /// Responsibilities:
@@ -39,6 +46,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @unchecked Sendable {
         startMonitoring()
         setupNotifications()
         scheduleMidnightReport()
+
+        // Kick the AppModeCoordinator on launch. `MenuBarExtra`'s label
+        // doesn't reliably deliver SwiftUI lifecycle (.task/.onAppear),
+        // so without this the notch panel only spawned after the user
+        // first clicked the menubar icon. Posting a notification keeps
+        // the App-level scheduler ownership (@State) intact.
+        NotificationCenter.default.post(name: .eyeGuardDidFinishLaunching, object: nil)
 
         // Log launch time (v1.9)
         let launchDuration = Date.now.timeIntervalSince(launchStartTime)

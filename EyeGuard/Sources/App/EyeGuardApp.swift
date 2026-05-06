@@ -26,45 +26,36 @@ private enum I18nBootstrap {
 ///
 /// Phase 3: presentation layer is chosen by ModeManager — either the
 /// floating Apu mascot (default) or the Dynamic Notch overlay.
-@main
-struct EyeGuardApp: App {
-    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+/// Holds the app-wide scheduler + mode coordinator. Created lazily on first
+/// access (from `EyeGuardApp.init()`). AppDelegate posts
+/// `.eyeGuardDidFinishLaunching` once `applicationDidFinishLaunching` runs;
+/// this bootstrap registers an observer at App-init time so the coordinator
+/// starts even when MenuBarExtra's SwiftUI lifecycle hooks (`.task` /
+/// `.onAppear`) don't fire on a clean launch (which they often don't until
+/// the user clicks the menubar icon).
+@MainActor
+final class AppBootstrap {
+    static let shared = AppBootstrap()
 
-    @State private var scheduler = BreakScheduler()
+    let scheduler = BreakScheduler()
+    private(set) var coordinator: AppModeCoordinator?
+    private var started = false
+    private var observer: NSObjectProtocol?
 
-    /// Whether the mode coordinator has been started.
-    @State private var coordinatorStarted = false
-
-    /// Retained reference to the mode coordinator for the app lifetime.
-    @State private var coordinator: AppModeCoordinator?
-
-    init() {
-        // Force the bootstrap side effect before SwiftUI resolves any
-        // localized resources. Keep this as the very first line of init().
-        _ = I18nBootstrap.didInject
-    }
-
-    var body: some Scene {
-        MenuBarExtra {
-            MenuBarView(scheduler: scheduler)
-                .onAppear {
-                    ReportDataProvider.shared.register(scheduler: scheduler)
-                    startCoordinatorIfNeeded()
-                }
-        } label: {
-            MenuBarLabel(scheduler: scheduler)
-                .task {
-                    startCoordinatorIfNeeded()
-                }
+    private init() {
+        observer = NotificationCenter.default.addObserver(
+            forName: .eyeGuardDidFinishLaunching,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.startIfNeeded() }
         }
-        .menuBarExtraStyle(.window)
     }
 
-    /// Start the AppModeCoordinator once, wiring ModeManager ↔ modules.
-    @MainActor
-    private func startCoordinatorIfNeeded() {
-        guard !coordinatorStarted else { return }
-        coordinatorStarted = true
+    func startIfNeeded() {
+        guard !started else { return }
+        started = true
+        ReportDataProvider.shared.register(scheduler: scheduler)
         let c = AppModeCoordinator(
             modeManager: ModeManager.shared,
             scheduler: scheduler
@@ -73,26 +64,44 @@ struct EyeGuardApp: App {
         coordinator = c
         Log.app.info("AppModeCoordinator started (mode=\(ModeManager.shared.currentMode.rawValue)).")
 
-        // Wire the cross-mode exercise presenter exactly once. Both the Apu
-        // mascot path and the Notch/Tier 2 paths now route exercise launches
-        // through here, so the observer must be registered regardless of
-        // current mode (B4 fix).
         ExercisePresenter.shared.configure(scheduler: scheduler)
         ExercisePresenter.shared.observeStartFromBreak()
 
-        // DEBUG_UI_STATE hook (no-op unless the env var is set).
-        // Gate at the call site so the production launch path doesn't even
-        // allocate a Task when the var is unset (W1 fix).
         if DebugTrigger.isRequested {
             Task { @MainActor in
-                // Brief delay to let the mode coordinator finish its initial
-                // activate so the mascot/notch window is in place before we
-                // drive it. (Renderers themselves poll, so this is just a
-                // courtesy head-start, not a correctness dependency.)
                 try? await Task.sleep(for: .milliseconds(500))
                 DebugTrigger.activateIfRequested(scheduler: scheduler)
             }
         }
+    }
+}
+
+@main
+struct EyeGuardApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
+    init() {
+        // Force the bootstrap side effect before SwiftUI resolves any
+        // localized resources. Keep this as the very first line of init().
+        _ = I18nBootstrap.didInject
+        // Materialize AppBootstrap so its observer is registered before
+        // AppDelegate posts `.eyeGuardDidFinishLaunching`.
+        _ = MainActor.assumeIsolated { AppBootstrap.shared }
+    }
+
+    var body: some Scene {
+        MenuBarExtra {
+            MenuBarView(scheduler: AppBootstrap.shared.scheduler)
+                .onAppear {
+                    AppBootstrap.shared.startIfNeeded()
+                }
+        } label: {
+            MenuBarLabel(scheduler: AppBootstrap.shared.scheduler)
+                .task {
+                    AppBootstrap.shared.startIfNeeded()
+                }
+        }
+        .menuBarExtraStyle(.window)
     }
 }
 

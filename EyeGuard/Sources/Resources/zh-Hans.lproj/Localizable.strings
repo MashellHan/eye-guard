@@ -237,8 +237,8 @@
 "trend.declining" = "下降中";
 
 /* ===== Display Mode ===== */
-"mode.apu" = "阿普吉祥物";
-"mode.notch" = "动态刘海";
+"mode.apu" = "阿普精灵";
+"mode.notch" = "灵动岛";
 
 /* ===== Insight ===== */
 "insight.menubar.excellent" = "🤖 分数 %d · 今天用眼非常棒!";
