@@ -328,7 +328,8 @@ struct ExerciseSessionView: View {
 
     private var completedView: some View {
         VStack(spacing: 20) {
-            Spacer()
+            Spacer(minLength: 12)
+                .frame(maxHeight: 24)  // Bound top whitespace (BUG-005 pattern)
 
             // Celebrating mascot
             MascotView(
@@ -377,7 +378,8 @@ struct ExerciseSessionView: View {
             .background(.quaternary.opacity(0.3))
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
-            Spacer()
+            Spacer(minLength: 16)
+                .frame(maxHeight: 32)  // Bound bottom whitespace (BUG-005 pattern)
 
             Button(action: onComplete) {
                 Label(L("exercise_session.complete.close"), systemImage: "checkmark.circle.fill")
