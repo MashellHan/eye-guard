@@ -30,7 +30,7 @@ final class DashboardWindowController {
     /// Default content size for the dashboard window.
     /// Picked to comfortably fit the multi-section dashboard without
     /// horizontal scrolling on a 1440×900 screen.
-    private static let defaultContentSize = NSSize(width: 1280, height: 920)
+    private static let defaultContentSize = NSSize(width: 1664, height: 1196)
 
     /// Shows the dashboard window, creating it if needed.
     ///
