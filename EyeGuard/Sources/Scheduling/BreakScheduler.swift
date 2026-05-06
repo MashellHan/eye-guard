@@ -104,6 +104,13 @@ final class BreakScheduler {
     /// Also set immediately on screen lock/unlock to avoid 5-second poll gap (BUG-008).
     private var wasIdle: Bool = false
 
+    /// Timestamp of the most recent screen-unlock event. Used as a defensive
+    /// double-check in `tick()` — for `unlockGracePeriod` seconds after an unlock
+    /// we suppress `elapsedPerType` accumulation so a missed lock notification
+    /// (fast lock/unlock, CGEventTap race) can't fire a break the instant the
+    /// user returns. Does not affect `currentSessionDuration` / `totalScreenTimeToday`.
+    private var lastUnlockTime: Date = .distantPast
+
     /// Whether the screen is currently locked. Updated directly via
     /// DistributedNotificationCenter for immediate response (BUG-007/BUG-008).
     /// Used to gate elapsed accumulation — more reliable than idle polling
@@ -247,6 +254,11 @@ final class BreakScheduler {
                 // the user from "fresh" to "stressed/overdue" on resume.
                 self.sessionStartTime = .now
                 self.currentSessionDuration = 0
+                // BUG-LOCK-B: arm the unlock grace period so tick() suppresses
+                // elapsedPerType accumulation for the next `unlockGracePeriod`
+                // seconds. Defensive: covers the case where a lock notification
+                // was missed and elapsedPerType wasn't reset on lock.
+                self.lastUnlockTime = .now
                 NotificationCenter.default.post(name: .screenDidUnlock, object: nil)
                 Log.scheduler.notice("Screen unlocked — session reset, elapsed accumulation resumed (B10).")
             }
@@ -345,7 +357,7 @@ final class BreakScheduler {
             dismissPolicy: .skippable
         )
 
-        Log.scheduler.info("Manual break requested: \(breakType.displayName)")
+        Log.scheduler.info("Manual break requested: \(breakType.logName)")
 
         notificationSender.notify(
             breakType: breakType,
@@ -398,6 +410,17 @@ final class BreakScheduler {
     func cancelActiveBreak() {
         guard isBreakInProgress || notificationSender.isNotificationActive else { return }
         Log.scheduler.info("Cancelling active break (B10): isBreakInProgress=\(self.isBreakInProgress) notificationActive=\(self.notificationSender.isNotificationActive)")
+
+        // BUG-LOCK-A: if a break was actually in progress, record it as skipped
+        // so HealthScore compliance dividend isn't artificially low.
+        // If `activeBreakType == nil` (only a notification was up and the user
+        // never accepted), we do NOT record — that's "notification interrupted",
+        // not "break skipped". Must run BEFORE clearing state because
+        // `recordBreak` triggers `recalculateHealthScore`.
+        if let type = activeBreakType {
+            recordBreak(type: type, wasTaken: false)
+        }
+
         isBreakInProgress = false
         activeBreakType = nil
         soundPlayer.stopAmbient()
@@ -501,7 +524,12 @@ final class BreakScheduler {
         // but does NOT block elapsed accumulation — only screen lock does, because
         // idle detection requires CGEventTap accessibility permission which may not
         // be granted, and blocking elapsed on idle would freeze the countdown.
-        if !isBreakInProgress && !notificationSender.isNotificationActive && !isScreenLocked {
+        // BUG-LOCK-B: also gate on the unlock grace period so a missed lock
+        // notification can't cause an immediate break-due fire after unlock.
+        // Note: this only gates elapsedPerType — currentSessionDuration and
+        // totalScreenTimeToday above are intentionally unaffected.
+        let inUnlockGracePeriod = Date.now.timeIntervalSince(lastUnlockTime) < EyeGuardConstants.unlockGracePeriod
+        if !isBreakInProgress && !notificationSender.isNotificationActive && !isScreenLocked && !inUnlockGracePeriod {
             for type in BreakType.allCases {
                 guard isBreakTypeEnabled(type) else { continue }
                 elapsedPerType[type, default: 0] += max(delta, 0)
@@ -654,7 +682,7 @@ final class BreakScheduler {
             lastNotifiedCycle[type] = cycle
             elapsedPerType[type] = 0
             Log.scheduler.info(
-                "Break \(type.displayName) absorbed by \(winner.0.displayName)."
+                "Break \(type.logName) absorbed by \(winner.0.logName)."
             )
         }
     }
@@ -683,7 +711,7 @@ final class BreakScheduler {
             userInfo: ["breakType": type, "seconds": duration]
         )
 
-        Log.scheduler.info("Pre-alert started for \(type.displayName): \(duration)s countdown.")
+        Log.scheduler.info("Pre-alert started for \(type.logName): \(duration)s countdown.")
 
         preAlertTask = Task { [weak self] in
             for i in stride(from: duration - 1, through: 0, by: -1) {
@@ -720,7 +748,7 @@ final class BreakScheduler {
     /// Sends a break notification using mode-aware behavior (v2.4).
     /// Internal access for "Take Break Now" from mascot menu.
     func triggerBreakNotification(_ breakType: BreakType) {
-        Log.scheduler.info("Break due: \(breakType.displayName)")
+        Log.scheduler.info("Break due: \(breakType.logName)")
 
         let profile = preferences.activeProfile
         let behavior = profile.behavior(for: breakType)
@@ -775,7 +803,7 @@ final class BreakScheduler {
         // Reset notified cycle so it can fire again
         lastNotifiedCycle[type] = Int(elapsedPerType[type, default: 0] / interval)
         Log.scheduler.info(
-            "Break \(type.displayName) postponed by \(Int(delay))s."
+            "Break \(type.logName) postponed by \(Int(delay))s."
         )
     }
 

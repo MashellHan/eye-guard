@@ -112,6 +112,14 @@ enum EyeGuardConstants {
     static var dataDirectory: URL {
         baseDirectory.appendingPathComponent("data", isDirectory: true)
     }
+    // MARK: - Lock / Unlock
+
+    /// Grace period after screen unlock during which `elapsedPerType` accumulation is paused.
+    /// Defensive guard: if the screen-lock notification was missed (e.g. fast lock/unlock,
+    /// CGEventTap race), this prevents a break from firing the instant the user returns.
+    /// Does NOT affect `currentSessionDuration` / `totalScreenTimeToday` accumulation.
+    static let unlockGracePeriod: TimeInterval = 30
+
     // MARK: - Pre-Alert Durations (seconds)
 
     /// Pre-alert duration before micro break.
