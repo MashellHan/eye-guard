@@ -35,3 +35,7 @@ EyeGuard.app/
 
 # Agent workspace (multi-agent collaboration artifacts)
 .agent_workspace/
+
+# Release artifacts (built locally, distributed via GitHub Releases)
+*.dmg
+*.zip
