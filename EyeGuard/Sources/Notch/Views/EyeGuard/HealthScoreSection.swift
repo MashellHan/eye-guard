@@ -35,6 +35,12 @@ struct HealthScoreSection: View {
                     .foregroundStyle(AppColors.notchTertiaryText)
             }
 
+            // Insight callout sits directly under the title so an urgent
+            // "eyes need rest" warning is the second thing the user sees,
+            // not buried after the breakdown rows. Score is intentionally
+            // stripped — the header already shows it on the same row.
+            insightCallout
+
             // Component breakdown — uses shared `BreakdownRowView` (DRY W1).
             // Same data shape as MenuBar, with the `.notch` theme picking the
             // dark-mode font / color / width tokens.
@@ -56,13 +62,6 @@ struct HealthScoreSection: View {
                     .foregroundStyle(AppColors.notchHintText)
                 }
             }
-
-            // Inline AI insight + Report button — merged here from the
-            // standalone AIInsightRow so the panel has one health-focused
-            // block instead of two divided ones. When the score drops into
-            // the urgent tier (<50) the insight switches to a high-contrast
-            // red callout so "your eyes need rest" can't be missed.
-            insightCallout
         }
     }
 
@@ -87,7 +86,7 @@ struct HealthScoreSection: View {
                 .font(.system(size: urgent ? 13 : 11, weight: .semibold))
                 .foregroundStyle(urgent ? .red : .purple)
 
-            Text(bridge.currentInsight)
+            Text(strippedInsight)
                 .font(.system(
                     size: urgent ? 12 : 11,
                     weight: urgent ? .semibold : .regular
@@ -150,5 +149,21 @@ struct HealthScoreSection: View {
         case 40..<60: return .orange
         default: return .red
         }
+    }
+
+    /// `EyeGuardDataBridge.currentInsight` is shared with the menubar
+    /// surface and prefixes the line with "🤖 Score N · …" so the menubar
+    /// has a self-contained snippet. In the notch the score is already
+    /// shown in the header on the same row, so strip the prefix to avoid
+    /// duplicating it inside the callout.
+    private var strippedInsight: String {
+        let raw = bridge.currentInsight
+        // Match "<emoji> Score N · " or "Score N · " — first " · " is the
+        // delimiter the generator uses.
+        if let dotRange = raw.range(of: " · "),
+           raw[..<dotRange.lowerBound].localizedCaseInsensitiveContains("score") {
+            return String(raw[dotRange.upperBound...])
+        }
+        return raw
     }
 }
