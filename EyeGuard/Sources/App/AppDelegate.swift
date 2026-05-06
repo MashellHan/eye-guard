@@ -25,6 +25,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @unchecked Sendable {
     /// App launch start time for performance tracking (v1.9).
     private let launchStartTime = Date.now
 
+    /// Inject default UI language BEFORE SwiftUI builds its first frame.
+    /// `willFinishLaunching` fires earlier than `didFinishLaunching`, which
+    /// matters because NSLocalizedString locks the language at first lookup.
+    /// See LanguageManager.injectDefaultLanguageIfNeeded for policy.
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        LanguageManager.injectDefaultLanguageIfNeeded()
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         ensureDataDirectories()
         checkAccessibilityPermissions()

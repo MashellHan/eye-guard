@@ -1,5 +1,23 @@
 import SwiftUI
 
+/// Pre-`@main` bootstrap. Foundation reads `AppleLanguages` and caches the
+/// preferred-locale list very early — by the time `AppDelegate.willFinishLaunching`
+/// fires, `Bundle.module.preferredLocalizations` may already be frozen to `["en"]`.
+///
+/// We use a `static let` referenced from `EyeGuardApp.init()` so the side effect
+/// runs the first time anything touches the App type. SwiftUI evaluates `@main`'s
+/// `init()` before constructing any `Scene` / `View`, which in turn happens before
+/// any string lookup. Verified empirically: this fires while bundle locale
+/// resolution is still mutable.
+///
+/// AppDelegate keeps its own call as a defensive backup (no-op once we've already
+/// written), but the load-bearing one is here.
+private enum I18nBootstrap {
+    static let didInject: Void = {
+        LanguageManager.injectDefaultLanguageIfNeeded()
+    }()
+}
+
 /// EyeGuard — a macOS menu bar app for eye health protection.
 ///
 /// Uses `MenuBarExtra` to live exclusively in the menu bar (no dock icon).
@@ -19,6 +37,12 @@ struct EyeGuardApp: App {
 
     /// Retained reference to the mode coordinator for the app lifetime.
     @State private var coordinator: AppModeCoordinator?
+
+    init() {
+        // Force the bootstrap side effect before SwiftUI resolves any
+        // localized resources. Keep this as the very first line of init().
+        _ = I18nBootstrap.didInject
+    }
 
     var body: some Scene {
         MenuBarExtra {

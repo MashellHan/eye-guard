@@ -1,0 +1,713 @@
+/* EyeGuard — English strings (default fallback). */
+
+/* ===== Common ===== */
+"common.button.ok" = "OK";
+"common.button.cancel" = "Cancel";
+"common.button.close" = "Close";
+"common.button.start" = "Start";
+"common.button.skip" = "Skip";
+"common.button.next" = "Next";
+"common.button.done" = "Done";
+"common.label.minutes_format" = "%d min";
+"common.label.seconds_format" = "%d sec";
+"common.label.hours_format" = "%.1fh";
+"common.label.percent_format" = "%d%%";
+"common.unit.hours_short" = "h";
+
+/* ===== Menu Bar ===== */
+"menubar.title" = "EyeGuard";
+"menubar.section.health_score" = "Eye Health Score";
+"menubar.section.today_stats" = "Today's Stats";
+"menubar.section.ai_insight" = "AI Insight";
+"menubar.section.next_break" = "Next Break";
+"menubar.section.last_break" = "Time Since Last Break";
+"menubar.last_break.just_rested" = "Just rested ✨";
+"menubar.next_break.remaining" = "%@ remaining";
+"menubar.row.breaks" = "Breaks";
+"menubar.row.skipped" = "Skipped";
+"menubar.row.exercises" = "Exercises";
+"menubar.row.screen" = "Screen";
+"menubar.action.take_break" = "Break";
+"menubar.action.exercise" = "Exercise";
+"menubar.action.tip" = "Tip";
+"menubar.action.report" = "Report";
+"menubar.action.dashboard" = "Dashboard";
+"menubar.action.preferences" = "Preferences…";
+"menubar.action.quit" = "Quit";
+"menubar.section.display_mode" = "Display Mode";
+"menubar.state.paused" = "Paused";
+"menubar.state.active" = "Active";
+"menubar.click_hint" = "Tap a row to see why it isn't full";
+
+/* ===== Notch ===== */
+"notch.continuous.title" = "Continuous Use";
+"notch.continuous.target" = "/ 20:00";
+"notch.health.title" = "Health Score";
+"notch.health.score_max" = "/ 100";
+"notch.health.click_hint" = "Tap a row to see why it isn't full";
+"notch.health.report_help" = "View today's report";
+"notch.next_break.title" = "Next Break";
+"notch.compact_stats.done" = "Done";
+"notch.compact_stats.skip" = "Skip";
+"notch.compact_stats.exercise" = "Exercise";
+"notch.compact_stats.screen" = "Screen";
+"notch.action.take_break_now" = "Take a Break Now";
+"notch.action.exercise" = "Exercise";
+"notch.action.tip" = "Tip";
+"notch.footer.dashboard" = "Dashboard";
+"notch.footer.settings" = "Settings";
+"notch.footer.quit" = "Quit";
+"notch.collapsed.suffix.break" = "→ break";
+"notch.collapsed.suffix.rest" = "rest";
+"notch.collapsed.resting" = "Resting, %@ elapsed";
+"notch.collapsed.next_break_in" = "Next break in %@";
+"notch.collapsed.state.fresh" = "fresh";
+"notch.collapsed.state.warming" = "warming";
+"notch.collapsed.state.stressed" = "stressed";
+"notch.collapsed.state.overdue" = "overdue — take a break";
+"notch.collapsed.state.resting" = "resting";
+"notch.tip_banner.dismiss_a11y" = "Dismiss tip";
+"notch.placeholder.collapsed_a11y" = "Notch collapsed indicator";
+"notch.placeholder.title" = "Hello Notch";
+"notch.placeholder.subtitle" = "Phase 1 — shell only";
+"notch.report_title" = "EyeGuard Report — %@";
+
+/* ===== Overlay (BreakOverlay / FullScreen) ===== */
+"overlay.tier1.title" = "Time for an eye break!";
+"overlay.tier2.score_format" = "Your eye health score: %d/100";
+"overlay.tier2.button.take_break" = "Take Break";
+"overlay.tier2.button.skip" = "Skip";
+"overlay.tier2.button.later_format" = "Later (%d left)";
+"overlay.tier2.button.start_exercise" = "Start Eye Exercises";
+"overlay.tier2.encouragement.excellent" = "Keep it up!";
+"overlay.tier2.encouragement.good" = "You're doing well.";
+"overlay.tier2.encouragement.warn" = "Take a break — your eyes need it.";
+"overlay.tier2.encouragement.urgent" = "Your eyes really need rest now.";
+"overlay.instruction.micro" = "Look at something 20 feet away.";
+"overlay.instruction.macro" = "Stand up, stretch, and rest your eyes.";
+"overlay.instruction.mandatory" = "Step away from the screen for a full break.";
+"overlay.fullscreen.title.micro" = "Apu reminds you: rest 20 seconds 👀";
+"overlay.fullscreen.title.macro" = "Apu reminds you: take a real break 🌿";
+"overlay.fullscreen.title.mandatory" = "Apu insists: step away from the screen ⚠️";
+"overlay.fullscreen.elapsed_format" = "Total %@";
+"overlay.fullscreen.score_format" = "Eye health score: %d/100";
+"overlay.fullscreen.exercises_today_format" = "Today's eye exercises: %d/%d";
+"overlay.fullscreen.start_exercise" = "Start Eye Exercises";
+"overlay.fullscreen.skip" = "Skip Break";
+"overlay.mandatory_lock_warning" = "⚠️ Cannot dismiss during mandatory break";
+"overlay.tip_intro" = "Eye Health Tip";
+"overlay.tip.source_format" = "Source: %@";
+"overlay.tip.next" = "Next";
+
+/* ===== Preferences ===== */
+"prefs.title" = "Preferences";
+"prefs.tab.breaks" = "Breaks";
+"prefs.tab.notifications" = "Notifications";
+"prefs.tab.sound" = "Sound";
+"prefs.tab.general" = "General";
+"prefs.tab.reports" = "Reports";
+"prefs.tab.language" = "Language";
+"prefs.section.mode" = "Mode";
+"prefs.section.reminder_modes" = "Reminder Modes";
+"prefs.section.sounds" = "Notification Sound";
+"prefs.section.general" = "General";
+"prefs.section.night_mode" = "Night Mode";
+"prefs.section.reports" = "Reports";
+"prefs.section.language" = "Language";
+"prefs.general.start_at_login" = "Launch at Login";
+"prefs.general.show_in_dock" = "Show in Dock";
+"prefs.general.menu_icon" = "Menu Bar Icon";
+"prefs.reports.auto_generate" = "Auto-Generate Daily Report";
+"prefs.reports.open_in_finder" = "Open in Finder";
+"prefs.reports.reset_to_defaults" = "Reset to Defaults";
+"prefs.about.version_format" = "EyeGuard v%@";
+"prefs.language.section_title" = "Language / 语言";
+"prefs.language.follow_system" = "Follow System";
+"prefs.language.chinese" = "中文";
+"prefs.language.english" = "English";
+"prefs.language.restart_required.title" = "Restart Required";
+"prefs.language.restart_required.body" = "EyeGuard needs to restart to apply the new language.";
+"prefs.language.restart_required.quit_button" = "Quit Now";
+"prefs.language.restart_required.later_button" = "Later";
+
+/* ===== Preferences — Breaks tab ===== */
+"prefs.section.reminder_mode" = "Reminder Mode";
+"prefs.section.micro_break" = "Micro Break (20-20-20 Rule)";
+"prefs.section.macro_break" = "Macro Break (Hourly)";
+"prefs.section.mandatory_break" = "Mandatory Break (Extended)";
+"prefs.field.micro_interval" = "Micro Break Interval";
+"prefs.field.micro_duration" = "Micro Break Duration";
+"prefs.field.macro_interval" = "Macro Break Interval";
+"prefs.field.macro_duration" = "Macro Break Duration";
+"prefs.field.mandatory_interval" = "Mandatory Break Interval";
+"prefs.field.mandatory_duration" = "Mandatory Break Duration";
+"prefs.desc.micro_interval" = "20-20-20 rule: Look 20 ft away every 20 min";
+"prefs.desc.micro_duration" = "How long to rest your eyes";
+"prefs.desc.macro_interval" = "OSHA recommendation: break every 60 min";
+"prefs.desc.macro_duration" = "Get up, stretch, move around";
+"prefs.desc.mandatory_interval" = "EU directive: max 2 hours continuous use";
+"prefs.desc.mandatory_duration" = "A full reset: walk, hydrate, rest eyes";
+"prefs.unit.minutes" = "minutes";
+"prefs.unit.seconds" = "seconds";
+
+/* ===== Preferences — Notifications tab ===== */
+"prefs.section.notification_tiers" = "Notification Tiers";
+"prefs.section.notification_sound" = "Sound";
+"prefs.tier1.title" = "Tier 1 — Gentle Notification";
+"prefs.tier1.description" = "macOS notification center banner";
+"prefs.tier2.title" = "Tier 2 — Floating Overlay";
+"prefs.tier2.description" = "Floating window reminder on screen";
+"prefs.tier3.title" = "Tier 3 — Full-Screen Overlay";
+"prefs.tier3.description" = "Full-screen break enforcement for mandatory breaks";
+"prefs.toggle.notification_sound" = "Notification Sound";
+
+/* ===== Preferences — General tab ===== */
+"prefs.section.startup" = "Startup";
+"prefs.show_in_dock.title" = "Show in Dock";
+"prefs.show_in_dock.description" = "EyeGuard is a menu bar app by default";
+"prefs.night_mode.start_label" = "Night Mode Start";
+"prefs.night_mode.description" = "Late Night Guardian activates after this hour with gentler reminders";
+"prefs.section.about" = "About";
+"prefs.about.tagline" = "Protect your eyes with science-based break reminders";
+
+/* ===== Preferences — Sound tab ===== */
+"prefs.section.sound_effects" = "Sound Effects";
+"prefs.sound.mute_all" = "Mute All Sounds";
+"prefs.sound.volume" = "Volume";
+"prefs.section.ambient_sounds" = "Ambient Sounds (During Breaks)";
+"prefs.sound.ambient_picker" = "Ambient Sound";
+"prefs.sound.ambient_description" = "Ambient nature sounds play softly during breaks to help you relax.";
+"prefs.sound.preview" = "Preview Sound";
+"prefs.section.sound_events" = "Sound Events";
+"prefs.sound.event.break_start" = "Break Start";
+"prefs.sound.event.break_start_detail" = "Gentle chime";
+"prefs.sound.event.break_complete" = "Break Complete";
+"prefs.sound.event.break_complete_detail" = "Celebration tone";
+"prefs.sound.event.tip_rotation" = "Tip Rotation";
+"prefs.sound.event.tip_rotation_detail" = "Soft pop";
+
+/* ===== Preferences — Reports tab ===== */
+"prefs.section.daily_reports" = "Daily Reports";
+"prefs.reports.directory_label" = "Report Directory";
+
+/* ===== MenuBar tooltips ===== */
+"menubar.resume_help" = "Resume";
+"menubar.pause_help" = "Pause";
+"menubar.reset_session_help" = "Reset session";
+
+/* ===== Reminder Mode / BreakType ===== */
+"reminder.tier.tier1" = "Tier 1 — Soft notification";
+"reminder.tier.tier2" = "Tier 2 — Modal popup";
+"reminder.tier.tier3" = "Tier 3 — Full-screen overlay";
+"reminder.dismiss.direct" = "Direct (no waiting)";
+"reminder.dismiss.tiered" = "Tiered (escalates if ignored)";
+"reminder.column.break_type" = "Break Type";
+"reminder.column.notification" = "Notification";
+"reminder.column.dismiss" = "Dismiss";
+"reminder.escalation.direct" = "Direct (no waiting)";
+"reminder.escalation.tiered_format" = "Tiered (%dm → %dm)";
+"reminder.escalation_format" = "Escalation: %@";
+"reminder.row.micro" = "Micro (20 min)";
+"reminder.row.macro" = "Macro (60 min)";
+"reminder.row.mandatory" = "Mandatory (2 hr)";
+
+/* BreakType.displayName — kept matching the legacy English values
+   "Micro Break" / "Macro Break" / "Mandatory Break" because tests pin them
+   and they read naturally in surfaces like Notch's next-break label. */
+"breaktype.micro" = "Micro Break";
+"breaktype.macro" = "Macro Break";
+"breaktype.mandatory" = "Mandatory Break";
+
+/* NotificationTier.displayName */
+"tier.system" = "System Notification";
+"tier.floating" = "Floating Popup";
+"tier.fullscreen" = "Full Screen";
+
+/* DismissPolicy.displayName */
+"dismiss.skippable" = "Skippable";
+"dismiss.postpone_only" = "Postpone Only";
+"dismiss.mandatory" = "Mandatory";
+
+/* ReminderMode.displayName / .description */
+"reminder_mode.gentle.name" = "Gentle";
+"reminder_mode.aggressive.name" = "Aggressive";
+"reminder_mode.strict.name" = "Strict";
+"reminder_mode.custom.name" = "Custom";
+"reminder_mode.gentle.description" = "Gentle notifications — easy to dismiss";
+"reminder_mode.aggressive.description" = "Prominent popups — hard to ignore";
+"reminder_mode.strict.description" = "Full-screen enforcement — must complete breaks";
+"reminder_mode.custom.description" = "Configure each break type manually";
+
+/* ScoreTrend.displayName */
+"trend.improving" = "Improving";
+"trend.stable" = "Stable";
+"trend.declining" = "Declining";
+
+/* ===== Display Mode ===== */
+"mode.apu" = "Apu Mascot";
+"mode.notch" = "Dynamic Notch";
+
+/* ===== Insight (AI) ===== */
+"insight.menubar.excellent" = "🤖 Score %d · Excellent eye care today!";
+"insight.menubar.need_more_breaks" = "🤖 Score %d · Take more breaks to stay sharp.";
+"insight.menubar.room_for_improvement" = "🤖 Score %d · Room for improvement — try a quick break.";
+"insight.menubar.eyes_need_rest" = "🤖 Score %d · Your eyes really need rest.";
+"insight.compare.first_day" = "First day of tracking — keep going!";
+"insight.compare.improving" = "Improving over yesterday — nice work.";
+"insight.compare.declining" = "Down from yesterday — let's reset.";
+"insight.compare.steady" = "Steady performance vs. yesterday.";
+"insight.afternoon" = "🤖 Afternoon slump — pace yourself.";
+"insight.evening" = "🤖 Evening: wind down screen time.";
+"insight.low_score" = "🤖 Score %d — your eyes need rest.";
+
+/* ===== Daily Report (Markdown) ===== */
+"report.title_format" = "EyeGuard Daily Report — %@";
+"report.section.executive" = "📝 Executive Summary";
+"report.section.summary" = "📊 Daily Summary";
+"report.section.hourly" = "📈 Hourly Breakdown";
+"report.section.compliance" = "🔄 Break Compliance";
+"report.section.longest_session" = "🏆 Longest Continuous Session";
+"report.section.recommendations" = "💡 Personalized Recommendations";
+"report.section.break_log" = "📋 Detailed Break Log";
+"report.section.session_deep_dive" = "🔎 Session Deep Dive";
+"report.section.behavioral" = "🧠 Behavioral Insights";
+"report.section.action_plan" = "🎯 Tomorrow's Action Plan";
+"report.section.ai" = "🤖 AI Insights";
+"report.section.patterns" = "🔍 Pattern Analysis";
+"report.section.tip_of_day" = "💡 Tip of the Day";
+"report.label.total_screen" = "Total Screen Time";
+"report.label.breaks_taken" = "Breaks Taken";
+"report.label.breaks_skipped" = "Breaks Skipped";
+"report.label.exercises_completed" = "Exercises Completed";
+"report.label.health_score" = "Health Score";
+"report.label.longest_session" = "Longest Continuous Session";
+"report.window.reveal_in_finder" = "Reveal in Finder";
+"report.window.copy_markdown" = "Copy Markdown";
+"report.window.close" = "Close";
+
+/* ===== Dashboard ===== */
+"dashboard.tab.today" = "Today";
+"dashboard.tab.history" = "History";
+"dashboard.range.7days" = "7 Days";
+"dashboard.range.30days" = "30 Days";
+"dashboard.metric.breaks_taken" = "Breaks Taken";
+"dashboard.metric.breaks_skipped" = "Breaks Skipped";
+"dashboard.metric.screen_time" = "Screen Time";
+"dashboard.metric.longest_session" = "Longest Session";
+"dashboard.metric.trend" = "Trend";
+"dashboard.metric.warnings" = "Warnings";
+"dashboard.current_session_format" = "Current session: %@";
+"dashboard.next_break_format" = "Next: %@ in %@";
+"dashboard.section.score_breakdown" = "Score Breakdown";
+"dashboard.section.time_range" = "Time Range";
+"dashboard.loading_history" = "Loading history…";
+"dashboard.no_history.title" = "No History Yet";
+"dashboard.chart.daily_screen_time" = "Daily Screen Time";
+"dashboard.chart.hours" = "Hours";
+"dashboard.chart.health_score_trend" = "Health Score Trend";
+"dashboard.chart.score" = "Score";
+"dashboard.summary.avg_score" = "Avg Score";
+"dashboard.summary.total_breaks" = "Total Breaks";
+"dashboard.summary.total_screen" = "Total Screen";
+
+/* ===== Exercises ===== */
+"exercise.distance.near" = "Near";
+"exercise.distance.far" = "Far";
+"exercise.duration_format" = "%ds";
+"exercise.session.title_emoji" = "👋 Time for eye exercises!";
+"exercise.session.subtitle" = "Eye Exercise Time!";
+"exercise.session.total_format" = "%d exercises total";
+"exercise.session.estimated_format" = "Estimated: about %d min %d sec";
+"exercise.session.voice_guide" = "Voice guidance";
+"exercise.session.start" = "Start Exercises";
+"exercise.session.skip" = "Skip";
+"exercise.session.progress_format" = "%d / %d";
+"exercise.session.next" = "Next";
+"exercise.session.done" = "Done";
+"exercise.session.complete.title" = "🎉 Awesome!";
+"exercise.session.complete.subtitle" = "Eye exercises complete!";
+"exercise.session.complete.body" = "Your eyes have had a thorough rest!";
+"exercise.session.completed_count_format" = "Completed: %d exercises";
+"exercise.session.duration_label" = "Duration:";
+"exercise.session.close" = "Close";
+
+/* ===== Mascot ===== */
+"mascot.menu.take_break_now" = "Take Break Now";
+"mascot.menu.snooze_5min" = "Snooze 5 min";
+"mascot.menu.eye_exercises" = "Eye Exercises";
+"mascot.menu.show_tip" = "Show Eye Tip";
+"mascot.menu.dashboard" = "Dashboard";
+"mascot.menu.generate_report" = "Generate Report";
+"mascot.menu.settings" = "Settings";
+"mascot.menu.quit" = "Quit EyeGuard";
+
+/* ===== Tips Bubble ===== */
+"tip.bubble.title" = "Eye Health Tip";
+
+/* ===== Color Suggestion ===== */
+"color.current" = "Current";
+"color.suggested" = "Suggested";
+
+/* ===== Breakdown Row ===== */
+"breakdown.a11y.score_format" = "%@ %d of %d";
+"breakdown.a11y.hint" = "Double-tap to view detailed explanation";
+"breakdown.popover.full" = "Maxed out — keep it up";
+"breakdown.popover.gap" = "You can earn more points";
+
+/* ===== Break Overlay (Tier 2 floating popup) ===== */
+"break_overlay.title" = "Time for an eye break!";
+"break_overlay.score_format" = "Your eye health score: %d/100";
+"break_overlay.motivation.excellent" = "Keep it up!";
+"break_overlay.motivation.improve" = "Take a break to improve it!";
+"break_overlay.motivation.need_rest" = "Your eyes need rest!";
+"break_overlay.motivation.now" = "Please take a break now!";
+"break_overlay.instruction.micro" = "Look at something 20 feet (6m) away";
+"break_overlay.instruction.macro" = "Stand up, stretch, and rest your eyes";
+"break_overlay.instruction.mandatory" = "Take a proper break away from the screen";
+"break_overlay.button.take_break" = "Take Break";
+"break_overlay.button.skip" = "Skip";
+"break_overlay.button.later_format" = "Later (%d left)";
+"break_overlay.button.start_exercise" = "Start Eye Exercises";
+"break_overlay.countdown_format" = "%ds";
+
+/* ===== Full-Screen Overlay ===== */
+"fullscreen.title.micro" = "Apu reminds you: rest 20 seconds 👀";
+"fullscreen.title.macro" = "Apu reminds you: stand and move 5 minutes ☕";
+"fullscreen.title.mandatory" = "Apu reminds you: it's time for a real break 🚶";
+"fullscreen.duration.with_minutes_format" = "Total %d:%02d";
+"fullscreen.duration.seconds_format" = "Total %d sec";
+"fullscreen.score_format" = "Eye health score: %d/100";
+"fullscreen.exercises_today_format" = "Today's eye exercises: %d/%d";
+"fullscreen.button.start_exercise" = "Start Eye Exercises";
+"fullscreen.button.skip" = "Skip Break";
+"fullscreen.tip.1" = "Consciously blink 20 times in a row so the tear film recoats your cornea";
+"fullscreen.tip.2" = "Close your eyes and warm your palms, then gently cover them for 20 seconds (palm-warming)";
+"fullscreen.tip.3" = "Look at the farthest object out the window and hold for 20 seconds to relax the ciliary muscle";
+"fullscreen.tip.4" = "Trace a slow ∞ figure with your eyes, 5 times each direction";
+"fullscreen.tip.5" = "Near-far focus: look at your finger for 5 sec, then far away for 5 sec — repeat 4×";
+"fullscreen.tip.6" = "Close your eyes and roll them in a circle, 5 clockwise and 5 counterclockwise";
+"fullscreen.tip.7" = "Gently press the Jingming acupoints (sides of the nose bridge) for 10 seconds";
+"fullscreen.tip.8" = "Massage the Taiyang temples with your thumbs while taking 3 deep breaths with eyes closed";
+"fullscreen.tip.9" = "Stand up, walk around, and gaze at greenery or sky outside";
+"fullscreen.tip.10" = "Squeeze your eyes shut for 3 seconds then open, repeat 5× to stimulate tear glands";
+"fullscreen.tip.11" = "Look up, down, left, and right for 3 seconds each — exercises the extraocular muscles";
+"fullscreen.tip.12" = "Drink a glass of water — hydration helps relieve dry eye";
+
+/* ===== Mandatory Shake Modifier ===== */
+"shake.mandatory_warning" = "⚠️ Cannot dismiss during mandatory break";
+
+/* ===== System Notification (Tier 1) ===== */
+"notification.tier1.title_format" = "Time for a %@";
+
+/* ===== Dashboard ===== */
+"dashboard.tab.today.label" = "Today";
+"dashboard.tab.history.label" = "History";
+"dashboard.range.7days.label" = "7 Days";
+"dashboard.range.30days.label" = "30 Days";
+"dashboard.section.score_breakdown.title" = "Score Breakdown";
+"dashboard.range.title" = "Time Range";
+"dashboard.loading" = "Loading history…";
+"dashboard.empty.body" = "Historical data will appear after your first day of use.";
+"dashboard.chart.daily_screen_time.title" = "Daily Screen Time";
+"dashboard.chart.health_score_trend.title" = "Health Score Trend";
+"dashboard.chart.x.date" = "Date";
+"dashboard.chart.y.hours" = "Hours";
+"dashboard.chart.y.score" = "Score";
+"dashboard.session.current_format" = "Current session: %@";
+"dashboard.session.next_format" = "Next: %@ in %@";
+
+/* ===== Exercises ===== */
+"exercise.distance.near.short" = "Near";
+"exercise.distance.far.short" = "Far";
+"exercise.intro.title" = "👋 Time for eye exercises!";
+"exercise.intro.subtitle" = "Eye Exercise Time!";
+"exercise.intro.total_format" = "%d exercises total";
+"exercise.intro.estimated_format" = "Estimated: about %d min %d sec";
+"exercise.intro.audio_toggle" = "Voice guidance";
+"exercise.intro.start_button" = "Start Exercises";
+"exercise.intro.skip_button" = "Skip";
+"exercise.progress_format" = "%d / %d";
+"exercise.progress.percent_format" = "%d%%";
+"exercise.next" = "Next";
+"exercise.complete" = "Done";
+"exercise.skip" = "Skip";
+"exercise.complete.title" = "🎉 Awesome!";
+"exercise.complete.subtitle" = "Eye exercises complete!";
+"exercise.complete.body" = "Your eyes have had a thorough rest!";
+"exercise.complete.completed_label" = "Completed:";
+"exercise.complete.duration_label" = "Duration:";
+"exercise.complete.count_format" = "%d exercises";
+"exercise.complete.duration_format" = "%d min %d sec";
+"exercise.complete.close" = "Close";
+"exercise.duration_seconds_format" = "%ds";
+
+/* English-only display names that previously hardcoded to en/zh.
+   Fallback for non-zh locales returns the English-only field. */
+"exercise.name.lookAround" = "Look Around";
+"exercise.name.nearFar" = "Near-Far Focus";
+"exercise.name.circularMotion" = "Circular Motion";
+"exercise.name.palmWarming" = "Palm Warming";
+"exercise.name.rapidBlink" = "Rapid Blink";
+
+/* ===== Mascot Context Menu ===== */
+"mascot.context.take_break" = "Take Break Now";
+"mascot.context.snooze" = "Snooze 5 min";
+"mascot.context.exercises" = "Eye Exercises";
+"mascot.context.show_tip" = "Show Eye Tip";
+"mascot.context.dashboard" = "Dashboard";
+"mascot.context.report" = "Generate Report";
+"mascot.context.settings" = "Settings";
+"mascot.context.quit" = "Quit EyeGuard";
+
+/* ===== Tip Bubble ===== */
+"tip_bubble.header" = "Eye Health Tip";
+"tip_bubble.source_format" = "Source: %@";
+"tip_bubble.next" = "Next";
+
+/* ===== Color Suggestion ===== */
+"color_suggest.current" = "Current";
+"color_suggest.suggested" = "Suggested";
+
+/* ===== Notch Placeholders ===== */
+"placeholder.expanded.title" = "Hello Notch";
+"placeholder.expanded.subtitle" = "Phase 1 — shell only";
+"placeholder.expanded.close" = "Close";
+"placeholder.collapsed.a11y" = "Notch collapsed indicator";
+
+/* ===== Report Window ===== */
+"report_window.reveal" = "Reveal in Finder";
+"report_window.copy" = "Copy Markdown";
+"report_window.close" = "Close";
+
+/* ===== Daily Report (NEW localized headers/sections) ===== */
+"report.title_md" = "EyeGuard Daily Report";
+"report.section.summary_h" = "Daily Summary";
+"report.section.executive_h" = "Executive Summary";
+"report.section.hourly_h" = "Hourly Breakdown";
+"report.section.compliance_h" = "Break Compliance";
+"report.section.longest_h" = "Longest Continuous Session";
+"report.section.recommend_h" = "Personalized Recommendations";
+"report.section.break_log_h" = "Detailed Break Log";
+"report.section.session_dive_h" = "Session Deep Dive";
+"report.section.behavioral_h" = "Behavioral Insights";
+"report.section.action_plan_h" = "Tomorrow's Action Plan";
+"report.section.ai_h" = "AI Insights";
+"report.section.patterns_h" = "Pattern Analysis";
+"report.section.tip_h" = "Tip of the Day";
+"report.section.score_breakdown_h" = "Score Breakdown";
+"report.section.streaks_h" = "Streaks";
+"report.section.time_pattern_h" = "Time-of-Day Pattern";
+"report.section.observations_h" = "Key Observations";
+"report.section.by_type_h" = "By Type";
+"report.col.metric" = "Metric";
+"report.col.value" = "Value";
+"report.col.component" = "Component";
+"report.col.score" = "Score";
+"report.col.max" = "Max";
+"report.col.bar" = "Bar";
+"report.col.hour" = "Hour";
+"report.col.breaks_taken" = "Breaks Taken";
+"report.col.breaks_skipped" = "Breaks Skipped";
+"report.col.activity" = "Activity";
+"report.col.type" = "Type";
+"report.col.taken" = "Taken";
+"report.col.skipped" = "Skipped";
+"report.col.rate" = "Rate";
+"report.col.index" = "#";
+"report.col.time" = "Time";
+"report.col.status" = "Status";
+"report.col.duration" = "Duration";
+"report.col.start" = "Start";
+"report.col.end" = "End";
+"report.col.notes" = "Notes";
+"report.col.period" = "Period";
+"report.col.compliance" = "Compliance";
+"report.col.pattern" = "Pattern";
+"report.col.detail" = "Detail";
+"report.label.date" = "Date";
+"report.label.total_screen" = "Total Screen Time";
+"report.label.health_score" = "Health Score";
+"report.label.breaks_taken" = "Breaks Taken";
+"report.label.sessions" = "Sessions";
+"report.label.longest_session" = "Longest Session";
+"report.label.break_compliance" = "Break Compliance";
+"report.label.continuous_discipline" = "Continuous Use Discipline";
+"report.label.screen_time" = "Screen Time";
+"report.label.break_quality" = "Break Quality";
+"report.label.total" = "Total";
+"report.label.suggested" = "Breaks Suggested";
+"report.label.compliance_rate" = "Compliance Rate";
+"report.label.duration" = "Duration";
+"report.label.best_hour" = "Best Hour";
+"report.label.worst_hour" = "Worst Hour";
+"report.label.avg_session" = "Average session";
+"report.label.median_session" = "Median session";
+"report.label.total_sessions" = "Total sessions";
+"report.status.taken" = "✅ Taken";
+"report.status.skipped" = "❌ Skipped";
+"report.status.ongoing" = "ongoing";
+"report.note.short" = "✅ Short session";
+"report.note.healthy" = "👍 Healthy";
+"report.note.long" = "⚠️ Long";
+"report.note.marathon" = "❌ Marathon";
+"report.empty.no_breaks" = "*No breaks recorded today.*";
+"report.empty.no_sessions" = "*No sessions recorded today.*";
+"report.empty.no_activity" = "No activity recorded";
+"report.date_label" = "Date";
+"report.longest.duration_label" = "Duration";
+"report.longest.excellent" = "> 🌟 Excellent! You never exceeded the 20-minute micro-break interval.";
+"report.longest.good_format" = "> 👍 Good. Your longest stretch was %d minutes. Try to stay under 20 minutes for optimal eye health.";
+"report.longest.warn_format" = "> ⚠️ Your longest session was %d minutes. Consider taking more frequent breaks.";
+"report.longest.critical_format" = "> ❌ You exceeded the %d-minute mandatory break threshold (%d min). Please prioritize breaks tomorrow.";
+"report.headline.A" = "Excellent eye-care discipline today";
+"report.headline.B" = "Strong day with room to fine-tune";
+"report.headline.C" = "Decent — but a few habits need attention";
+"report.headline.D" = "Mixed day — momentum is slipping";
+"report.headline.F1" = "Concerning — your eyes worked too hard";
+"report.headline.F2" = "Critical — please prioritize recovery";
+"report.exec.intro" = "Today at a glance:";
+"report.exec.bottom_line" = "Bottom line:";
+"report.exec.score_format" = "%@ Health Score **%d/100** (Grade %@)";
+"report.exec.screen_format" = "🖥️ Screen time: **%@h** across **%d** session(s)";
+"report.exec.compliance_format" = "🔄 Break compliance: **%d%%** (%d/%d)";
+"report.exec.longest_format" = "⏱️ Longest unbroken stretch: **%d min**";
+"report.exec.note.honored" = "you honored your breaks";
+"report.exec.note.partial" = "you took some breaks but skipped many";
+"report.exec.note.skipped_most" = "you skipped most break prompts";
+"report.exec.note.long_stretch_90" = "with one stretch over 90 minutes";
+"report.exec.note.long_stretch_format" = "with stretches up to %d min";
+"report.exec.note.heavy_screen" = "on heavy screen-time (>9h)";
+"report.exec.note.moderate_screen" = "on moderate screen-time";
+"report.exec.trailing.high" = " Keep this rhythm tomorrow.";
+"report.exec.trailing.mid" = " Tighten the gaps and you'll see immediate gains.";
+"report.exec.trailing.low" = " A reset day tomorrow would help your eyes recover.";
+"report.streaks.taken_format" = "- 🔥 Longest **taken-break streak**: **%d** in a row";
+"report.streaks.skipped_format" = "- 💤 Longest **skipped-break streak**: **%d** in a row";
+"report.period.morning" = "Morning (00–12)";
+"report.period.afternoon" = "Afternoon (12–18)";
+"report.period.evening" = "Evening (18–24)";
+"report.period.morning_short" = "morning";
+"report.period.afternoon_short" = "afternoon";
+"report.period.evening_short" = "evening";
+"report.observation.skip_streak_format" = "- ⚠️ You skipped **%d breaks in a row** — that's a danger zone for eye fatigue. Consider escalating those reminders.";
+"report.observation.taken_streak_format" = "- ✨ You held a streak of **%d consecutive breaks** — that's the kind of rhythm you want to repeat.";
+"report.observation.weakest_format" = "- 🔍 Your weakest period was **%@** — focus your attention there tomorrow.";
+"report.observation.long_avg_format" = "- 🕑 Your average session was **%d min** — try splitting work into focused 45-min blocks.";
+"report.observation.exceeded_mandatory" = "- 🚨 You exceeded the mandatory break threshold — set a hard stop tomorrow.";
+"report.observation.none" = "- 👍 No alarming patterns detected. Maintain the rhythm.";
+"report.action.intro" = "Do these tomorrow, in order:";
+"report.action.priority.compliance" = "**Top priority** — set break reminders to *escalation* mode and commit to taking the next 5 in a row.";
+"report.action.priority.hardcap" = "**Hard cap** — schedule a calendar block at the 90-min mark to force a stand-up break.";
+"report.action.priority.discipline" = "**Discipline drill** — practice the 20-20-20 rule on a timer for the first 2 hours of work tomorrow.";
+"report.action.priority.reduce" = "**Reduce screen load** — pick one meeting or task to do off-screen (paper notes, walking call).";
+"report.action.priority.quality" = "**Better breaks** — when prompted, look at something **20 feet away for 20 seconds**, no phone.";
+"report.action.priority.hydration" = "**Hydration check** — 1 glass of water at every break. Helps blink rate and focus.";
+"report.action.priority.eod" = "**End-of-day ritual** — a 2-minute palming exercise once you wrap up to discharge eye fatigue.";
+"report.recommendation.compliance.critical" = "- 🔴 **Critical**: You're skipping almost all breaks. Enable notification sounds and set break reminders to urgent mode.";
+"report.recommendation.compliance.important" = "- 🟠 **Important**: Your break compliance is low. Try to take at least every other break. Even a 20-second pause helps your eyes.";
+"report.recommendation.compliance.suggestion" = "- 🟡 **Suggestion**: Take more breaks when notified. Aim for 80%+ compliance for healthy eyes.";
+"report.recommendation.discipline.critical" = "- 🔴 **Critical**: You're working in very long unbroken stretches. Stand up and walk around at least every 2 hours.";
+"report.recommendation.discipline.important" = "- 🟠 **Important**: Avoid long unbroken sessions. The 20-20-20 rule works best with regular short breaks.";
+"report.recommendation.screen.critical" = "- 🔴 **Critical**: Your screen time is far above the recommended 8 hours. Consider scheduling screen-free activities.";
+"report.recommendation.screen.important" = "- 🟠 **Important**: Your screen time is approaching unhealthy levels. Try to wrap up work and take breaks.";
+"report.recommendation.screen.suggestion" = "- 🟡 **Suggestion**: Consider reducing total screen time. Aim for under 8 hours for optimal eye health.";
+"report.recommendation.quality.important" = "- 🟠 **Important**: Your breaks are too short. When you take a break, look at something 20 feet away for the full recommended duration.";
+"report.recommendation.quality.suggestion" = "- 🟡 **Suggestion**: When you take a break, make it count. Look away from the screen for the full duration.";
+"report.recommendation.great" = "✨ **Great job!** Keep maintaining your healthy screen habits. Your eye health score is excellent.";
+"report.tip.source_prefix" = "Source:";
+"report.footer.generated_format" = "*Generated by EyeGuard on %@*";
+
+/* ===== Dashboard (additional) ===== */
+"dashboard.no_history.description" = "Historical data will appear after your first day of use.";
+
+/* ===== Exercise Session ===== */
+"exercise_session.intro.greeting" = "👋 Time for eye exercises!";
+"exercise_session.intro.subtitle" = "Eye Exercise Time!";
+"exercise_session.intro.count_format" = "%d exercises in this session";
+"exercise_session.intro.duration_format" = "Estimated time: about %d min %d sec";
+"exercise_session.intro.audio_guidance" = "Audio Guidance";
+"exercise_session.intro.start" = "Start Exercises";
+"exercise_session.intro.skip" = "Skip";
+"exercise_session.duration_format" = "%ds";
+"exercise_session.progress.step_format" = "Exercise %d/%d";
+"exercise_session.nav.skip" = "Skip";
+"exercise_session.nav.next" = "Next";
+"exercise_session.nav.finish" = "Finish";
+"exercise_session.complete.headline" = "🎉 Awesome!";
+"exercise_session.complete.subtitle" = "Eye exercises complete!";
+"exercise_session.complete.detail" = "Your eyes have been thoroughly relaxed!";
+"exercise_session.complete.completed_label" = "Completed:";
+"exercise_session.complete.completed_value_format" = "%d exercises";
+"exercise_session.complete.duration_label" = "Time:";
+"exercise_session.complete.duration_value_format" = "%d min %d sec";
+"exercise_session.complete.close" = "Close";
+
+/* ===== Health Score Explanations (C1) ===== */
+"report.explanation.compliance.no_breaks" = "No breaks scheduled today yet.\nHow to max it: just complete the break reminders as planned.";
+"report.explanation.compliance.perfect_format" = "Completed %1$d/%2$d breaks (100%%).\nKeep it up for a perfect score.";
+"report.explanation.compliance.partial_format" = "Completed %1$d/%2$d breaks (%3$d%%), missed %4$d.\nHow to improve: missed breaks can't be undone, but the most recent 10 count at 2x weight, so if you stop skipping this category will recover quickly. Recalculated tomorrow.";
+"report.explanation.discipline.header.under_micro_format" = "Today's longest stretch was %1$d min — under the %2$d-min threshold. Base score %3$d/%4$d.";
+"report.explanation.discipline.header.over_micro_format" = "Today's longest stretch was %1$d min — over the %2$d-min threshold. Base score %3$d/%4$d.";
+"report.explanation.discipline.header.over_mandatory_format" = "Today's longest stretch was %1$d min — over the %2$d-min hard cap. Base score 0.";
+"report.explanation.discipline.recovery.maxed" = "Already at full score, just keep it up.";
+"report.explanation.discipline.recovery.zero" = "Recovery: 3 consecutive on-time breaks gives +1 pt. Current streak 0 (last break was skipped/postponed, streak reset). Building from next one.";
+"report.explanation.discipline.recovery.streak_format" = "Recovery: 3 consecutive on-time breaks gives +1 pt. Current streak %1$d, earned +%2$d recovery; %3$d more for another +1. Skipping any break resets the streak.";
+"report.explanation.screentime.under_format" = "Screen time today %1$dh %2$dm — well under the recommended %3$dh max.\nKeep it up for a perfect score.";
+"report.explanation.screentime.near_format" = "Screen time today %1$dh %2$dm — approaching the recommended %3$dh max, score decays proportionally.\nThis category can only drop today: accumulated time isn't reset.\nAvoid going worse: cut screen time today, recalculated tomorrow.";
+"report.explanation.screentime.over_format" = "Screen time today %1$dh %2$dm — over the recommended %3$dh max.\nThis category is locked for today, can't recover.\nSuggestion: spend remaining time looking far away / resting; control total tomorrow.";
+"report.explanation.quality.header_format" = "Quality = base score (max %1$d) + exercise bonus (0 or +%2$d)";
+"report.explanation.quality.base.full_format" = "Base %1$d/%2$d: average break length %3$d%%, maxed.";
+"report.explanation.quality.base.partial_format" = "Base %1$d/%2$d: average break length only %3$d%%, breaks ended early can't be recovered.\n→ Going forward: let the countdown finish before going back to work, the average will rise.";
+"report.explanation.quality.base.none_format" = "Base %1$d/%2$d: no breaks completed yet, defaults to full.";
+"report.explanation.quality.bonus.done_format" = "Exercise bonus +%1$d/+%1$d: completed %2$d session(s) today, earned.";
+"report.explanation.quality.bonus.none_format" = "Exercise bonus +0/+%1$d: not done today.\n→ Recoverable today: complete 1 session via the tray menu \"Eye Exercises\" entry, these %1$d pts are restored immediately.";
+
+/* ===== Mascot Bubble (C2) ===== */
+"mascot.bubble.greeting" = "Hi! I'm Apu 👋";
+"mascot.bubble.exercise_prompt" = "👁️ Let's do eye exercises…";
+"mascot.bubble.exercise_prompt_long" = "👁️ Let's do eye exercises!";
+"mascot.bubble.break_complete_with_color_format" = "👏 Well done! %@";
+"mascot.bubble.break_taken" = "👏 Well done! Eyes feel better, right?";
+"mascot.bubble.break_skipped" = "😢 Skipped a break… eyes will get tired";
+"mascot.bubble.approaching_break_format" = "%@ is coming up soon…";
+"mascot.bubble.encouragement_high_score" = "Doing great! Keep it up 💪";
+"mascot.bubble.remember_to_rest" = "Remember to rest your eyes 👀";
+"mascot.bubble.alert.micro" = "👁️ Apu says: time to rest your eyes! Look 20 ft away for 20 sec";
+"mascot.bubble.alert.macro" = "☕ Apu says: take a break! Stand up and move for 5 min";
+"mascot.bubble.alert.mandatory" = "🚶 Apu says: time to get up and move! Rest 15 min";
+"mascot.bubble.exercise_session_complete" = "👏 Eye exercises done! Awesome!";
+
+/* ===== Night Mode (C3) ===== */
+"night.duration.hours_minutes_format" = "%1$dh %2$dm";
+"night.duration.minutes_format" = "%dm";
+"night.screentime.message_format" = "🌙 Tonight's screen time: %@";
+
+/* ===== Color Family (C4) ===== */
+"color.family.blue" = "Blue";
+"color.family.red" = "Red";
+"color.family.green" = "Green";
+"color.family.yellow" = "Yellow";
+"color.family.purple" = "Purple";
+"color.family.orange" = "Orange";
+"color.family.neutral" = "Neutral";
+"color.suggestion.blue.0" = "🌿 Lots of blue on screen — try looking at green plants";
+"color.suggestion.blue.1" = "🌲 Too much blue light — relax with the green outside the window";
+"color.suggestion.blue.2" = "🌅 Blue-tinted screen — look at warm-toned things to ease your eyes";
+"color.suggestion.red.0" = "🌿 Reddish screen tones — balance with green plants";
+"color.suggestion.red.1" = "☁️ Lots of red — try looking at the blue sky and clouds";
+"color.suggestion.red.2" = "🏔️ Warm screen tones for a while — try cool colors";
+"color.suggestion.green.0" = "👀 Green is easy on the eyes, but still take breaks";
+"color.suggestion.green.1" = "☁️ Greenish screen — relax with blue sky and clouds";
+"color.suggestion.green.2" = "🌈 Seen enough green — enjoy other colors too";
+"color.suggestion.yellow.0" = "☁️ Warm-toned screen — relax with blue sky and clouds";
+"color.suggestion.yellow.1" = "🌸 Lots of yellow — try looking at purple flowers";
+"color.suggestion.yellow.2" = "🏔️ Warm colors for a while — look at cool-toned scenery far away";
+"color.suggestion.purple.0" = "🌻 Purplish screen — balance with bright yellow-green";
+"color.suggestion.purple.1" = "☀️ Lots of purple — try looking at sunny scenery";
+"color.suggestion.purple.2" = "🌼 Dark tones for a while — look at bright warm colors";
+"color.suggestion.orange.0" = "🌊 Orange-toned screen — relax with the blue sky";
+"color.suggestion.orange.1" = "🐬 Warm tones for a while — look at cool blue-greens";
+"color.suggestion.orange.2" = "⛅ Lots of orange — try looking far at the blue sky";
+"color.suggestion.neutral.0" = "👍 Screen colors are well balanced — keep it up!";
+"color.suggestion.neutral.1" = "🌈 Your eyes need to see colorful things";
+"color.suggestion.neutral.2" = "🏞️ Try looking at the natural scenery outside";

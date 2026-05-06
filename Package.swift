@@ -4,6 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "EyeGuard",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v14)
     ],
@@ -13,7 +14,8 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "EyeGuard",
-            path: "EyeGuard/Sources"
+            path: "EyeGuard/Sources",
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "EyeGuardTests",

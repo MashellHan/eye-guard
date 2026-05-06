@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 /// SwiftUI preferences window with sections for break intervals, durations,
@@ -92,31 +93,77 @@ struct PreferencesView: View {
         TabView {
             breakIntervalsTab
                 .tabItem {
-                    Label("Breaks", systemImage: "clock")
+                    Label(L("prefs.tab.breaks"), systemImage: "clock")
                 }
 
             notificationsTab
                 .tabItem {
-                    Label("Notifications", systemImage: "bell")
+                    Label(L("prefs.tab.notifications"), systemImage: "bell")
                 }
 
             soundTab
                 .tabItem {
-                    Label("Sound", systemImage: "speaker.wave.2")
+                    Label(L("prefs.tab.sound"), systemImage: "speaker.wave.2")
                 }
 
             generalTab
                 .tabItem {
-                    Label("General", systemImage: "gear")
+                    Label(L("prefs.tab.general"), systemImage: "gear")
                 }
 
             reportsTab
                 .tabItem {
-                    Label("Reports", systemImage: "doc.text")
+                    Label(L("prefs.tab.reports"), systemImage: "doc.text")
+                }
+
+            languageTab
+                .tabItem {
+                    Label(L("prefs.tab.language"), systemImage: "globe")
                 }
         }
         .frame(width: 480, height: 460)
         .padding()
+    }
+
+    // MARK: - Language Tab (i18n)
+
+    /// Three-state picker bound to `LanguageManager`. Switching writes the
+    /// new preference + AppleLanguages to UserDefaults; we then prompt the
+    /// user to restart so SwiftUI / NSLocalizedString re-resolve their
+    /// bundle lookups (no reliable hot-reload path on macOS).
+    @State private var languageSelection: AppLanguage = LanguageManager.shared.preference
+
+    private var languageTab: some View {
+        Form {
+            Section {
+                Picker("", selection: $languageSelection) {
+                    Text(L("prefs.language.follow_system")).tag(AppLanguage.system)
+                    Text(L("prefs.language.chinese")).tag(AppLanguage.chinese)
+                    Text(L("prefs.language.english")).tag(AppLanguage.english)
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+                .onChange(of: languageSelection) { _, new in
+                    handleLanguageChange(new)
+                }
+            } header: {
+                Label(L("prefs.language.section_title"), systemImage: "globe")
+            }
+        }
+        .formStyle(.grouped)
+    }
+
+    private func handleLanguageChange(_ new: AppLanguage) {
+        let changed = LanguageManager.shared.setPreference(new)
+        guard changed else { return }
+        let alert = NSAlert()
+        alert.messageText = L("prefs.language.restart_required.title")
+        alert.informativeText = L("prefs.language.restart_required.body")
+        alert.addButton(withTitle: L("prefs.language.restart_required.quit_button"))
+        alert.addButton(withTitle: L("prefs.language.restart_required.later_button"))
+        if alert.runModal() == .alertFirstButtonReturn {
+            NSApplication.shared.terminate(nil)
+        }
     }
 
     // MARK: - Break Intervals Tab
@@ -125,7 +172,7 @@ struct PreferencesView: View {
         Form {
             // Reminder Mode selector (v2.4)
             Section {
-                Picker("Mode", selection: $reminderModeRaw) {
+                Picker(L("prefs.section.mode"), selection: $reminderModeRaw) {
                     ForEach(ReminderMode.allCases, id: \.rawValue) { mode in
                         Label(mode.displayName, systemImage: mode.iconName)
                             .tag(mode.rawValue)
@@ -139,75 +186,75 @@ struct PreferencesView: View {
                     ReminderModeSummaryView(mode: mode)
                 }
             } header: {
-                Label("Reminder Mode 提醒模式", systemImage: "dial.medium")
+                Label(L("prefs.section.reminder_mode"), systemImage: "dial.medium")
             }
 
             // Only show sliders for Custom mode
             if reminderMode == .custom {
                 Section {
                     intervalSlider(
-                        title: "Micro Break Interval",
+                        title: L("prefs.field.micro_interval"),
                         value: $microBreakIntervalMinutes,
                         range: 10...30,
-                        unit: "minutes",
-                        description: "20-20-20 rule: Look 20 ft away every 20 min"
+                        unit: L("prefs.unit.minutes"),
+                        description: L("prefs.desc.micro_interval")
                     )
 
                     durationSlider(
-                        title: "Micro Break Duration",
+                        title: L("prefs.field.micro_duration"),
                         value: $microBreakDurationSeconds,
                         range: 10...60,
-                        unit: "seconds",
-                        description: "How long to rest your eyes"
+                        unit: L("prefs.unit.seconds"),
+                        description: L("prefs.desc.micro_duration")
                     )
                 } header: {
-                    Label("Micro Break (20-20-20 Rule)", systemImage: "eye")
+                    Label(L("prefs.section.micro_break"), systemImage: "eye")
                 }
 
                 Section {
                     intervalSlider(
-                        title: "Macro Break Interval",
+                        title: L("prefs.field.macro_interval"),
                         value: $macroBreakIntervalMinutes,
                         range: 30...90,
-                        unit: "minutes",
-                        description: "OSHA recommendation: break every 60 min"
+                        unit: L("prefs.unit.minutes"),
+                        description: L("prefs.desc.macro_interval")
                     )
 
                     durationSlider(
-                        title: "Macro Break Duration",
+                        title: L("prefs.field.macro_duration"),
                         value: $macroBreakDurationMinutes,
                         range: 3...15,
-                        unit: "minutes",
-                        description: "Get up, stretch, move around"
+                        unit: L("prefs.unit.minutes"),
+                        description: L("prefs.desc.macro_duration")
                     )
                 } header: {
-                    Label("Macro Break (Hourly)", systemImage: "cup.and.saucer")
+                    Label(L("prefs.section.macro_break"), systemImage: "cup.and.saucer")
                 }
 
                 Section {
                     intervalSlider(
-                        title: "Mandatory Break Interval",
+                        title: L("prefs.field.mandatory_interval"),
                         value: $mandatoryBreakIntervalMinutes,
                         range: 60...180,
-                        unit: "minutes",
-                        description: "EU directive: max 2 hours continuous use"
+                        unit: L("prefs.unit.minutes"),
+                        description: L("prefs.desc.mandatory_interval")
                     )
 
                     durationSlider(
-                        title: "Mandatory Break Duration",
+                        title: L("prefs.field.mandatory_duration"),
                         value: $mandatoryBreakDurationMinutes,
                         range: 10...30,
-                        unit: "minutes",
-                        description: "A full reset: walk, hydrate, rest eyes"
+                        unit: L("prefs.unit.minutes"),
+                        description: L("prefs.desc.mandatory_duration")
                     )
                 } header: {
-                    Label("Mandatory Break (Extended)", systemImage: "figure.walk")
+                    Label(L("prefs.section.mandatory_break"), systemImage: "figure.walk")
                 }
 
                 Section {
                     HStack {
                         Spacer()
-                        Button("Reset to Defaults") {
+                        Button(L("prefs.reports.reset_to_defaults")) {
                             resetBreakDefaults()
                         }
                         .foregroundStyle(.secondary)
@@ -225,9 +272,9 @@ struct PreferencesView: View {
             Section {
                 Toggle(isOn: $isTier1Enabled) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Tier 1 — Gentle Notification")
+                        Text(L("prefs.tier1.title"))
                             .font(.body)
-                        Text("macOS notification center banner")
+                        Text(L("prefs.tier1.description"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -235,9 +282,9 @@ struct PreferencesView: View {
 
                 Toggle(isOn: $isTier2Enabled) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Tier 2 — Floating Overlay")
+                        Text(L("prefs.tier2.title"))
                             .font(.body)
-                        Text("Floating window reminder on screen")
+                        Text(L("prefs.tier2.description"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -245,21 +292,21 @@ struct PreferencesView: View {
 
                 Toggle(isOn: $isTier3Enabled) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Tier 3 — Full-Screen Overlay")
+                        Text(L("prefs.tier3.title"))
                             .font(.body)
-                        Text("Full-screen break enforcement for mandatory breaks")
+                        Text(L("prefs.tier3.description"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
             } header: {
-                Label("Notification Tiers", systemImage: "bell.badge")
+                Label(L("prefs.section.notification_tiers"), systemImage: "bell.badge")
             }
 
             Section {
-                Toggle("Notification Sound", isOn: $isSoundEnabled)
+                Toggle(L("prefs.toggle.notification_sound"), isOn: $isSoundEnabled)
             } header: {
-                Label("Sound", systemImage: "speaker.wave.2")
+                Label(L("prefs.section.notification_sound"), systemImage: "speaker.wave.2")
             }
         }
         .formStyle(.grouped)
@@ -270,28 +317,28 @@ struct PreferencesView: View {
     private var generalTab: some View {
         Form {
             Section {
-                Toggle("Launch at Login", isOn: $launchAtLogin)
+                Toggle(L("prefs.general.start_at_login"), isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { _, newValue in
                         handleLaunchAtLoginChange(newValue)
                     }
 
                 Toggle(isOn: $showInDock) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Show in Dock")
+                        Text(L("prefs.show_in_dock.title"))
                             .font(.body)
-                        Text("EyeGuard is a menu bar app by default")
+                        Text(L("prefs.show_in_dock.description"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
             } header: {
-                Label("Startup", systemImage: "power")
+                Label(L("prefs.section.startup"), systemImage: "power")
             }
 
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text("Night Mode Start")
+                        Text(L("prefs.night_mode.start_label"))
                         Spacer()
                         Text("\(Int(nightModeStartHour)):00")
                             .font(.system(.body, design: .monospaced))
@@ -299,7 +346,7 @@ struct PreferencesView: View {
                     }
 
                     Slider(value: $nightModeStartHour, in: 20...23, step: 1) {
-                        Text("Night Mode Start")
+                        Text(L("prefs.night_mode.start_label"))
                     } minimumValueLabel: {
                         Text("20")
                             .font(.caption2)
@@ -308,24 +355,24 @@ struct PreferencesView: View {
                             .font(.caption2)
                     }
 
-                    Text("Late Night Guardian activates after this hour with gentler reminders")
+                    Text(L("prefs.night_mode.description"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             } header: {
-                Label("Night Mode 深夜提醒", systemImage: "moon.stars")
+                Label(L("prefs.section.night_mode"), systemImage: "moon.stars")
             }
 
             Section {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("EyeGuard v2.4")
+                    Text(L("prefs.about.version_format", "2.4"))
                         .font(.headline)
-                    Text("Protect your eyes with science-based break reminders")
+                    Text(L("prefs.about.tagline"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             } header: {
-                Label("About", systemImage: "info.circle")
+                Label(L("prefs.section.about"), systemImage: "info.circle")
             }
         }
         .formStyle(.grouped)
@@ -336,11 +383,11 @@ struct PreferencesView: View {
     private var soundTab: some View {
         Form {
             Section {
-                Toggle("Mute All Sounds", isOn: $soundMuted)
+                Toggle(L("prefs.sound.mute_all"), isOn: $soundMuted)
 
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text("Volume")
+                        Text(L("prefs.sound.volume"))
                         Spacer()
                         Text("\(Int(soundVolume * 100))%")
                             .font(.system(.body, design: .monospaced))
@@ -348,7 +395,7 @@ struct PreferencesView: View {
                     }
 
                     Slider(value: $soundVolume, in: 0...1, step: 0.05) {
-                        Text("Volume")
+                        Text(L("prefs.sound.volume"))
                     } minimumValueLabel: {
                         Image(systemName: "speaker.fill")
                             .font(.caption2)
@@ -359,27 +406,27 @@ struct PreferencesView: View {
                     .disabled(soundMuted)
                 }
             } header: {
-                Label("Sound Effects", systemImage: "speaker.wave.2")
+                Label(L("prefs.section.sound_effects"), systemImage: "speaker.wave.2")
             }
 
             Section {
-                Picker("Ambient Sound", selection: $ambientPreset) {
+                Picker(L("prefs.sound.ambient_picker"), selection: $ambientPreset) {
                     ForEach(SoundManager.AmbientPreset.allCases, id: \.rawValue) { preset in
                         Text(preset.rawValue).tag(preset.rawValue)
                     }
                 }
 
-                Text("Ambient nature sounds play softly during breaks to help you relax.")
+                Text(L("prefs.sound.ambient_description"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
-                Button("Preview Sound") {
+                Button(L("prefs.sound.preview")) {
                     previewAmbientSound()
                 }
                 .font(.caption)
                 .disabled(soundMuted)
             } header: {
-                Label("Ambient Sounds (During Breaks)", systemImage: "leaf")
+                Label(L("prefs.section.ambient_sounds"), systemImage: "leaf")
             }
 
             Section {
@@ -387,33 +434,33 @@ struct PreferencesView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "bell")
                             .foregroundStyle(.teal)
-                        Text("Break Start")
+                        Text(L("prefs.sound.event.break_start"))
                         Spacer()
-                        Text("Gentle chime")
+                        Text(L("prefs.sound.event.break_start_detail"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     HStack(spacing: 6) {
                         Image(systemName: "star")
                             .foregroundStyle(.yellow)
-                        Text("Break Complete")
+                        Text(L("prefs.sound.event.break_complete"))
                         Spacer()
-                        Text("Celebration tone")
+                        Text(L("prefs.sound.event.break_complete_detail"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     HStack(spacing: 6) {
                         Image(systemName: "lightbulb")
                             .foregroundStyle(.orange)
-                        Text("Tip Rotation")
+                        Text(L("prefs.sound.event.tip_rotation"))
                         Spacer()
-                        Text("Soft pop")
+                        Text(L("prefs.sound.event.tip_rotation_detail"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
             } header: {
-                Label("Sound Events", systemImage: "music.note.list")
+                Label(L("prefs.section.sound_events"), systemImage: "music.note.list")
             }
         }
         .formStyle(.grouped)
@@ -435,10 +482,10 @@ struct PreferencesView: View {
     private var reportsTab: some View {
         Form {
             Section {
-                Toggle("Auto-Generate Daily Report", isOn: $autoGenerateReport)
+                Toggle(L("prefs.reports.auto_generate"), isOn: $autoGenerateReport)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Report Directory")
+                    Text(L("prefs.reports.directory_label"))
                         .font(.body)
                     Text(reportDirectory)
                         .font(.caption)
@@ -446,14 +493,14 @@ struct PreferencesView: View {
                         .lineLimit(2)
                         .truncationMode(.middle)
 
-                    Button("Open in Finder") {
+                    Button(L("prefs.reports.open_in_finder")) {
                         let url = URL(fileURLWithPath: reportDirectory)
                         NSWorkspace.shared.open(url)
                     }
                     .font(.caption)
                 }
             } header: {
-                Label("Daily Reports", systemImage: "doc.text")
+                Label(L("prefs.section.daily_reports"), systemImage: "doc.text")
             }
         }
         .formStyle(.grouped)

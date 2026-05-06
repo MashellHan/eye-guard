@@ -1,0 +1,704 @@
+/* EyeGuard — 简体中文 */
+
+/* ===== Common ===== */
+"common.button.ok" = "好";
+"common.button.cancel" = "取消";
+"common.button.close" = "关闭";
+"common.button.start" = "开始";
+"common.button.skip" = "跳过";
+"common.button.next" = "下一个";
+"common.button.done" = "完成";
+"common.label.minutes_format" = "%d 分钟";
+"common.label.seconds_format" = "%d 秒";
+"common.label.hours_format" = "%.1f 小时";
+"common.label.percent_format" = "%d%%";
+"common.unit.hours_short" = "时";
+
+/* ===== Menu Bar ===== */
+"menubar.title" = "EyeGuard";
+"menubar.section.health_score" = "护眼分数";
+"menubar.section.today_stats" = "今日数据";
+"menubar.section.ai_insight" = "AI 洞察";
+"menubar.section.next_break" = "下次休息";
+"menubar.section.last_break" = "距上次休息";
+"menubar.last_break.just_rested" = "刚刚休息过 ✨";
+"menubar.next_break.remaining" = "还剩 %@";
+"menubar.row.breaks" = "休息";
+"menubar.row.skipped" = "跳过";
+"menubar.row.exercises" = "眼操";
+"menubar.row.screen" = "屏幕时长";
+"menubar.action.take_break" = "休息";
+"menubar.action.exercise" = "眼操";
+"menubar.action.tip" = "贴士";
+"menubar.action.report" = "报告";
+"menubar.action.dashboard" = "数据面板";
+"menubar.action.preferences" = "偏好设置…";
+"menubar.action.quit" = "退出";
+"menubar.section.display_mode" = "显示模式";
+"menubar.state.paused" = "已暂停";
+"menubar.state.active" = "运行中";
+"menubar.click_hint" = "点击某行查看为什么没拿满";
+
+/* ===== Notch ===== */
+"notch.continuous.title" = "持续用眼";
+"notch.continuous.target" = "/ 20:00";
+"notch.health.title" = "护眼分";
+"notch.health.score_max" = "/ 100";
+"notch.health.click_hint" = "点击某行查看为什么没拿满";
+"notch.health.report_help" = "查看今日报告";
+"notch.next_break.title" = "下次休息";
+"notch.compact_stats.done" = "已休息";
+"notch.compact_stats.skip" = "跳过";
+"notch.compact_stats.exercise" = "眼操";
+"notch.compact_stats.screen" = "屏幕";
+"notch.action.take_break_now" = "立即休息";
+"notch.action.exercise" = "眼操";
+"notch.action.tip" = "贴士";
+"notch.footer.dashboard" = "数据面板";
+"notch.footer.settings" = "设置";
+"notch.footer.quit" = "退出";
+"notch.collapsed.suffix.break" = "→ 休息";
+"notch.collapsed.suffix.rest" = "休息中";
+"notch.collapsed.resting" = "正在休息,已 %@";
+"notch.collapsed.next_break_in" = "%@ 后休息";
+"notch.collapsed.state.fresh" = "状态良好";
+"notch.collapsed.state.warming" = "略感疲劳";
+"notch.collapsed.state.stressed" = "用眼过度";
+"notch.collapsed.state.overdue" = "超时 — 该休息了";
+"notch.collapsed.state.resting" = "休息中";
+"notch.tip_banner.dismiss_a11y" = "关闭贴士";
+"notch.placeholder.collapsed_a11y" = "Notch 收起指示";
+"notch.placeholder.title" = "你好,Notch";
+"notch.placeholder.subtitle" = "Phase 1 — 仅外壳";
+"notch.report_title" = "EyeGuard 报告 — %@";
+
+/* ===== Overlay ===== */
+"overlay.tier1.title" = "该休息眼睛了!";
+"overlay.tier2.score_format" = "护眼分数:%d/100";
+"overlay.tier2.button.take_break" = "休息";
+"overlay.tier2.button.skip" = "跳过";
+"overlay.tier2.button.later_format" = "稍后(剩 %d 次)";
+"overlay.tier2.button.start_exercise" = "开始眼保健操";
+"overlay.tier2.encouragement.excellent" = "继续保持!";
+"overlay.tier2.encouragement.good" = "做得不错。";
+"overlay.tier2.encouragement.warn" = "休息一下 — 眼睛需要放松。";
+"overlay.tier2.encouragement.urgent" = "你的眼睛真的需要休息了。";
+"overlay.instruction.micro" = "看 6 米外的物体。";
+"overlay.instruction.macro" = "起身活动一下,让眼睛休息。";
+"overlay.instruction.mandatory" = "离开屏幕,完整休息一段时间。";
+"overlay.fullscreen.title.micro" = "阿普提醒你:休息 20 秒 👀";
+"overlay.fullscreen.title.macro" = "阿普提醒你:认真休息一下 🌿";
+"overlay.fullscreen.title.mandatory" = "阿普坚持:离开屏幕 ⚠️";
+"overlay.fullscreen.elapsed_format" = "共 %@";
+"overlay.fullscreen.score_format" = "眼睛健康分:%d/100";
+"overlay.fullscreen.exercises_today_format" = "今日眼保健操:%d/%d";
+"overlay.fullscreen.start_exercise" = "开始眼保健操";
+"overlay.fullscreen.skip" = "跳过休息";
+"overlay.mandatory_lock_warning" = "⚠️ 强制休息期间无法关闭";
+"overlay.tip_intro" = "护眼贴士";
+"overlay.tip.source_format" = "来源:%@";
+"overlay.tip.next" = "下一条";
+
+/* ===== Preferences ===== */
+"prefs.title" = "偏好设置";
+"prefs.tab.breaks" = "休息";
+"prefs.tab.notifications" = "通知";
+"prefs.tab.sound" = "声音";
+"prefs.tab.general" = "通用";
+"prefs.tab.reports" = "报告";
+"prefs.tab.language" = "语言";
+"prefs.section.mode" = "模式";
+"prefs.section.reminder_modes" = "提醒模式";
+"prefs.section.sounds" = "通知声音";
+"prefs.section.general" = "通用";
+"prefs.section.night_mode" = "深夜提醒";
+"prefs.section.reports" = "报告";
+"prefs.section.language" = "语言";
+"prefs.general.start_at_login" = "登录时启动";
+"prefs.general.show_in_dock" = "在程序坞中显示";
+"prefs.general.menu_icon" = "菜单栏图标";
+"prefs.reports.auto_generate" = "自动生成每日报告";
+"prefs.reports.open_in_finder" = "在访达中显示";
+"prefs.reports.reset_to_defaults" = "恢复默认";
+"prefs.about.version_format" = "EyeGuard v%@";
+"prefs.language.section_title" = "语言 / Language";
+"prefs.language.follow_system" = "跟随系统";
+"prefs.language.chinese" = "中文";
+"prefs.language.english" = "English";
+"prefs.language.restart_required.title" = "需要重启";
+"prefs.language.restart_required.body" = "EyeGuard 需要重启才能应用新的语言。";
+"prefs.language.restart_required.quit_button" = "立即退出";
+"prefs.language.restart_required.later_button" = "稍后";
+
+/* ===== Preferences — Breaks tab ===== */
+"prefs.section.reminder_mode" = "提醒模式";
+"prefs.section.micro_break" = "微休息(20-20-20 法则)";
+"prefs.section.macro_break" = "正式休息(每小时)";
+"prefs.section.mandatory_break" = "强制休息(扩展)";
+"prefs.field.micro_interval" = "微休息间隔";
+"prefs.field.micro_duration" = "微休息时长";
+"prefs.field.macro_interval" = "正式休息间隔";
+"prefs.field.macro_duration" = "正式休息时长";
+"prefs.field.mandatory_interval" = "强制休息间隔";
+"prefs.field.mandatory_duration" = "强制休息时长";
+"prefs.desc.micro_interval" = "20-20-20 法则:每 20 分钟看 6 米外";
+"prefs.desc.micro_duration" = "让眼睛休息多久";
+"prefs.desc.macro_interval" = "OSHA 建议:每 60 分钟休息一次";
+"prefs.desc.macro_duration" = "起身、伸展、活动一下";
+"prefs.desc.mandatory_interval" = "欧盟指令:连续用眼最多 2 小时";
+"prefs.desc.mandatory_duration" = "完整复位:走动、补水、放松眼睛";
+"prefs.unit.minutes" = "分钟";
+"prefs.unit.seconds" = "秒";
+
+/* ===== Preferences — Notifications tab ===== */
+"prefs.section.notification_tiers" = "通知等级";
+"prefs.section.notification_sound" = "声音";
+"prefs.tier1.title" = "等级 1 — 轻提醒";
+"prefs.tier1.description" = "macOS 通知中心横幅";
+"prefs.tier2.title" = "等级 2 — 浮动覆盖层";
+"prefs.tier2.description" = "屏幕上的浮动窗口提醒";
+"prefs.tier3.title" = "等级 3 — 全屏覆盖";
+"prefs.tier3.description" = "强制休息时的全屏强制";
+"prefs.toggle.notification_sound" = "通知声音";
+
+/* ===== Preferences — General tab ===== */
+"prefs.section.startup" = "启动";
+"prefs.show_in_dock.title" = "在程序坞中显示";
+"prefs.show_in_dock.description" = "EyeGuard 默认是菜单栏应用";
+"prefs.night_mode.start_label" = "深夜模式开始时间";
+"prefs.night_mode.description" = "深夜守护在该时间后启动,提醒更柔和";
+"prefs.section.about" = "关于";
+"prefs.about.tagline" = "用基于科学的休息提醒守护你的双眼";
+
+/* ===== Preferences — Sound tab ===== */
+"prefs.section.sound_effects" = "音效";
+"prefs.sound.mute_all" = "静音所有声音";
+"prefs.sound.volume" = "音量";
+"prefs.section.ambient_sounds" = "环境音(休息期间)";
+"prefs.sound.ambient_picker" = "环境音";
+"prefs.sound.ambient_description" = "休息期间柔和地播放自然环境音,帮助你放松。";
+"prefs.sound.preview" = "试听";
+"prefs.section.sound_events" = "声音事件";
+"prefs.sound.event.break_start" = "休息开始";
+"prefs.sound.event.break_start_detail" = "轻柔铃声";
+"prefs.sound.event.break_complete" = "休息完成";
+"prefs.sound.event.break_complete_detail" = "庆祝音";
+"prefs.sound.event.tip_rotation" = "贴士轮换";
+"prefs.sound.event.tip_rotation_detail" = "轻快弹音";
+
+/* ===== Preferences — Reports tab ===== */
+"prefs.section.daily_reports" = "每日报告";
+"prefs.reports.directory_label" = "报告目录";
+
+/* ===== MenuBar tooltips ===== */
+"menubar.resume_help" = "继续";
+"menubar.pause_help" = "暂停";
+"menubar.reset_session_help" = "重置会话";
+
+/* ===== Reminder Mode / BreakType ===== */
+"reminder.tier.tier1" = "等级 1 — 轻提示";
+"reminder.tier.tier2" = "等级 2 — 模态弹窗";
+"reminder.tier.tier3" = "等级 3 — 全屏覆盖";
+"reminder.dismiss.direct" = "直接(无需等待)";
+"reminder.dismiss.tiered" = "分级(忽略后升级)";
+"reminder.column.break_type" = "休息类型";
+"reminder.column.notification" = "通知";
+"reminder.column.dismiss" = "关闭方式";
+"reminder.escalation.direct" = "直接(无等待)";
+"reminder.escalation.tiered_format" = "分级(%d分 → %d分)";
+"reminder.escalation_format" = "升级:%@";
+"reminder.row.micro" = "微休息(20 分钟)";
+"reminder.row.macro" = "正式休息(60 分钟)";
+"reminder.row.mandatory" = "强制休息(2 小时)";
+
+"breaktype.micro" = "微休息";
+"breaktype.macro" = "正式休息";
+"breaktype.mandatory" = "强制休息";
+
+"tier.system" = "系统通知";
+"tier.floating" = "浮动弹窗";
+"tier.fullscreen" = "全屏覆盖";
+
+"dismiss.skippable" = "可跳过";
+"dismiss.postpone_only" = "仅可延后";
+"dismiss.mandatory" = "强制执行";
+
+"reminder_mode.gentle.name" = "温和";
+"reminder_mode.aggressive.name" = "积极";
+"reminder_mode.strict.name" = "严格";
+"reminder_mode.custom.name" = "自定义";
+"reminder_mode.gentle.description" = "温和提醒,容易关闭";
+"reminder_mode.aggressive.description" = "显眼弹窗,不易忽略";
+"reminder_mode.strict.description" = "全屏强制,必须完成休息";
+"reminder_mode.custom.description" = "手动配置每种休息的提醒方式";
+
+"trend.improving" = "进步中";
+"trend.stable" = "稳定";
+"trend.declining" = "下降中";
+
+/* ===== Display Mode ===== */
+"mode.apu" = "阿普吉祥物";
+"mode.notch" = "动态刘海";
+
+/* ===== Insight ===== */
+"insight.menubar.excellent" = "🤖 分数 %d · 今天用眼非常棒!";
+"insight.menubar.need_more_breaks" = "🤖 分数 %d · 多休息几次保持状态。";
+"insight.menubar.room_for_improvement" = "🤖 分数 %d · 还有提升空间 — 试着休息一下。";
+"insight.menubar.eyes_need_rest" = "🤖 分数 %d · 眼睛真的需要休息了。";
+"insight.compare.first_day" = "今天是第一天 — 加油!";
+"insight.compare.improving" = "比昨天进步 — 干得漂亮。";
+"insight.compare.declining" = "比昨天下降 — 调整一下节奏。";
+"insight.compare.steady" = "与昨天持平 — 稳定发挥。";
+"insight.afternoon" = "🤖 下午容易疲劳 — 注意节奏。";
+"insight.evening" = "🤖 傍晚:减少屏幕时间。";
+"insight.low_score" = "🤖 分数 %d — 眼睛需要休息了。";
+
+/* ===== Daily Report ===== */
+"report.title_format" = "EyeGuard 每日报告 — %@";
+"report.section.executive" = "📝 执行摘要";
+"report.section.summary" = "📊 每日汇总";
+"report.section.hourly" = "📈 小时分布";
+"report.section.compliance" = "🔄 休息执行情况";
+"report.section.longest_session" = "🏆 最长持续用眼";
+"report.section.recommendations" = "💡 个性化建议";
+"report.section.break_log" = "📋 详细休息记录";
+"report.section.session_deep_dive" = "🔎 会话深度分析";
+"report.section.behavioral" = "🧠 行为洞察";
+"report.section.action_plan" = "🎯 明日计划";
+"report.section.ai" = "🤖 AI 洞察";
+"report.section.patterns" = "🔍 模式分析";
+"report.section.tip_of_day" = "💡 今日贴士";
+"report.label.total_screen" = "总屏幕时间";
+"report.label.breaks_taken" = "完成休息";
+"report.label.breaks_skipped" = "跳过休息";
+"report.label.exercises_completed" = "完成眼操";
+"report.label.health_score" = "护眼分";
+"report.label.longest_session" = "最长持续用眼";
+"report.window.reveal_in_finder" = "在访达中显示";
+"report.window.copy_markdown" = "复制 Markdown";
+"report.window.close" = "关闭";
+
+/* ===== Dashboard ===== */
+"dashboard.tab.today" = "今日";
+"dashboard.tab.history" = "历史";
+"dashboard.range.7days" = "7 天";
+"dashboard.range.30days" = "30 天";
+"dashboard.metric.breaks_taken" = "完成休息";
+"dashboard.metric.breaks_skipped" = "跳过休息";
+"dashboard.metric.screen_time" = "屏幕时间";
+"dashboard.metric.longest_session" = "最长会话";
+"dashboard.metric.trend" = "趋势";
+"dashboard.metric.warnings" = "警告";
+"dashboard.current_session_format" = "当前会话:%@";
+"dashboard.next_break_format" = "下次:%@,还剩 %@";
+"dashboard.section.score_breakdown" = "分数构成";
+"dashboard.section.time_range" = "时间范围";
+"dashboard.loading_history" = "正在加载历史…";
+"dashboard.no_history.title" = "暂无历史";
+"dashboard.chart.daily_screen_time" = "每日屏幕时间";
+"dashboard.chart.hours" = "小时";
+"dashboard.chart.health_score_trend" = "护眼分趋势";
+"dashboard.chart.score" = "分数";
+"dashboard.summary.avg_score" = "平均分";
+"dashboard.summary.total_breaks" = "总休息次数";
+"dashboard.summary.total_screen" = "总屏幕时间";
+
+/* ===== Exercises ===== */
+"exercise.distance.near" = "近";
+"exercise.distance.far" = "远";
+"exercise.duration_format" = "%d 秒";
+"exercise.session.title_emoji" = "👋 眼保健操时间到!";
+"exercise.session.subtitle" = "Eye Exercise Time!";
+"exercise.session.total_format" = "共 %d 组练习";
+"exercise.session.estimated_format" = "预计时间:约 %d 分 %d 秒";
+"exercise.session.voice_guide" = "语音指导";
+"exercise.session.start" = "开始练习";
+"exercise.session.skip" = "跳过";
+"exercise.session.progress_format" = "第 %d/%d 组";
+"exercise.session.next" = "下一个";
+"exercise.session.done" = "完成";
+"exercise.session.complete.title" = "🎉 太棒了!";
+"exercise.session.complete.subtitle" = "眼保健操完成!";
+"exercise.session.complete.body" = "你的眼睛已经得到了充分的放松!";
+"exercise.session.completed_count_format" = "完成练习:%d 组";
+"exercise.session.duration_label" = "用时:";
+"exercise.session.close" = "关闭";
+
+/* ===== Mascot ===== */
+"mascot.menu.take_break_now" = "立即休息";
+"mascot.menu.snooze_5min" = "推迟 5 分钟";
+"mascot.menu.eye_exercises" = "眼保健操";
+"mascot.menu.show_tip" = "护眼贴士";
+"mascot.menu.dashboard" = "数据面板";
+"mascot.menu.generate_report" = "生成报告";
+"mascot.menu.settings" = "设置";
+"mascot.menu.quit" = "退出 EyeGuard";
+
+/* ===== Tips Bubble ===== */
+"tip.bubble.title" = "护眼贴士";
+
+/* ===== Color Suggestion ===== */
+"color.current" = "当前";
+"color.suggested" = "建议";
+
+/* ===== Breakdown Row ===== */
+"breakdown.a11y.score_format" = "%@ %d 分,共 %d 分";
+"breakdown.a11y.hint" = "双击查看详细说明";
+"breakdown.popover.full" = "满分 — 保持现状";
+"breakdown.popover.gap" = "还能拿满分";
+
+/* ===== Break Overlay (Tier 2 floating popup) ===== */
+"break_overlay.title" = "该休息眼睛了!";
+"break_overlay.score_format" = "护眼分数:%d/100";
+"break_overlay.motivation.excellent" = "继续保持!";
+"break_overlay.motivation.improve" = "休息一下,分数会更高!";
+"break_overlay.motivation.need_rest" = "你的眼睛需要休息!";
+"break_overlay.motivation.now" = "请立即休息!";
+"break_overlay.instruction.micro" = "看 6 米外的物体";
+"break_overlay.instruction.macro" = "起身活动一下,让眼睛休息";
+"break_overlay.instruction.mandatory" = "离开屏幕,完整休息一段时间";
+"break_overlay.button.take_break" = "休息";
+"break_overlay.button.skip" = "跳过";
+"break_overlay.button.later_format" = "稍后(剩 %d 次)";
+"break_overlay.button.start_exercise" = "开始眼保健操";
+"break_overlay.countdown_format" = "%d 秒";
+
+/* ===== Full-Screen Overlay ===== */
+"fullscreen.title.micro" = "阿普提醒你:休息 20 秒 👀";
+"fullscreen.title.macro" = "阿普提醒你:站起来活动 5 分钟 ☕";
+"fullscreen.title.mandatory" = "阿普提醒你:认真休息一下 🚶";
+"fullscreen.duration.with_minutes_format" = "共 %d:%02d";
+"fullscreen.duration.seconds_format" = "共 %d 秒";
+"fullscreen.score_format" = "眼睛健康分:%d/100";
+"fullscreen.exercises_today_format" = "今日眼保健操:%d/%d";
+"fullscreen.button.start_exercise" = "开始眼保健操";
+"fullscreen.button.skip" = "跳过休息";
+"fullscreen.tip.1" = "有意识地连续眨眼 20 次,让泪膜重新覆盖角膜";
+"fullscreen.tip.2" = "闭眼搓热双手,轻轻覆盖眼睛 20 秒(掌温法)";
+"fullscreen.tip.3" = "看向窗外最远处,持续 20 秒,放松睫状肌";
+"fullscreen.tip.4" = "用眼睛缓慢画 ∞ 字,正反方向各 5 次";
+"fullscreen.tip.5" = "近远聚焦:看手指 5 秒,再看远处 5 秒,重复 4 次";
+"fullscreen.tip.6" = "闭眼转动眼球,顺时针 5 圈,逆时针 5 圈";
+"fullscreen.tip.7" = "轻按睛明穴(鼻梁两侧)10 秒";
+"fullscreen.tip.8" = "用拇指按摩太阳穴,闭眼深呼吸 3 次";
+"fullscreen.tip.9" = "起身走动,看看窗外的绿色或天空";
+"fullscreen.tip.10" = "用力闭眼 3 秒后睁开,重复 5 次,刺激泪腺";
+"fullscreen.tip.11" = "上下左右看各 3 秒,锻炼眼外肌";
+"fullscreen.tip.12" = "喝杯水 — 补充水分有助于缓解干眼症";
+
+/* ===== Mandatory Shake Modifier ===== */
+"shake.mandatory_warning" = "⚠️ 强制休息期间无法关闭";
+
+/* ===== System Notification (Tier 1) ===== */
+"notification.tier1.title_format" = "%@ 时间到";
+
+/* ===== Dashboard ===== */
+"dashboard.tab.today.label" = "今日";
+"dashboard.tab.history.label" = "历史";
+"dashboard.range.7days.label" = "7 天";
+"dashboard.range.30days.label" = "30 天";
+"dashboard.section.score_breakdown.title" = "分数构成";
+"dashboard.range.title" = "时间范围";
+"dashboard.loading" = "正在加载历史…";
+"dashboard.empty.body" = "首日使用后将出现历史数据。";
+"dashboard.chart.daily_screen_time.title" = "每日屏幕时间";
+"dashboard.chart.health_score_trend.title" = "护眼分趋势";
+"dashboard.chart.x.date" = "日期";
+"dashboard.chart.y.hours" = "小时";
+"dashboard.chart.y.score" = "分数";
+"dashboard.session.current_format" = "当前会话:%@";
+"dashboard.session.next_format" = "下次:%@,还剩 %@";
+
+/* ===== Exercises ===== */
+"exercise.distance.near.short" = "近";
+"exercise.distance.far.short" = "远";
+"exercise.intro.title" = "👋 眼保健操时间到!";
+"exercise.intro.subtitle" = "Eye Exercise Time!";
+"exercise.intro.total_format" = "共 %d 组练习";
+"exercise.intro.estimated_format" = "预计时间:约 %d 分 %d 秒";
+"exercise.intro.audio_toggle" = "语音指导";
+"exercise.intro.start_button" = "开始练习";
+"exercise.intro.skip_button" = "跳过";
+"exercise.progress_format" = "%d / %d";
+"exercise.progress.percent_format" = "%d%%";
+"exercise.next" = "下一个";
+"exercise.complete" = "完成";
+"exercise.skip" = "跳过";
+"exercise.complete.title" = "🎉 太棒了!";
+"exercise.complete.subtitle" = "眼保健操完成!";
+"exercise.complete.body" = "你的眼睛已经得到了充分的放松!";
+"exercise.complete.completed_label" = "完成练习:";
+"exercise.complete.duration_label" = "用时:";
+"exercise.complete.count_format" = "%d 组";
+"exercise.complete.duration_format" = "%d 分 %d 秒";
+"exercise.complete.close" = "关闭";
+"exercise.duration_seconds_format" = "%d 秒";
+
+"exercise.name.lookAround" = "环视四周";
+"exercise.name.nearFar" = "远近交替";
+"exercise.name.circularMotion" = "眼球绕环";
+"exercise.name.palmWarming" = "掌温敷眼";
+"exercise.name.rapidBlink" = "快速眨眼";
+
+/* ===== Mascot Context Menu ===== */
+"mascot.context.take_break" = "立即休息";
+"mascot.context.snooze" = "推迟 5 分钟";
+"mascot.context.exercises" = "眼保健操";
+"mascot.context.show_tip" = "护眼贴士";
+"mascot.context.dashboard" = "数据面板";
+"mascot.context.report" = "生成报告";
+"mascot.context.settings" = "设置";
+"mascot.context.quit" = "退出 EyeGuard";
+
+/* ===== Tip Bubble ===== */
+"tip_bubble.header" = "护眼贴士";
+"tip_bubble.source_format" = "来源:%@";
+"tip_bubble.next" = "下一条";
+
+/* ===== Color Suggestion ===== */
+"color_suggest.current" = "当前";
+"color_suggest.suggested" = "建议";
+
+/* ===== Notch Placeholders ===== */
+"placeholder.expanded.title" = "你好,Notch";
+"placeholder.expanded.subtitle" = "Phase 1 — 仅外壳";
+"placeholder.expanded.close" = "关闭";
+"placeholder.collapsed.a11y" = "Notch 收起指示";
+
+/* ===== Report Window ===== */
+"report_window.reveal" = "在访达中显示";
+"report_window.copy" = "复制 Markdown";
+"report_window.close" = "关闭";
+
+/* ===== Daily Report (NEW localized headers/sections) ===== */
+"report.title_md" = "EyeGuard 每日报告";
+"report.section.summary_h" = "每日汇总";
+"report.section.executive_h" = "执行摘要";
+"report.section.hourly_h" = "小时分布";
+"report.section.compliance_h" = "休息执行情况";
+"report.section.longest_h" = "最长持续用眼";
+"report.section.recommend_h" = "个性化建议";
+"report.section.break_log_h" = "详细休息记录";
+"report.section.session_dive_h" = "会话深度分析";
+"report.section.behavioral_h" = "行为洞察";
+"report.section.action_plan_h" = "明日计划";
+"report.section.ai_h" = "AI 洞察";
+"report.section.patterns_h" = "模式分析";
+"report.section.tip_h" = "今日贴士";
+"report.section.score_breakdown_h" = "分数构成";
+"report.section.streaks_h" = "连续记录";
+"report.section.time_pattern_h" = "时段模式";
+"report.section.observations_h" = "关键观察";
+"report.section.by_type_h" = "按类型";
+"report.col.metric" = "指标";
+"report.col.value" = "数值";
+"report.col.component" = "组成";
+"report.col.score" = "分数";
+"report.col.max" = "满分";
+"report.col.bar" = "柱状";
+"report.col.hour" = "小时";
+"report.col.breaks_taken" = "已休息";
+"report.col.breaks_skipped" = "已跳过";
+"report.col.activity" = "活动";
+"report.col.type" = "类型";
+"report.col.taken" = "完成";
+"report.col.skipped" = "跳过";
+"report.col.rate" = "比率";
+"report.col.index" = "序号";
+"report.col.time" = "时间";
+"report.col.status" = "状态";
+"report.col.duration" = "时长";
+"report.col.start" = "开始";
+"report.col.end" = "结束";
+"report.col.notes" = "备注";
+"report.col.period" = "时段";
+"report.col.compliance" = "执行率";
+"report.col.pattern" = "模式";
+"report.col.detail" = "详情";
+"report.label.date" = "日期";
+"report.label.total_screen" = "总屏幕时间";
+"report.label.health_score" = "护眼分";
+"report.label.breaks_taken" = "完成休息";
+"report.label.sessions" = "会话数";
+"report.label.longest_session" = "最长会话";
+"report.label.break_compliance" = "休息执行率";
+"report.label.continuous_discipline" = "持续用眼自律";
+"report.label.screen_time" = "屏幕时间";
+"report.label.break_quality" = "休息质量";
+"report.label.total" = "总计";
+"report.label.suggested" = "建议休息";
+"report.label.compliance_rate" = "执行率";
+"report.label.duration" = "时长";
+"report.label.best_hour" = "最佳时段";
+"report.label.worst_hour" = "最差时段";
+"report.label.avg_session" = "平均会话";
+"report.label.median_session" = "中位会话";
+"report.label.total_sessions" = "总会话";
+"report.status.taken" = "✅ 已完成";
+"report.status.skipped" = "❌ 已跳过";
+"report.status.ongoing" = "进行中";
+"report.note.short" = "✅ 短会话";
+"report.note.healthy" = "👍 健康";
+"report.note.long" = "⚠️ 偏长";
+"report.note.marathon" = "❌ 马拉松";
+"report.empty.no_breaks" = "*今日未记录到休息。*";
+"report.empty.no_sessions" = "*今日未记录到会话。*";
+"report.empty.no_activity" = "暂无活动记录";
+"report.date_label" = "日期";
+"report.longest.duration_label" = "时长";
+"report.longest.excellent" = "> 🌟 出色!你从未超过 20 分钟微休息间隔。";
+"report.longest.good_format" = "> 👍 不错。最长持续 %d 分钟。建议保持在 20 分钟以内。";
+"report.longest.warn_format" = "> ⚠️ 最长会话 %d 分钟。建议增加休息频率。";
+"report.longest.critical_format" = "> ❌ 你超过了 %d 分钟强制休息阈值(达到 %d 分钟)。明天请优先安排休息。";
+"report.headline.A" = "今天的护眼自律非常出色";
+"report.headline.B" = "表现强劲,仍有微调空间";
+"report.headline.C" = "尚可 — 但部分习惯需要关注";
+"report.headline.D" = "起伏较大 — 状态正在下滑";
+"report.headline.F1" = "令人担忧 — 眼睛过度疲劳";
+"report.headline.F2" = "关键 — 请优先休养";
+"report.exec.intro" = "今日概览:";
+"report.exec.bottom_line" = "结论:";
+"report.exec.score_format" = "%@ 护眼分 **%d/100**(等级 %@)";
+"report.exec.screen_format" = "🖥️ 屏幕时间:**%@ 小时**,共 **%d** 个会话";
+"report.exec.compliance_format" = "🔄 休息执行率:**%d%%**(%d/%d)";
+"report.exec.longest_format" = "⏱️ 最长持续用眼:**%d 分钟**";
+"report.exec.note.honored" = "你认真完成了休息";
+"report.exec.note.partial" = "你完成了部分休息但跳过了较多";
+"report.exec.note.skipped_most" = "你跳过了大部分休息提示";
+"report.exec.note.long_stretch_90" = "并出现一次超过 90 分钟的连续用眼";
+"report.exec.note.long_stretch_format" = "出现持续 %d 分钟的连续用眼";
+"report.exec.note.heavy_screen" = "属于高强度屏幕时间(>9 小时)";
+"report.exec.note.moderate_screen" = "属于中等强度屏幕时间";
+"report.exec.trailing.high" = " 明天保持这个节奏。";
+"report.exec.trailing.mid" = " 收紧间隔后会立刻见效。";
+"report.exec.trailing.low" = " 明天给眼睛一个恢复日会更好。";
+"report.streaks.taken_format" = "- 🔥 最长**连续休息**:**%d** 次";
+"report.streaks.skipped_format" = "- 💤 最长**连续跳过**:**%d** 次";
+"report.period.morning" = "上午(00–12)";
+"report.period.afternoon" = "下午(12–18)";
+"report.period.evening" = "晚上(18–24)";
+"report.period.morning_short" = "上午";
+"report.period.afternoon_short" = "下午";
+"report.period.evening_short" = "晚上";
+"report.observation.skip_streak_format" = "- ⚠️ 你**连续跳过 %d 次休息** — 这是眼疲劳危险区。建议升级提醒强度。";
+"report.observation.taken_streak_format" = "- ✨ 你**连续完成了 %d 次休息** — 这种节奏值得坚持。";
+"report.observation.weakest_format" = "- 🔍 表现最弱的时段是 **%@** — 明天重点关注。";
+"report.observation.long_avg_format" = "- 🕑 平均会话时长 **%d 分钟** — 试着把工作切分成 45 分钟的专注块。";
+"report.observation.exceeded_mandatory" = "- 🚨 你超过了强制休息阈值 — 明天设个硬性停止点。";
+"report.observation.none" = "- 👍 未发现警示模式。保持当前节奏。";
+"report.action.intro" = "明天按顺序执行以下事项:";
+"report.action.priority.compliance" = "**最高优先级** — 把休息提醒切到*升级*模式,承诺连续完成接下来 5 次。";
+"report.action.priority.hardcap" = "**硬性上限** — 在 90 分钟节点排日历,强制起身休息。";
+"report.action.priority.discipline" = "**自律训练** — 明早前两小时用计时器执行 20-20-20 法则。";
+"report.action.priority.reduce" = "**减少屏幕负荷** — 挑一个会议或任务在屏幕外完成(纸笔或步行通话)。";
+"report.action.priority.quality" = "**提升休息质量** — 提醒响起时,看 6 米外物体 20 秒,不要看手机。";
+"report.action.priority.hydration" = "**补水检查** — 每次休息喝一杯水。有助于眨眼频率与专注。";
+"report.action.priority.eod" = "**收工仪式** — 结束工作后做 2 分钟掌温敷眼,释放眼疲劳。";
+"report.recommendation.compliance.critical" = "- 🔴 **关键**:几乎所有休息都被跳过。请打开通知声音并切换到紧急提醒模式。";
+"report.recommendation.compliance.important" = "- 🟠 **重要**:休息执行率偏低。至少完成一半提醒,哪怕 20 秒短暂停顿也对眼睛有益。";
+"report.recommendation.compliance.suggestion" = "- 🟡 **建议**:多接受提醒并完成休息。目标是 80% 以上执行率。";
+"report.recommendation.discipline.critical" = "- 🔴 **关键**:你连续用眼时间过长。至少每 2 小时起身走动一次。";
+"report.recommendation.discipline.important" = "- 🟠 **重要**:避免长时间不间断用眼。20-20-20 法则配合规律短休息效果最佳。";
+"report.recommendation.screen.critical" = "- 🔴 **关键**:屏幕时间远超推荐的 8 小时。考虑安排无屏幕活动。";
+"report.recommendation.screen.important" = "- 🟠 **重要**:屏幕时间接近不健康水平。试着收尾工作并多休息。";
+"report.recommendation.screen.suggestion" = "- 🟡 **建议**:适度减少总屏幕时间。理想为 8 小时以内。";
+"report.recommendation.quality.important" = "- 🟠 **重要**:休息时间过短。请休息满建议时长,看向 6 米外物体。";
+"report.recommendation.quality.suggestion" = "- 🟡 **建议**:认真休息每一次。整段时间都让眼睛远离屏幕。";
+"report.recommendation.great" = "✨ **干得漂亮!**继续保持健康用眼习惯,你的护眼分非常出色。";
+"report.tip.source_prefix" = "来源:";
+"report.footer.generated_format" = "*由 EyeGuard 于 %@ 生成*";
+
+/* ===== Dashboard (additional) ===== */
+"dashboard.no_history.description" = "首次使用一天后,历史数据将在此显示。";
+
+/* ===== Exercise Session ===== */
+"exercise_session.intro.greeting" = "👋 眼保健操时间到!";
+"exercise_session.intro.subtitle" = "Eye Exercise Time!";
+"exercise_session.intro.count_format" = "共 %d 组练习";
+"exercise_session.intro.duration_format" = "预计时间:约 %d 分 %d 秒";
+"exercise_session.intro.audio_guidance" = "语音指导";
+"exercise_session.intro.start" = "开始练习";
+"exercise_session.intro.skip" = "跳过";
+"exercise_session.duration_format" = "%d秒";
+"exercise_session.progress.step_format" = "第 %d/%d 组";
+"exercise_session.nav.skip" = "跳过";
+"exercise_session.nav.next" = "下一个";
+"exercise_session.nav.finish" = "完成";
+"exercise_session.complete.headline" = "🎉 太棒了!";
+"exercise_session.complete.subtitle" = "眼保健操完成!";
+"exercise_session.complete.detail" = "你的眼睛已经得到了充分的放松!";
+"exercise_session.complete.completed_label" = "完成练习:";
+"exercise_session.complete.completed_value_format" = "%d 组";
+"exercise_session.complete.duration_label" = "用时:";
+"exercise_session.complete.duration_value_format" = "%d 分 %d 秒";
+"exercise_session.complete.close" = "关闭";
+
+/* ===== Health Score Explanations (C1) ===== */
+"report.explanation.compliance.no_breaks" = "今天还没有安排休息。\n如何拿满:按计划完成休息提醒就行。";
+"report.explanation.compliance.perfect_format" = "完成了 %1$d/%2$d 次休息(100%%)。\n保持下去就是满分。";
+"report.explanation.compliance.partial_format" = "完成了 %1$d/%2$d 次休息(%3$d%%),错过 %4$d 次。\n如何改善:错过的休息无法撤销,但最近 10 次按 2 倍权重计入,所以接下来不再跳过,这一项会较快回升。明日重新计算。";
+"report.explanation.discipline.header.under_micro_format" = "今天最长一次连续用眼 %1$d 分钟,没超过 %2$d 分钟,基础分 %3$d/%4$d。";
+"report.explanation.discipline.header.over_micro_format" = "今天最长一次连续用眼 %1$d 分钟,超过了 %2$d 分钟门槛,基础分 %3$d/%4$d。";
+"report.explanation.discipline.header.over_mandatory_format" = "今天最长一次连续用眼 %1$d 分钟,超过了 %2$d 分钟硬性上限,基础分 0。";
+"report.explanation.discipline.recovery.maxed" = "已是满分,保持下去就好。";
+"report.explanation.discipline.recovery.zero" = "恢复机制:连续 3 次按时完成休息可 +1 分。当前连续完成 0 次(上一次被跳过/推迟,streak 已清零),从下一次开始累计。";
+"report.explanation.discipline.recovery.streak_format" = "恢复机制:连续 3 次按时完成休息可 +1 分。当前已连续完成 %1$d 次,获得 +%2$d 恢复分;再坚持 %3$d 次可再 +1。跳过任意一次会清零 streak。";
+"report.explanation.screentime.under_format" = "今天屏幕时间 %1$dh %2$dm,远低于推荐上限 %3$dh。\n保持下去就是满分。";
+"report.explanation.screentime.near_format" = "今天屏幕时间 %1$dh %2$dm,接近推荐上限 %3$dh,得分按比例衰减。\n这一项今天只会下降不会回升:已累计的时间不会清零。\n避免变更糟:今天减少屏幕时间,明日重新计算。";
+"report.explanation.screentime.over_format" = "今天屏幕时间 %1$dh %2$dm,超过推荐上限 %3$dh。\n这一项今天已锁定,无法恢复。\n建议:今天剩下时间多远眺/休息,明日注意控制总时长。";
+"report.explanation.quality.header_format" = "Quality = 基础分(最多 %1$d) + 眼保健操奖励(0 或 +%2$d)";
+"report.explanation.quality.base.full_format" = "基础分 %1$d/%2$d:休息时长平均 %3$d%%,已拿满。";
+"report.explanation.quality.base.partial_format" = "基础分 %1$d/%2$d:休息时长平均只有 %3$d%%,过去提前关掉的休息无法补回。\n→ 接下来:倒计时走完再回去工作,这一项的均值会逐步上升。";
+"report.explanation.quality.base.none_format" = "基础分 %1$d/%2$d:还没完成休息,默认按满分计。";
+"report.explanation.quality.bonus.done_format" = "眼保健操奖励 +%1$d/+%1$d:今天已完成 %2$d 次,已拿到。";
+"report.explanation.quality.bonus.none_format" = "眼保健操奖励 +0/+%1$d:今天还没做。\n→ 今天就能补:从托盘菜单的「眼保健操」入口完成 1 次,这 %1$d 分立刻补回。";
+
+/* ===== Mascot Bubble (C2) ===== */
+"mascot.bubble.greeting" = "Hi! 我是阿普 👋";
+"mascot.bubble.exercise_prompt" = "👁️ 跟着做眼保健操吧…";
+"mascot.bubble.exercise_prompt_long" = "👁️ 跟着做眼保健操吧！";
+"mascot.bubble.break_complete_with_color_format" = "👏 做得好！%@";
+"mascot.bubble.break_taken" = "👏 做得好！眼睛感觉好多了吧";
+"mascot.bubble.break_skipped" = "😢 跳过休息了…眼睛会累的";
+"mascot.bubble.approaching_break_format" = "快要到%@了…";
+"mascot.bubble.encouragement_high_score" = "做得好！继续保持 💪";
+"mascot.bubble.remember_to_rest" = "记得休息哦 👀";
+"mascot.bubble.alert.micro" = "👁️ 阿普说：该休息眼睛了！看看远处20秒";
+"mascot.bubble.alert.macro" = "☕ 阿普说：休息一下吧！站起来活动5分钟";
+"mascot.bubble.alert.mandatory" = "🚶 阿普说：该站起来活动了！休息15分钟";
+"mascot.bubble.exercise_session_complete" = "👏 眼保健操做完了！好棒！";
+
+/* ===== Night Mode (C3) ===== */
+"night.duration.hours_minutes_format" = "%1$d小时%2$d分钟";
+"night.duration.minutes_format" = "%d分钟";
+"night.screentime.message_format" = "🌙 今晚屏幕时间: %@";
+
+/* ===== Color Family (C4) ===== */
+"color.family.blue" = "蓝色";
+"color.family.red" = "红色";
+"color.family.green" = "绿色";
+"color.family.yellow" = "黄色";
+"color.family.purple" = "紫色";
+"color.family.orange" = "橙色";
+"color.family.neutral" = "中性色";
+"color.suggestion.blue.0" = "🌿 看了很多蓝色屏幕，试试看看绿色植物吧";
+"color.suggestion.blue.1" = "🌲 蓝光看多了，望望窗外的绿色放松一下";
+"color.suggestion.blue.2" = "🌅 屏幕偏蓝，看看暖色调的东西缓解眼睛";
+"color.suggestion.red.0" = "🌿 屏幕偏红色调，看看绿色植物平衡一下";
+"color.suggestion.red.1" = "☁️ 红色看多了，试试看看蓝天白云";
+"color.suggestion.red.2" = "🏔️ 暖色调屏幕看久了，看看清凉的颜色吧";
+"color.suggestion.green.0" = "👀 虽然绿色护眼，也要注意休息哦";
+"color.suggestion.green.1" = "☁️ 屏幕偏绿，看看蓝天白云放松一下";
+"color.suggestion.green.2" = "🌈 绿色看够了，欣赏一下其他颜色吧";
+"color.suggestion.yellow.0" = "☁️ 屏幕偏暖色调，看看蓝天白云放松一下";
+"color.suggestion.yellow.1" = "🌸 黄色调看多了，试试看看紫色的花";
+"color.suggestion.yellow.2" = "🏔️ 暖色看久了，望望远处的冷色调景物";
+"color.suggestion.purple.0" = "🌻 屏幕偏紫色调，看看明亮的黄绿色平衡";
+"color.suggestion.purple.1" = "☀️ 紫色看多了，试试看看阳光明媚的景色";
+"color.suggestion.purple.2" = "🌼 深色调看久了，看看明亮温暖的颜色";
+"color.suggestion.orange.0" = "🌊 屏幕偏橙色调，看看蓝色天空放松一下";
+"color.suggestion.orange.1" = "🐬 暖色调看多了，看看清凉的蓝绿色";
+"color.suggestion.orange.2" = "⛅ 橙色看久了，试试望望远处的蓝天";
+"color.suggestion.neutral.0" = "👍 屏幕颜色很均衡，继续保持！";
+"color.suggestion.neutral.1" = "🌈 眼睛需要看看色彩丰富的东西";
+"color.suggestion.neutral.2" = "🏞️ 试试看看窗外的自然风景吧";
