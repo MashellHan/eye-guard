@@ -105,13 +105,15 @@ final class NightModeManager {
     /// Returns a random night-themed message for the mascot speech bubble.
     func randomNightMessage() -> String {
         let msg = Self.nightMessages.randomElement()!
-        return "\(msg.emoji) \(msg.zh)"
+        let isZh = Locale.current.language.languageCode?.identifier == "zh"
+        return "\(msg.emoji) \(isZh ? msg.zh : msg.en)"
     }
 
     /// Returns a night-specific break reminder message.
     func randomNightBreakMessage() -> String {
         let msg = Self.nightBreakMessages.randomElement()!
-        return "\(msg.emoji) \(msg.zh)"
+        let isZh = Locale.current.language.languageCode?.identifier == "zh"
+        return "\(msg.emoji) \(isZh ? msg.zh : msg.en)"
     }
 
     /// Returns a formatted string of tonight's late-night screen time.
@@ -121,15 +123,15 @@ final class NightModeManager {
         let remainingMinutes = minutes % 60
 
         if hours > 0 {
-            return "\(hours)小时\(remainingMinutes)分钟"
+            return L("night.duration.hours_minutes_format", hours, remainingMinutes)
         }
-        return "\(remainingMinutes)分钟"
+        return L("night.duration.minutes_format", remainingMinutes)
     }
 
     /// Returns the night screen time message for the speech bubble.
     func nightScreenTimeMessage() -> String {
         let timeStr = formattedNightScreenTime()
-        return "🌙 今晚屏幕时间: \(timeStr)"
+        return L("night.screentime.message_format", timeStr)
     }
 
     /// Resets daily night mode statistics.

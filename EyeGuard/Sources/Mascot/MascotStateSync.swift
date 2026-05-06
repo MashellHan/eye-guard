@@ -34,7 +34,7 @@ enum MascotStateSync {
         }
         Task { @MainActor in
             // Initial greeting
-            viewModel.showMessage("Hi! 我是阿普 👋")
+            viewModel.showMessage(L("mascot.bubble.greeting"))
 
             // Track previous break event counts for change detection
             var lastBreaksTaken = scheduler.breaksTakenToday
@@ -117,7 +117,7 @@ enum MascotStateSync {
                             duration: 20
                         )
                     } else {
-                        viewModel.showMessage("👁️ 跟着做眼保健操吧…", duration: 20)
+                        viewModel.showMessage(L("mascot.bubble.exercise_prompt"), duration: 20)
                     }
                     continue
                 }
@@ -127,7 +127,7 @@ enum MascotStateSync {
                     // Break just ended — celebrate and show color suggestion (v1.5)
                     viewModel.transition(to: .celebrating)
                     let colorSuggestion = ColorAnalyzer.shared.suggestionBubbleText()
-                    viewModel.showMessage("👏 做得好！\(colorSuggestion)", duration: 10)
+                    viewModel.showMessage(L("mascot.bubble.break_complete_with_color_format", colorSuggestion), duration: 10)
                     // Play celebration sound (v1.6)
                     SoundManager.shared.onBreakComplete()
                     celebrationEndTime = Date.now.addingTimeInterval(
@@ -141,7 +141,7 @@ enum MascotStateSync {
                 if scheduler.breaksTakenToday > lastBreaksTaken {
                     lastBreaksTaken = scheduler.breaksTakenToday
                     viewModel.transition(to: .celebrating)
-                    viewModel.showMessage("👏 做得好！眼睛感觉好多了吧")
+                    viewModel.showMessage(L("mascot.bubble.break_taken"))
                     celebrationEndTime = Date.now.addingTimeInterval(
                         MascotAnimations.celebrationDisplayDuration
                     )
@@ -152,7 +152,7 @@ enum MascotStateSync {
                 if scheduler.breaksSkippedToday > lastBreaksSkipped {
                     lastBreaksSkipped = scheduler.breaksSkippedToday
                     viewModel.transition(to: .concerned)
-                    viewModel.showMessage("😢 跳过休息了...眼睛会累的")
+                    viewModel.showMessage(L("mascot.bubble.break_skipped"))
                     continue
                 }
 
@@ -207,7 +207,7 @@ enum MascotStateSync {
                 if viewModel.mascotState != .concerned {
                     viewModel.transition(to: .concerned)
                     let breakName = nextBreak.displayName
-                    viewModel.showMessage("快要到\(breakName)了…")
+                    viewModel.showMessage(L("mascot.bubble.approaching_break_format", breakName))
                 }
                 return
             }
@@ -223,14 +223,14 @@ enum MascotStateSync {
             } else {
                 // Occasionally show encouragement when score is good
                 if Int.random(in: 0..<450) == 0 {
-                    viewModel.showMessage("做得好！继续保持 💪")
+                    viewModel.showMessage(L("mascot.bubble.encouragement_high_score"))
                 }
             }
         } else if score < 65 {
             // Score 50-64: mascot shows concern (was < 50, raised for better UX feedback)
             if viewModel.mascotState != .concerned {
                 viewModel.transition(to: .concerned)
-                viewModel.showMessage("记得休息哦 👀")
+                viewModel.showMessage(L("mascot.bubble.remember_to_rest"))
             }
         } else {
             // Score 65-79: idle but without sparkle — subdued appearance
@@ -245,11 +245,11 @@ enum MascotStateSync {
     private static func breakAlertMessage(for breakType: BreakType) -> String {
         switch breakType {
         case .micro:
-            return "👁️ 阿普说：该休息眼睛了！看看远处20秒"
+            return L("mascot.bubble.alert.micro")
         case .macro:
-            return "☕ 阿普说：休息一下吧！站起来活动5分钟"
+            return L("mascot.bubble.alert.macro")
         case .mandatory:
-            return "🚶 阿普说：该站起来活动了！休息15分钟"
+            return L("mascot.bubble.alert.mandatory")
         }
     }
 }

@@ -172,8 +172,8 @@ struct BreakdownRowView: View {
             BreakdownPopoverContent(component: component, theme: theme)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(component.name) \(component.score) of \(component.maxScore)")
-        .accessibilityHint(hasDetail ? "Double-tap to view detailed explanation" : "")
+        .accessibilityLabel(L("breakdown.a11y.score_format", component.name, component.score, component.maxScore))
+        .accessibilityHint(hasDetail ? L("breakdown.a11y.hint") : "")
         .accessibilityAddTraits(hasDetail ? .isButton : [])
     }
 
@@ -223,7 +223,7 @@ struct BreakdownPopoverContent: View {
                     .foregroundStyle(.secondary)
             }
             Divider()
-            Text(isPerfect ? "满分 — 保持现状" : "还能拿满分")
+            Text(isPerfect ? L("breakdown.popover.full") : L("breakdown.popover.gap"))
                 .font(.caption2)
                 .foregroundStyle(isPerfect ? .green : .blue)
             Text(component.explanation)

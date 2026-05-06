@@ -105,25 +105,25 @@ struct MascotContainerView: View {
         Button {
             onTakeBreak?()
         } label: {
-            Label("Take Break Now", systemImage: "eye")
+            Label(L("mascot.context.take_break"), systemImage: "eye")
         }
 
         Button {
             onSnooze?()
         } label: {
-            Label("Snooze 5 min", systemImage: "clock.badge.questionmark")
+            Label(L("mascot.context.snooze"), systemImage: "clock.badge.questionmark")
         }
 
         Button {
             onStartExercises?()
         } label: {
-            Label("Eye Exercises 眼保健操", systemImage: "figure.run")
+            Label(L("mascot.context.exercises"), systemImage: "figure.run")
         }
 
         Button {
             onShowTip?()
         } label: {
-            Label("Show Eye Tip 护眼贴士", systemImage: "lightbulb")
+            Label(L("mascot.context.show_tip"), systemImage: "lightbulb")
         }
 
         Divider()
@@ -131,19 +131,19 @@ struct MascotContainerView: View {
         Button {
             onDashboard?()
         } label: {
-            Label("Dashboard 数据面板", systemImage: "chart.bar")
+            Label(L("mascot.context.dashboard"), systemImage: "chart.bar")
         }
 
         Button {
             onGenerateReport?()
         } label: {
-            Label("Generate Report", systemImage: "doc.text")
+            Label(L("mascot.context.report"), systemImage: "doc.text")
         }
 
         Button {
             PreferencesWindowController.shared.showPreferences()
         } label: {
-            Label("Settings", systemImage: "gear")
+            Label(L("mascot.context.settings"), systemImage: "gear")
         }
 
         Divider()
@@ -151,7 +151,7 @@ struct MascotContainerView: View {
         Button {
             NSApplication.shared.terminate(nil)
         } label: {
-            Label("Quit EyeGuard", systemImage: "power")
+            Label(L("mascot.context.quit"), systemImage: "power")
         }
     }
 }

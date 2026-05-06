@@ -146,13 +146,13 @@ struct DailyReportGenerator: Sendable {
         var sections: [String] = []
 
         // Title
-        sections.append("# \(healthEmoji(score.totalScore)) EyeGuard Daily Report")
+        sections.append("# \(healthEmoji(score.totalScore)) \(L("report.title_md"))")
         sections.append("")
         sections.append("> \(dateFormatter.string(from: date))")
 
         // --- Executive Summary (NEW) ---
         sections.append("")
-        sections.append("## \u{1F4DD} Executive Summary")
+        sections.append("## \(L("report.section.executive"))")
         sections.append("")
         sections.append(
             renderExecutiveSummary(
@@ -164,52 +164,52 @@ struct DailyReportGenerator: Sendable {
 
         // --- Daily Summary ---
         sections.append("")
-        sections.append("## \u{1F4CA} Daily Summary")
+        sections.append("## \(L("report.section.summary"))")
         sections.append("")
-        sections.append("| Metric | Value |")
+        sections.append("| \(L("report.col.metric")) | \(L("report.col.value")) |")
         sections.append("|--------|-------|")
-        sections.append("| **Date** | \(dateFormatter.string(from: date)) |")
-        sections.append("| **Total Screen Time** | \(screenTimeStr) |")
-        sections.append("| **Health Score** | \(score.totalScore)/100 \(healthEmoji(score.totalScore)) |")
-        sections.append("| **Breaks Taken** | \(report.totalBreaksTaken) / \(report.totalBreaksScheduled) |")
-        sections.append("| **Sessions** | \(report.sessions.count) |")
-        sections.append("| **Longest Session** | \(TimeFormatting.formatDuration(longestContinuousSession)) |")
+        sections.append("| **\(L("report.label.date"))** | \(dateFormatter.string(from: date)) |")
+        sections.append("| **\(L("report.label.total_screen"))** | \(screenTimeStr) |")
+        sections.append("| **\(L("report.label.health_score"))** | \(score.totalScore)/100 \(healthEmoji(score.totalScore)) |")
+        sections.append("| **\(L("report.label.breaks_taken"))** | \(report.totalBreaksTaken) / \(report.totalBreaksScheduled) |")
+        sections.append("| **\(L("report.label.sessions"))** | \(report.sessions.count) |")
+        sections.append("| **\(L("report.label.longest_session"))** | \(TimeFormatting.formatDuration(longestContinuousSession)) |")
         sections.append("")
-        sections.append("### Score Breakdown")
+        sections.append("### \(L("report.section.score_breakdown_h"))")
         sections.append("")
-        sections.append("| Component | Score | Max | Bar |")
+        sections.append("| \(L("report.col.component")) | \(L("report.col.score")) | \(L("report.col.max")) | \(L("report.col.bar")) |")
         sections.append("|-----------|-------|-----|-----|")
         sections.append(
-            "| Break Compliance | \(score.breakCompliance) | 40 | \(renderBar(score.breakCompliance, max: 40)) |"
+            "| \(L("report.label.break_compliance")) | \(score.breakCompliance) | 40 | \(renderBar(score.breakCompliance, max: 40)) |"
         )
         sections.append(
-            "| Continuous Use Discipline | \(score.continuousUseDiscipline) | 30 | \(renderBar(score.continuousUseDiscipline, max: 30)) |"
+            "| \(L("report.label.continuous_discipline")) | \(score.continuousUseDiscipline) | 30 | \(renderBar(score.continuousUseDiscipline, max: 30)) |"
         )
         sections.append(
-            "| Screen Time | \(score.screenTimeScore) | 20 | \(renderBar(score.screenTimeScore, max: 20)) |"
+            "| \(L("report.label.screen_time")) | \(score.screenTimeScore) | 20 | \(renderBar(score.screenTimeScore, max: 20)) |"
         )
         sections.append(
-            "| Break Quality | \(score.breakQuality) | 10 | \(renderBar(score.breakQuality, max: 10)) |"
+            "| \(L("report.label.break_quality")) | \(score.breakQuality) | 10 | \(renderBar(score.breakQuality, max: 10)) |"
         )
         sections.append(
-            "| **Total** | **\(score.totalScore)** | **100** | \(renderBar(score.totalScore, max: 100)) |"
+            "| **\(L("report.label.total"))** | **\(score.totalScore)** | **100** | \(renderBar(score.totalScore, max: 100)) |"
         )
 
         // --- Hourly Breakdown ---
         sections.append("")
-        sections.append("## \u{1F4C8} Hourly Breakdown")
+        sections.append("## \(L("report.section.hourly"))")
         sections.append("")
         sections.append(renderHourlyBreakdown(breakEvents: breakEvents, sessions: report.sessions))
 
         // --- Break Compliance ---
         sections.append("")
-        sections.append("## \u{1F504} Break Compliance")
+        sections.append("## \(L("report.section.compliance"))")
         sections.append("")
         sections.append(renderBreakCompliance(breakEvents: breakEvents))
 
         // --- Longest Continuous Session ---
         sections.append("")
-        sections.append("## \u{1F3C6} Longest Continuous Session")
+        sections.append("## \(L("report.section.longest_session"))")
         sections.append("")
         sections.append(
             renderLongestSession(longestContinuousSession: longestContinuousSession)
@@ -217,25 +217,25 @@ struct DailyReportGenerator: Sendable {
 
         // --- Personalized Recommendations ---
         sections.append("")
-        sections.append("## \u{1F4A1} Personalized Recommendations")
+        sections.append("## \(L("report.section.recommendations"))")
         sections.append("")
         sections.append(generateRecommendations(score))
 
         // --- Detailed Break Log ---
         sections.append("")
-        sections.append("## \u{1F4CB} Detailed Break Log")
+        sections.append("## \(L("report.section.break_log"))")
         sections.append("")
         sections.append(renderDetailedBreakLog(breakEvents: breakEvents))
 
         // --- Session Deep Dive (NEW) ---
         sections.append("")
-        sections.append("## \u{1F50E} Session Deep Dive")
+        sections.append("## \(L("report.section.session_deep_dive"))")
         sections.append("")
         sections.append(renderSessionDeepDive(sessions: report.sessions))
 
         // --- Behavioral Insights (NEW) ---
         sections.append("")
-        sections.append("## \u{1F9E0} Behavioral Insights")
+        sections.append("## \(L("report.section.behavioral"))")
         sections.append("")
         sections.append(
             renderBehavioralInsights(
@@ -248,7 +248,7 @@ struct DailyReportGenerator: Sendable {
 
         // --- Tomorrow's Action Plan (NEW) ---
         sections.append("")
-        sections.append("## \u{1F3AF} Tomorrow's Action Plan")
+        sections.append("## \(L("report.section.action_plan"))")
         sections.append("")
         sections.append(
             renderActionPlan(
@@ -261,7 +261,7 @@ struct DailyReportGenerator: Sendable {
         // --- AI Insights (v1.8) ---
         if !aiInsights.isEmpty {
             sections.append("")
-            sections.append("## \u{1F916} AI Insights")
+            sections.append("## \(L("report.section.ai"))")
             sections.append("")
             sections.append(aiInsights)
         }
@@ -270,16 +270,16 @@ struct DailyReportGenerator: Sendable {
         let insightGen = InsightGenerator()
         let patterns = insightGen.analyzeHourlyPatterns(breakEvents: breakEvents)
         sections.append("")
-        sections.append("## \u{1F50D} Pattern Analysis")
+        sections.append("## \(L("report.section.patterns"))")
         sections.append("")
-        sections.append("| Pattern | Detail |")
+        sections.append("| \(L("report.col.pattern")) | \(L("report.col.detail")) |")
         sections.append("|---------|--------|")
-        sections.append("| **Best Hour** | \(patterns.best) |")
-        sections.append("| **Worst Hour** | \(patterns.worst) |")
+        sections.append("| **\(L("report.label.best_hour"))** | \(patterns.best) |")
+        sections.append("| **\(L("report.label.worst_hour"))** | \(patterns.worst) |")
 
         // --- Tip of the Day (v1.3) ---
         sections.append("")
-        sections.append("## \u{1F4A1} Tip of the Day")
+        sections.append("## \(L("report.section.tip_of_day"))")
         sections.append("")
         sections.append(renderTipOfTheDay(date: date))
 
@@ -287,7 +287,7 @@ struct DailyReportGenerator: Sendable {
         sections.append("")
         sections.append("---")
         sections.append("")
-        sections.append("*Generated by EyeGuard on \(dateFormatter.string(from: .now))*")
+        sections.append(L("report.footer.generated_format", dateFormatter.string(from: .now)))
 
         return sections.joined(separator: "\n")
     }
@@ -309,7 +309,7 @@ struct DailyReportGenerator: Sendable {
         sessions: [UsageSession]
     ) -> String {
         var lines: [String] = []
-        lines.append("| Hour | Breaks Taken | Breaks Skipped | Activity |")
+        lines.append("| \(L("report.col.hour")) | \(L("report.col.breaks_taken")) | \(L("report.col.breaks_skipped")) | \(L("report.col.activity")) |")
         lines.append("|------|-------------|----------------|----------|")
 
         let calendar = Calendar.current
@@ -330,7 +330,7 @@ struct DailyReportGenerator: Sendable {
         }
 
         if lines.count <= 2 {
-            lines.append("| — | No activity recorded | — | — |")
+            lines.append("| — | \(L("report.empty.no_activity")) | — | — |")
         }
 
         return lines.joined(separator: "\n")
@@ -350,18 +350,18 @@ struct DailyReportGenerator: Sendable {
         let compliancePercent = total > 0 ? Int(Double(taken) / Double(total) * 100) : 100
 
         var lines: [String] = []
-        lines.append("| Metric | Value |")
+        lines.append("| \(L("report.col.metric")) | \(L("report.col.value")) |")
         lines.append("|--------|-------|")
-        lines.append("| Breaks Suggested | \(total) |")
-        lines.append("| Breaks Taken | \(taken) |")
-        lines.append("| Breaks Skipped | \(total - taken) |")
-        lines.append("| Compliance Rate | \(compliancePercent)% |")
+        lines.append("| \(L("report.label.suggested")) | \(total) |")
+        lines.append("| \(L("report.label.breaks_taken")) | \(taken) |")
+        lines.append("| \(L("report.label.breaks_skipped")) | \(total - taken) |")
+        lines.append("| \(L("report.label.compliance_rate")) | \(compliancePercent)% |")
 
         // Per-type breakdown
         lines.append("")
-        lines.append("### By Type")
+        lines.append("### \(L("report.section.by_type_h"))")
         lines.append("")
-        lines.append("| Type | Taken | Skipped | Rate |")
+        lines.append("| \(L("report.col.type")) | \(L("report.col.taken")) | \(L("report.col.skipped")) | \(L("report.col.rate")) |")
         lines.append("|------|-------|---------|------|")
 
         for breakType in BreakType.allCases {
@@ -385,25 +385,17 @@ struct DailyReportGenerator: Sendable {
         let mandatoryMinutes = Int(EyeGuardConstants.mandatoryBreakInterval / 60)
 
         var lines: [String] = []
-        lines.append("**Duration**: \(duration)")
+        lines.append("**\(L("report.longest.duration_label"))**: \(duration)")
         lines.append("")
 
         if longestContinuousSession <= EyeGuardConstants.microBreakInterval {
-            lines.append(
-                "> \u{1F31F} Excellent! You never exceeded the 20-minute micro-break interval."
-            )
+            lines.append(L("report.longest.excellent"))
         } else if longestContinuousSession <= EyeGuardConstants.macroBreakInterval {
-            lines.append(
-                "> \u{1F44D} Good. Your longest stretch was \(minutes) minutes. Try to stay under 20 minutes for optimal eye health."
-            )
+            lines.append(L("report.longest.good_format", minutes))
         } else if longestContinuousSession <= EyeGuardConstants.mandatoryBreakInterval {
-            lines.append(
-                "> \u{26A0}\u{FE0F} Your longest session was \(minutes) minutes. Consider taking more frequent breaks."
-            )
+            lines.append(L("report.longest.warn_format", minutes))
         } else {
-            lines.append(
-                "> \u{274C} You exceeded the \(mandatoryMinutes)-minute mandatory break threshold (\(minutes) min). Please prioritize breaks tomorrow."
-            )
+            lines.append(L("report.longest.critical_format", mandatoryMinutes, minutes))
         }
 
         return lines.joined(separator: "\n")
@@ -412,18 +404,18 @@ struct DailyReportGenerator: Sendable {
     /// Renders the detailed break log table.
     private func renderDetailedBreakLog(breakEvents: [BreakEvent]) -> String {
         if breakEvents.isEmpty {
-            return "*No breaks recorded today.*"
+            return L("report.empty.no_breaks")
         }
 
         let timeFormatter = TimeFormatting.timeFormatter
 
         var lines: [String] = []
-        lines.append("| # | Time | Type | Status | Duration |")
+        lines.append("| \(L("report.col.index")) | \(L("report.col.time")) | \(L("report.col.type")) | \(L("report.col.status")) | \(L("report.col.duration")) |")
         lines.append("|---|------|------|--------|----------|")
 
         for (index, event) in breakEvents.enumerated() {
             let time = timeFormatter.string(from: event.timestamp)
-            let status = event.wasTaken ? "\u{2705} Taken" : "\u{274C} Skipped"
+            let status = event.wasTaken ? L("report.status.taken") : L("report.status.skipped")
             let duration =
                 event.wasTaken
                 ? TimeFormatting.formatDuration(event.actualDuration)
@@ -442,58 +434,38 @@ struct DailyReportGenerator: Sendable {
 
         // Break compliance recommendations
         if score.breakCompliance < 10 {
-            recommendations.append(
-                "- \u{1F534} **Critical**: You're skipping almost all breaks. Enable notification sounds and set break reminders to urgent mode."
-            )
+            recommendations.append(L("report.recommendation.compliance.critical"))
         } else if score.breakCompliance < 20 {
-            recommendations.append(
-                "- \u{1F7E0} **Important**: Your break compliance is low. Try to take at least every other break. Even a 20-second pause helps your eyes."
-            )
+            recommendations.append(L("report.recommendation.compliance.important"))
         } else if score.breakCompliance < 30 {
-            recommendations.append(
-                "- \u{1F7E1} **Suggestion**: Take more breaks when notified. Aim for 80%+ compliance for healthy eyes."
-            )
+            recommendations.append(L("report.recommendation.compliance.suggestion"))
         }
 
         // Continuous use discipline recommendations
         if score.continuousUseDiscipline < 10 {
-            recommendations.append(
-                "- \u{1F534} **Critical**: You're working in very long unbroken stretches. Stand up and walk around at least every 2 hours."
-            )
+            recommendations.append(L("report.recommendation.discipline.critical"))
         } else if score.continuousUseDiscipline < 20 {
-            recommendations.append(
-                "- \u{1F7E0} **Important**: Avoid long unbroken sessions. The 20-20-20 rule works best with regular short breaks."
-            )
+            recommendations.append(L("report.recommendation.discipline.important"))
         }
 
         // Screen time recommendations
         if score.screenTimeScore < 5 {
-            recommendations.append(
-                "- \u{1F534} **Critical**: Your screen time is far above the recommended 8 hours. Consider scheduling screen-free activities."
-            )
+            recommendations.append(L("report.recommendation.screen.critical"))
         } else if score.screenTimeScore < 10 {
-            recommendations.append(
-                "- \u{1F7E0} **Important**: Your screen time is approaching unhealthy levels. Try to wrap up work and take breaks."
-            )
+            recommendations.append(L("report.recommendation.screen.important"))
         } else if score.screenTimeScore < 15 {
-            recommendations.append(
-                "- \u{1F7E1} **Suggestion**: Consider reducing total screen time. Aim for under 8 hours for optimal eye health."
-            )
+            recommendations.append(L("report.recommendation.screen.suggestion"))
         }
 
         // Break quality recommendations (base max is 6/10 without exercises, 10/10 with)
         if score.breakQuality < 3 {
-            recommendations.append(
-                "- \u{1F7E0} **Important**: Your breaks are too short. When you take a break, look at something 20 feet away for the full recommended duration."
-            )
+            recommendations.append(L("report.recommendation.quality.important"))
         } else if score.breakQuality < 5 {
-            recommendations.append(
-                "- \u{1F7E1} **Suggestion**: When you take a break, make it count. Look away from the screen for the full duration."
-            )
+            recommendations.append(L("report.recommendation.quality.suggestion"))
         }
 
         if recommendations.isEmpty {
-            return "\u{2728} **Great job!** Keep maintaining your healthy screen habits. Your eye health score is excellent."
+            return L("report.recommendation.great")
         }
 
         return recommendations.joined(separator: "\n")
@@ -530,21 +502,21 @@ struct DailyReportGenerator: Sendable {
         var lines: [String] = []
         lines.append("> **\(grade) — \(headline)**")
         lines.append("")
-        lines.append("**Today at a glance:**")
+        lines.append("**\(L("report.exec.intro"))**")
         lines.append(
-            "- \(scoreEmoji(score)) Health Score **\(score)/100** (Grade \(grade))"
+            "- " + L("report.exec.score_format", scoreEmoji(score), score, grade)
         )
         lines.append(
-            "- \u{1F5A5}\u{FE0F} Screen time: **\(String(format: "%.1f", screenHours))h** across **\(report.sessions.count)** session(s)"
+            "- " + L("report.exec.screen_format", String(format: "%.1f", screenHours), report.sessions.count)
         )
         lines.append(
-            "- \u{1F504} Break compliance: **\(compliancePct)%** (\(taken)/\(total))"
+            "- " + L("report.exec.compliance_format", compliancePct, taken, total)
         )
         lines.append(
-            "- \u{23F1}\u{FE0F} Longest unbroken stretch: **\(longestMin) min**"
+            "- " + L("report.exec.longest_format", longestMin)
         )
         lines.append("")
-        lines.append("**Bottom line:** \(bottomLine(score: score, compliance: compliancePct, longestMin: longestMin, screenHours: screenHours))")
+        lines.append("**\(L("report.exec.bottom_line"))** \(bottomLine(score: score, compliance: compliancePct, longestMin: longestMin, screenHours: screenHours))")
         return lines.joined(separator: "\n")
     }
 
@@ -560,12 +532,12 @@ struct DailyReportGenerator: Sendable {
 
     private func headline(for score: Int) -> String {
         switch score {
-        case 90...100: return "Excellent eye-care discipline today"
-        case 80..<90: return "Strong day with room to fine-tune"
-        case 70..<80: return "Decent — but a few habits need attention"
-        case 60..<70: return "Mixed day — momentum is slipping"
-        case 40..<60: return "Concerning — your eyes worked too hard"
-        default: return "Critical — please prioritize recovery"
+        case 90...100: return L("report.headline.A")
+        case 80..<90: return L("report.headline.B")
+        case 70..<80: return L("report.headline.C")
+        case 60..<70: return L("report.headline.D")
+        case 40..<60: return L("report.headline.F1")
+        default: return L("report.headline.F2")
         }
     }
 
@@ -575,19 +547,19 @@ struct DailyReportGenerator: Sendable {
 
     private func bottomLine(score: Int, compliance: Int, longestMin: Int, screenHours: Double) -> String {
         var notes: [String] = []
-        if compliance >= 80 { notes.append("you honored your breaks") }
-        else if compliance >= 50 { notes.append("you took some breaks but skipped many") }
-        else { notes.append("you skipped most break prompts") }
+        if compliance >= 80 { notes.append(L("report.exec.note.honored")) }
+        else if compliance >= 50 { notes.append(L("report.exec.note.partial")) }
+        else { notes.append(L("report.exec.note.skipped_most")) }
 
-        if longestMin > 90 { notes.append("with one stretch over 90 minutes") }
-        else if longestMin > 45 { notes.append("with stretches up to \(longestMin) min") }
+        if longestMin > 90 { notes.append(L("report.exec.note.long_stretch_90")) }
+        else if longestMin > 45 { notes.append(L("report.exec.note.long_stretch_format", longestMin)) }
 
-        if screenHours > 9 { notes.append("on heavy screen-time (>9h)") }
-        else if screenHours > 6 { notes.append("on moderate screen-time") }
+        if screenHours > 9 { notes.append(L("report.exec.note.heavy_screen")) }
+        else if screenHours > 6 { notes.append(L("report.exec.note.moderate_screen")) }
 
         let trailing = score >= 80
-            ? " Keep this rhythm tomorrow."
-            : (score >= 60 ? " Tighten the gaps and you'll see immediate gains." : " A reset day tomorrow would help your eyes recover.")
+            ? L("report.exec.trailing.high")
+            : (score >= 60 ? L("report.exec.trailing.mid") : L("report.exec.trailing.low"))
         let combined = notes.joined(separator: ", ")
         let capitalized = combined.prefix(1).uppercased() + combined.dropFirst()
         return capitalized + "." + trailing
@@ -596,23 +568,23 @@ struct DailyReportGenerator: Sendable {
     /// Per-session breakdown with start, end, duration, and breaks contained.
     private func renderSessionDeepDive(sessions: [UsageSession]) -> String {
         guard !sessions.isEmpty else {
-            return "*No sessions recorded today.*"
+            return L("report.empty.no_sessions")
         }
         let timeFmt = TimeFormatting.timeFormatter
         var lines: [String] = []
-        lines.append("| # | Start | End | Duration | Notes |")
+        lines.append("| \(L("report.col.index")) | \(L("report.col.start")) | \(L("report.col.end")) | \(L("report.col.duration")) | \(L("report.col.notes")) |")
         lines.append("|---|-------|-----|----------|-------|")
         for (idx, s) in sessions.enumerated() {
             let dur = sessionDuration(s)
             let start = timeFmt.string(from: s.startTime)
-            let end = s.endTime.map(timeFmt.string(from:)) ?? "ongoing"
+            let end = s.endTime.map(timeFmt.string(from:)) ?? L("report.status.ongoing")
             let durStr = TimeFormatting.formatDuration(dur)
             let note: String
             switch dur {
-            case ..<(20 * 60): note = "\u{2705} Short session"
-            case (20 * 60)..<(60 * 60): note = "\u{1F44D} Healthy"
-            case (60 * 60)..<(120 * 60): note = "\u{26A0}\u{FE0F} Long"
-            default: note = "\u{274C} Marathon"
+            case ..<(20 * 60): note = L("report.note.short")
+            case (20 * 60)..<(60 * 60): note = L("report.note.healthy")
+            case (60 * 60)..<(120 * 60): note = L("report.note.long")
+            default: note = L("report.note.marathon")
             }
             lines.append("| \(idx + 1) | \(start) | \(end) | \(durStr) | \(note) |")
         }
@@ -622,9 +594,9 @@ struct DailyReportGenerator: Sendable {
         let avgDuration = durations.reduce(0, +) / Double(durations.count)
         let medianDuration = median(of: durations)
         lines.append("")
-        lines.append("**Average session**: \(TimeFormatting.formatDuration(avgDuration))  ")
-        lines.append("**Median session**: \(TimeFormatting.formatDuration(medianDuration))  ")
-        lines.append("**Total sessions**: \(sessions.count)")
+        lines.append("**\(L("report.label.avg_session"))**: \(TimeFormatting.formatDuration(avgDuration))  ")
+        lines.append("**\(L("report.label.median_session"))**: \(TimeFormatting.formatDuration(medianDuration))  ")
+        lines.append("**\(L("report.label.total_sessions"))**: \(sessions.count)")
         return lines.joined(separator: "\n")
     }
 
@@ -681,27 +653,28 @@ struct DailyReportGenerator: Sendable {
             }
         }
 
-        lines.append("### Streaks")
+        lines.append("### \(L("report.section.streaks_h"))")
         lines.append("")
-        lines.append("- \u{1F525} Longest **taken-break streak**: **\(longestTakenStreak)** in a row")
-        lines.append("- \u{1F4A4} Longest **skipped-break streak**: **\(longestSkipStreak)** in a row")
+        lines.append(L("report.streaks.taken_format", longestTakenStreak))
+        lines.append(L("report.streaks.skipped_format", longestSkipStreak))
         lines.append("")
-        lines.append("### Time-of-Day Pattern")
+        lines.append("### \(L("report.section.time_pattern_h"))")
         lines.append("")
-        lines.append("| Period | Taken | Skipped | Compliance |")
+        lines.append("| \(L("report.col.period")) | \(L("report.col.taken")) | \(L("report.col.skipped")) | \(L("report.col.compliance")) |")
         lines.append("|--------|-------|---------|------------|")
-        lines.append(periodRow(name: "Morning (00–12)", taken: morningTaken, skipped: morningSkip))
-        lines.append(periodRow(name: "Afternoon (12–18)", taken: afternoonTaken, skipped: afternoonSkip))
-        lines.append(periodRow(name: "Evening (18–24)", taken: eveningTaken, skipped: eveningSkip))
+        lines.append(periodRow(name: L("report.period.morning"), taken: morningTaken, skipped: morningSkip))
+        lines.append(periodRow(name: L("report.period.afternoon"), taken: afternoonTaken, skipped: afternoonSkip))
+        lines.append(periodRow(name: L("report.period.evening"), taken: eveningTaken, skipped: eveningSkip))
 
         lines.append("")
-        lines.append("### Key Observations")
+        lines.append("### \(L("report.section.observations_h"))")
         lines.append("")
+        let beforeObservationsCount = lines.count
         if longestSkipStreak >= 3 {
-            lines.append("- \u{26A0}\u{FE0F} You skipped **\(longestSkipStreak) breaks in a row** — that's a danger zone for eye fatigue. Consider escalating those reminders.")
+            lines.append(L("report.observation.skip_streak_format", longestSkipStreak))
         }
         if longestTakenStreak >= 5 {
-            lines.append("- \u{2728} You held a streak of **\(longestTakenStreak) consecutive breaks** — that's the kind of rhythm you want to repeat.")
+            lines.append(L("report.observation.taken_streak_format", longestTakenStreak))
         }
         let weakest = weakestPeriod(
             morning: (morningTaken, morningSkip),
@@ -709,17 +682,17 @@ struct DailyReportGenerator: Sendable {
             evening: (eveningTaken, eveningSkip)
         )
         if let w = weakest {
-            lines.append("- \u{1F50D} Your weakest period was **\(w)** — focus your attention there tomorrow.")
+            lines.append(L("report.observation.weakest_format", w))
         }
         let avgSession = sessions.isEmpty ? 0 : totalScreenTime / Double(sessions.count)
         if avgSession > 60 * 60 {
-            lines.append("- \u{1F551} Your average session was **\(Int(avgSession / 60)) min** — try splitting work into focused 45-min blocks.")
+            lines.append(L("report.observation.long_avg_format", Int(avgSession / 60)))
         }
         if longestContinuousSession > EyeGuardConstants.mandatoryBreakInterval {
-            lines.append("- \u{1F6A8} You exceeded the mandatory break threshold — set a hard stop tomorrow.")
+            lines.append(L("report.observation.exceeded_mandatory"))
         }
-        if lines.last == "" || lines.last == "### Key Observations" {
-            lines.append("- \u{1F44D} No alarming patterns detected. Maintain the rhythm.")
+        if lines.count == beforeObservationsCount {
+            lines.append(L("report.observation.none"))
         }
 
         return lines.joined(separator: "\n")
@@ -743,9 +716,9 @@ struct DailyReportGenerator: Sendable {
             return Double(p.0) / Double(total)
         }
         let entries: [(String, Double)] = [
-            ("morning", rate(morning) ?? 1.1),
-            ("afternoon", rate(afternoon) ?? 1.1),
-            ("evening", rate(evening) ?? 1.1)
+            (L("report.period.morning_short"), rate(morning) ?? 1.1),
+            (L("report.period.afternoon_short"), rate(afternoon) ?? 1.1),
+            (L("report.period.evening_short"), rate(evening) ?? 1.1)
         ].filter { $0.1 < 1.1 }
         return entries.min(by: { $0.1 < $1.1 })?.0
     }
@@ -759,28 +732,28 @@ struct DailyReportGenerator: Sendable {
         var actions: [(priority: Int, text: String)] = []
 
         if score.breakCompliance < 30 {
-            actions.append((1, "**Top priority** — set break reminders to *escalation* mode and commit to taking the next 5 in a row."))
+            actions.append((1, L("report.action.priority.compliance")))
         }
         if longestContinuousSession > EyeGuardConstants.mandatoryBreakInterval {
-            actions.append((1, "**Hard cap** — schedule a calendar block at the 90-min mark to force a stand-up break."))
+            actions.append((1, L("report.action.priority.hardcap")))
         }
         if score.continuousUseDiscipline < 20 {
-            actions.append((2, "**Discipline drill** — practice the 20-20-20 rule on a timer for the first 2 hours of work tomorrow."))
+            actions.append((2, L("report.action.priority.discipline")))
         }
         if score.screenTimeScore < 10 {
-            actions.append((2, "**Reduce screen load** — pick one meeting or task to do off-screen (paper notes, walking call)."))
+            actions.append((2, L("report.action.priority.reduce")))
         }
         if score.breakQuality < 5 {
-            actions.append((3, "**Better breaks** — when prompted, look at something **20 feet away for 20 seconds**, no phone."))
+            actions.append((3, L("report.action.priority.quality")))
         }
 
         // Always-include positive habit
-        actions.append((3, "**Hydration check** — 1 glass of water at every break. Helps blink rate and focus."))
-        actions.append((3, "**End-of-day ritual** — a 2-minute palming exercise once you wrap up to discharge eye fatigue."))
+        actions.append((3, L("report.action.priority.hydration")))
+        actions.append((3, L("report.action.priority.eod")))
 
         let sorted = actions.sorted { $0.priority < $1.priority }
         var lines: [String] = []
-        lines.append("**Do these tomorrow, in order:**")
+        lines.append("**\(L("report.action.intro"))**")
         lines.append("")
         for (i, action) in sorted.enumerated() {
             let icon = action.priority == 1 ? "\u{1F534}" : (action.priority == 2 ? "\u{1F7E0}" : "\u{1F7E2}")
@@ -801,12 +774,11 @@ struct DailyReportGenerator: Sendable {
     private func renderTipOfTheDay(date: Date) -> String {
         let tip = TipDatabase.tipOfTheDay(for: date)
         var lines: [String] = []
-        lines.append("> **\(tip.title)**")
-        lines.append("> \(tip.titleChinese)")
+        lines.append("> **\(tip.localizedTitle)**")
         lines.append(">")
-        lines.append("> \(tip.description)")
+        lines.append("> \(tip.localizedDescription)")
         lines.append(">")
-        lines.append("> *Source: \(tip.source)*")
+        lines.append("> *\(L("report.tip.source_prefix")) \(tip.source)*")
         return lines.joined(separator: "\n")
     }
 }

@@ -111,7 +111,7 @@ struct BreakOverlayView: View {
             shakeTrigger = true
         }
         .onAppear {
-            Log.notification.info("BreakOverlay appeared id=\(instanceID.uuidString) breakType=\(breakType.displayName) duration=\(breakDurationSeconds)s policy=\(String(describing: dismissPolicy)) isPrimary=\(isPrimary)")
+            Log.notification.info("BreakOverlay appeared id=\(instanceID.uuidString) breakType=\(breakType.logName) duration=\(breakDurationSeconds)s policy=\(String(describing: dismissPolicy)) isPrimary=\(isPrimary)")
             // B10: if the screen locked between this overlay being scheduled
             // and SwiftUI mounting it, dismiss immediately so we don't leave
             // a Timer running while the user is away.
@@ -130,7 +130,7 @@ struct BreakOverlayView: View {
             }
         }
         .onDisappear {
-            Log.notification.info("BreakOverlay disappeared: \(breakType.displayName), countdown=\(countdown)s")
+            Log.notification.info("BreakOverlay disappeared: \(breakType.logName), countdown=\(countdown)s")
             stopTimer()
         }
         // B10: react to screen lock anywhere in the lifetime — not just at
@@ -156,7 +156,7 @@ struct BreakOverlayView: View {
 
     private var titleSection: some View {
         VStack(spacing: 4) {
-            Text("Time for an eye break!")
+            Text(L("break_overlay.title"))
                 .font(.headline)
                 // B1: scrim guarantees a dark substrate; force white instead
                 // of `.primary` so text stays readable on any wallpaper.
@@ -174,7 +174,7 @@ struct BreakOverlayView: View {
             Image(systemName: "heart.fill")
                 .foregroundStyle(healthScoreColor)
                 .font(.caption)
-            Text("Your eye health score: \(healthScore)/100")
+            Text(L("break_overlay.score_format", healthScore))
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.75))
             Text("—")
@@ -206,16 +206,16 @@ struct BreakOverlayView: View {
     /// Motivational text based on health score.
     private var healthScoreMotivation: String {
         switch healthScore {
-        case 80...100: return "Keep it up!"
-        case 50..<80:  return "Take a break to improve it!"
-        case 30..<50:  return "Your eyes need rest!"
-        default:       return "Please take a break now!"
+        case 80...100: return L("break_overlay.motivation.excellent")
+        case 50..<80:  return L("break_overlay.motivation.improve")
+        case 30..<50:  return L("break_overlay.motivation.need_rest")
+        default:       return L("break_overlay.motivation.now")
         }
     }
 
     private var countdownSection: some View {
         VStack(spacing: 8) {
-            Text("\(countdown)s")
+            Text(L("break_overlay.countdown_format", countdown))
                 .font(.system(size: 32, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(.white)
@@ -233,7 +233,7 @@ struct BreakOverlayView: View {
                 VStack(spacing: 8) {
                     HStack(spacing: 12) {
                         Button(action: startBreak) {
-                            Label("Take Break", systemImage: "eye")
+                            Label(L("break_overlay.button.take_break"), systemImage: "eye")
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
@@ -244,7 +244,7 @@ struct BreakOverlayView: View {
                     }
 
                     Button(action: startExercises) {
-                        Label("Start Eye Exercises 眼保健操", systemImage: "figure.run")
+                        Label(L("break_overlay.button.start_exercise"), systemImage: "figure.run")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
@@ -261,7 +261,7 @@ struct BreakOverlayView: View {
         switch dismissPolicy {
         case .skippable:
             Button(action: skipBreak) {
-                Text("Skip")
+                Text(L("break_overlay.button.skip"))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
@@ -270,7 +270,7 @@ struct BreakOverlayView: View {
         case .postponeOnly:
             if postponesRemaining > 0 {
                 Button(action: postponeBreak) {
-                    Text("Later (\(postponesRemaining) left)")
+                    Text(L("break_overlay.button.later_format", postponesRemaining))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -289,11 +289,11 @@ struct BreakOverlayView: View {
     private var instructionText: String {
         switch breakType {
         case .micro:
-            return "Look at something 20 feet (6m) away"
+            return L("break_overlay.instruction.micro")
         case .macro:
-            return "Stand up, stretch, and rest your eyes"
+            return L("break_overlay.instruction.macro")
         case .mandatory:
-            return "Take a proper break away from the screen"
+            return L("break_overlay.instruction.mandatory")
         }
     }
 

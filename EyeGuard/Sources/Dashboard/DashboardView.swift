@@ -31,18 +31,25 @@ struct DashboardView: View {
             case .month: return 30
             }
         }
+
+        var displayName: String {
+            switch self {
+            case .week:  return L("dashboard.range.7days")
+            case .month: return L("dashboard.range.30days")
+            }
+        }
     }
 
     var body: some View {
         TabView {
             todayTab
                 .tabItem {
-                    Label("Today", systemImage: "sun.max")
+                    Label(L("dashboard.tab.today"), systemImage: "sun.max")
                 }
 
             historyTab
                 .tabItem {
-                    Label("History", systemImage: "chart.bar")
+                    Label(L("dashboard.tab.history"), systemImage: "chart.bar")
                 }
         }
         .frame(width: 820, height: 720)
@@ -81,42 +88,42 @@ struct DashboardView: View {
                             DashboardStatCard(
                                 icon: "checkmark.circle.fill",
                                 iconColor: .green,
-                                title: "Breaks Taken",
+                                title: L("dashboard.metric.breaks_taken"),
                                 value: "\(scheduler.breaksTakenToday)"
                             )
 
                             DashboardStatCard(
                                 icon: "xmark.circle.fill",
                                 iconColor: .red,
-                                title: "Breaks Skipped",
+                                title: L("dashboard.metric.breaks_skipped"),
                                 value: "\(scheduler.breaksSkippedToday)"
                             )
 
                             DashboardStatCard(
                                 icon: "clock.fill",
                                 iconColor: .blue,
-                                title: "Screen Time",
+                                title: L("dashboard.metric.screen_time"),
                                 value: formatHoursMinutes(scheduler.totalScreenTimeToday)
                             )
 
                             DashboardStatCard(
                                 icon: "timer",
                                 iconColor: .orange,
-                                title: "Longest Session",
+                                title: L("dashboard.metric.longest_session"),
                                 value: formatHoursMinutes(scheduler.longestContinuousSession)
                             )
 
                             DashboardStatCard(
                                 icon: "arrow.up.right",
                                 iconColor: trendColor,
-                                title: "Trend",
+                                title: L("dashboard.metric.trend"),
                                 value: scheduler.currentTrend.displayName
                             )
 
                             DashboardStatCard(
                                 icon: "exclamationmark.triangle.fill",
                                 iconColor: .yellow,
-                                title: "Warnings",
+                                title: L("dashboard.metric.warnings"),
                                 value: "\(scheduler.continuousUseWarnings)"
                             )
                         }
@@ -128,13 +135,13 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "clock")
                             .foregroundStyle(.blue)
-                        Text("Current session: \(formatHoursMinutes(scheduler.currentSessionDuration))")
+                        Text(L("dashboard.current_session_format", formatHoursMinutes(scheduler.currentSessionDuration)))
                             .font(.subheadline)
 
                         Spacer()
 
                         if let next = scheduler.nextScheduledBreak {
-                            Text("Next: \(next.displayName) in \(formatHoursMinutes(scheduler.timeUntilNextBreak))")
+                            Text(L("dashboard.next_break_format", next.displayName, formatHoursMinutes(scheduler.timeUntilNextBreak)))
                                 .font(.caption)
                                 .foregroundStyle(.orange)
                         }
@@ -151,7 +158,7 @@ struct DashboardView: View {
                 // Score Breakdown (merged from old Breakdown tab)
                 if let breakdown = scheduler.currentBreakdown {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Score Breakdown")
+                        Text(L("dashboard.section.score_breakdown"))
                             .font(.headline)
 
                         HStack(spacing: 20) {
@@ -198,9 +205,9 @@ struct DashboardView: View {
     private var historyTab: some View {
         VStack(spacing: 16) {
             // Range picker
-            Picker("Time Range", selection: $selectedRange) {
+            Picker(L("dashboard.section.time_range"), selection: $selectedRange) {
                 ForEach(HistoryRange.allCases, id: \.self) { range in
-                    Text(range.rawValue).tag(range)
+                    Text(range.displayName).tag(range)
                 }
             }
             .pickerStyle(.segmented)
@@ -210,26 +217,26 @@ struct DashboardView: View {
             }
 
             if isLoading {
-                ProgressView("Loading history...")
+                ProgressView(L("dashboard.loading_history"))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if history.isEmpty {
                 ContentUnavailableView(
-                    "No History Yet",
+                    L("dashboard.no_history.title"),
                     systemImage: "chart.bar.xaxis",
-                    description: Text("Historical data will appear after your first day of use.")
+                    description: Text(L("dashboard.no_history.description"))
                 )
             } else {
                 ScrollView {
                     VStack(spacing: 20) {
                         // Screen Time Bar Chart
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Daily Screen Time")
+                            Text(L("dashboard.chart.daily_screen_time"))
                                 .font(.headline)
 
                             Chart(history) { day in
                                 BarMark(
                                     x: .value("Date", day.date, unit: .day),
-                                    y: .value("Hours", day.screenTimeHours)
+                                    y: .value(L("dashboard.chart.hours"), day.screenTimeHours)
                                 )
                                 .foregroundStyle(
                                     day.screenTimeHours > 8 ? .red :
@@ -237,7 +244,7 @@ struct DashboardView: View {
                                 )
                                 .cornerRadius(4)
                             }
-                            .chartYAxisLabel("Hours")
+                            .chartYAxisLabel(L("dashboard.chart.hours"))
                             .chartXAxis {
                                 AxisMarks(values: .stride(by: .day)) { value in
                                     AxisValueLabel(format: .dateTime.day().month(.abbreviated))
@@ -248,25 +255,25 @@ struct DashboardView: View {
 
                         // Health Score Trend Line
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Health Score Trend")
+                            Text(L("dashboard.chart.health_score_trend"))
                                 .font(.headline)
 
                             Chart(history) { day in
                                 LineMark(
                                     x: .value("Date", day.date, unit: .day),
-                                    y: .value("Score", day.healthScore)
+                                    y: .value(L("dashboard.chart.score"), day.healthScore)
                                 )
                                 .foregroundStyle(.green)
                                 .interpolationMethod(.catmullRom)
 
                                 PointMark(
                                     x: .value("Date", day.date, unit: .day),
-                                    y: .value("Score", day.healthScore)
+                                    y: .value(L("dashboard.chart.score"), day.healthScore)
                                 )
                                 .foregroundStyle(scoreColor(day.healthScore))
                                 .symbolSize(30)
                             }
-                            .chartYAxisLabel("Score")
+                            .chartYAxisLabel(L("dashboard.chart.score"))
                             .chartYScale(domain: 0...100)
                             .chartXAxis {
                                 AxisMarks(values: .stride(by: .day)) { value in
@@ -279,21 +286,21 @@ struct DashboardView: View {
                         // Summary Stats
                         HStack(spacing: 20) {
                             SummaryStatView(
-                                title: "Avg Score",
+                                title: L("dashboard.summary.avg_score"),
                                 value: "\(HistoryManager().averageHealthScore(history))",
                                 icon: "heart.fill",
                                 color: .green
                             )
 
                             SummaryStatView(
-                                title: "Total Breaks",
+                                title: L("dashboard.summary.total_breaks"),
                                 value: "\(HistoryManager().totalBreaksTaken(history))",
                                 icon: "checkmark.circle.fill",
                                 color: .blue
                             )
 
                             SummaryStatView(
-                                title: "Total Screen",
+                                title: L("dashboard.summary.total_screen"),
                                 value: formatHoursShort(HistoryManager().totalScreenTime(history)),
                                 icon: "desktopcomputer",
                                 color: .purple

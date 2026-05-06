@@ -47,7 +47,7 @@ struct MenuBarView: View {
             Image(systemName: "eye.trianglebadge.exclamationmark")
                 .font(.title2)
                 .foregroundStyle(.blue)
-            Text("EyeGuard")
+            Text(L("menubar.title"))
                 .font(.headline)
             Spacer()
             statusBadge
@@ -57,7 +57,7 @@ struct MenuBarView: View {
     private var healthScoreSection: some View {
         VStack(spacing: 8) {
             HStack {
-                Text("Eye Health Score")
+                Text(L("menubar.section.health_score"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -119,7 +119,7 @@ struct MenuBarView: View {
                     HStack(spacing: 3) {
                         Image(systemName: "hand.tap")
                             .font(.system(size: 9))
-                        Text("点击某行查看为什么没拿满")
+                        Text(L("menubar.click_hint"))
                             .font(.system(size: 10))
                     }
                     .foregroundStyle(.tertiary)
@@ -137,7 +137,7 @@ struct MenuBarView: View {
                 Image(systemName: "desktopcomputer")
                     .font(.caption)
                     .foregroundStyle(screenTimeColor)
-                Text("距上次休息")
+                Text(L("menubar.section.last_break"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -147,18 +147,18 @@ struct MenuBarView: View {
                     Image(systemName: scheduler.isPaused ? "play.fill" : "pause.fill")
                 }
                 .buttonStyle(.borderless)
-                .help(scheduler.isPaused ? "Resume" : "Pause")
+                .help(scheduler.isPaused ? L("menubar.resume_help") : L("menubar.pause_help"))
                 Button {
                     scheduler.resetSession()
                 } label: {
                     Image(systemName: "arrow.counterclockwise")
                 }
                 .buttonStyle(.borderless)
-                .help("Reset session")
+                .help(L("menubar.reset_session_help"))
             }
 
             if elapsedSinceLastBreak < 5 {
-                Text("刚刚休息过 ✨")
+                Text(L("menubar.last_break.just_rested"))
                     .font(.system(.title3, design: .rounded))
                     .foregroundStyle(.green)
             } else {
@@ -185,13 +185,13 @@ struct MenuBarView: View {
                 HStack {
                     Image(systemName: nextBreak.iconName)
                         .font(.caption2)
-                    Text("下次休息: \(nextBreak.displayName)")
+                    Text("\(L("menubar.section.next_break")): \(nextBreak.displayName)")
                         .font(.caption)
                     Spacer()
                     // B5: same TimelineView wrap to isolate the "still
                     // remaining" countdown from the surrounding HStack.
                     TimelineView(.periodic(from: .now, by: 1.0)) { _ in
-                        Text("还剩 \(TimeFormatting.formatTimerDisplay(scheduler.timeUntilNextBreak))")
+                        Text(L("menubar.next_break.remaining", TimeFormatting.formatTimerDisplay(scheduler.timeUntilNextBreak)))
                             .font(.system(.caption, design: .monospaced))
                             .foregroundStyle(.orange)
                     }
@@ -212,7 +212,7 @@ struct MenuBarView: View {
                 // Centralised in B3 so menu bar / mascot / Notch can't drift.
                 scheduler.requestManualBreak()
             } label: {
-                Label("Break", systemImage: "eye")
+                Label(L("menubar.action.take_break"), systemImage: "eye")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
@@ -224,7 +224,7 @@ struct MenuBarView: View {
                     object: nil
                 )
             } label: {
-                Label("Exercise", systemImage: "figure.cooldown")
+                Label(L("menubar.action.exercise"), systemImage: "figure.cooldown")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
@@ -233,7 +233,7 @@ struct MenuBarView: View {
             Button {
                 showRandomTip()
             } label: {
-                Label("Tip", systemImage: "lightbulb")
+                Label(L("menubar.action.tip"), systemImage: "lightbulb")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
@@ -255,32 +255,32 @@ struct MenuBarView: View {
 
     private var statsSection: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Today's Stats")
+            Text(L("menubar.section.today_stats"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
             HStack {
                 StatItem(
                     icon: "checkmark.circle",
-                    label: "Breaks",
+                    label: L("menubar.row.breaks"),
                     value: "\(scheduler.breaksTakenToday)"
                 )
                 Spacer()
                 StatItem(
                     icon: "xmark.circle",
-                    label: "Skipped",
+                    label: L("menubar.row.skipped"),
                     value: "\(scheduler.breaksSkippedToday)"
                 )
                 Spacer()
                 StatItem(
                     icon: "figure.cooldown",
-                    label: "Exercises",
+                    label: L("menubar.row.exercises"),
                     value: "\(scheduler.exerciseSessionsToday)/\(scheduler.recommendedExerciseSessions)"
                 )
                 Spacer()
                 StatItem(
                     icon: "clock",
-                    label: "Screen",
+                    label: L("menubar.row.screen"),
                     value: TimeFormatting.formatDuration(scheduler.totalScreenTimeToday)
                 )
             }
@@ -294,14 +294,14 @@ struct MenuBarView: View {
                 Image(systemName: "brain")
                     .font(.caption2)
                     .foregroundStyle(.purple)
-                Text("AI Insight")
+                Text(L("menubar.section.ai_insight"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button {
                     generateReport()
                 } label: {
-                    Label("Report", systemImage: "doc.text")
+                    Label(L("menubar.action.report"), systemImage: "doc.text")
                 }
                 .font(.caption2)
                 .buttonStyle(.borderless)
@@ -328,7 +328,7 @@ struct MenuBarView: View {
             Button {
                 DashboardWindowController.shared.showDashboard(scheduler: scheduler)
             } label: {
-                Label("Dashboard", systemImage: "chart.bar")
+                Label(L("menubar.action.dashboard"), systemImage: "chart.bar")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
@@ -337,7 +337,7 @@ struct MenuBarView: View {
             Button {
                 generateReport()
             } label: {
-                Label("Report", systemImage: "doc.text")
+                Label(L("menubar.action.report"), systemImage: "doc.text")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
@@ -347,14 +347,14 @@ struct MenuBarView: View {
 
     private var footerSection: some View {
         HStack {
-            Button("Preferences...") {
+            Button(L("menubar.action.preferences")) {
                 PreferencesWindowController.shared.showPreferences()
             }
             .font(.caption)
 
             Spacer()
 
-            Button("Quit") {
+            Button(L("menubar.action.quit")) {
                 NSApplication.shared.terminate(nil)
             }
             .font(.caption)
@@ -372,7 +372,7 @@ struct MenuBarView: View {
             set: { ModeManager.shared.switchMode(to: $0) }
         )
         VStack(alignment: .leading, spacing: 4) {
-            Text("Display Mode")
+            Text(L("menubar.section.display_mode"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Picker("", selection: binding) {
@@ -413,7 +413,7 @@ struct MenuBarView: View {
             ReportWindowController.shared.showReport(
                 markdown: markdown,
                 fileURL: fileURL,
-                title: "EyeGuard Report — \(report.dateString)"
+                title: L("notch.report_title", report.dateString)
             )
         }
     }
@@ -423,7 +423,7 @@ struct MenuBarView: View {
             Circle()
                 .fill(scheduler.isPaused ? .orange : .green)
                 .frame(width: 8, height: 8)
-            Text(scheduler.isPaused ? "Paused" : "Active")
+            Text(scheduler.isPaused ? L("menubar.state.paused") : L("menubar.state.active"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }

@@ -23,11 +23,11 @@ struct InlineTipBanner: View {
                 .frame(width: 16, alignment: .center)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(tip.titleChinese)
+                Text(tip.localizedTitle)
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(AppColors.notchPrimaryText)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(tip.descriptionChinese)
+                Text(tip.localizedDescription)
                     .font(.system(size: 10))
                     .foregroundStyle(AppColors.notchSecondaryText)
                     .lineLimit(3)
@@ -44,7 +44,7 @@ struct InlineTipBanner: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Dismiss tip")
+            .accessibilityLabel(L("notch.tip_banner.dismiss_a11y"))
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 8)

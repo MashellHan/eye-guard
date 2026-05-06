@@ -13,18 +13,18 @@ struct PlaceholderExpanded: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text("Hello Notch")
+            Text(L("placeholder.expanded.title"))
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(.white)
 
-            Text("Phase 1 — shell only")
+            Text(L("placeholder.expanded.subtitle"))
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.6))
 
             Button {
                 onClose()
             } label: {
-                Text("Close")
+                Text(L("placeholder.expanded.close"))
                     .font(.system(size: 12, weight: .medium))
                     .padding(.horizontal, 16)
                     .padding(.vertical, 6)

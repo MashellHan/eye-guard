@@ -22,7 +22,7 @@ struct HealthScoreSection: View {
                 Image(systemName: "heart.circle.fill")
                     .foregroundStyle(scoreColor)
                     .font(.system(size: 16))
-                Text("Health Score")
+                Text(L("notch.health.title"))
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(AppColors.notchSecondaryText)
                 Spacer()
@@ -30,7 +30,7 @@ struct HealthScoreSection: View {
                     .font(.system(size: 16, weight: .semibold, design: .rounded))
                     .foregroundStyle(AppColors.notchPrimaryText)
                     .monospacedDigit()
-                Text("/ 100")
+                Text(L("notch.health.score_max"))
                     .font(.system(size: 11))
                     .foregroundStyle(AppColors.notchTertiaryText)
             }
@@ -56,7 +56,7 @@ struct HealthScoreSection: View {
                     HStack(spacing: 3) {
                         Image(systemName: "hand.tap")
                             .font(.system(size: 9))
-                        Text("点击某行查看为什么没拿满")
+                        Text(L("notch.health.click_hint"))
                             .font(.system(size: 10))
                     }
                     .foregroundStyle(AppColors.notchHintText)
@@ -111,7 +111,7 @@ struct HealthScoreSection: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help("View today's report")
+            .help(L("notch.health.report_help"))
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 7)

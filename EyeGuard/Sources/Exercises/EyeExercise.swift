@@ -46,6 +46,21 @@ enum EyeExercise: String, CaseIterable, Sendable {
         }
     }
 
+    /// Locale-aware display name. Returns `chineseName` when the current
+    /// locale's language code is `zh`; otherwise returns the English `name`.
+    /// Mirrors `EyeHealthTip.localizedTitle`.
+    var localizedName: String {
+        let isZh = Locale.current.language.languageCode?.identifier == "zh"
+        return isZh ? chineseName : name
+    }
+
+    /// Locale-aware step instructions. Returns `instructionsChinese` for zh,
+    /// `instructions` otherwise.
+    var localizedInstructions: [String] {
+        let isZh = Locale.current.language.languageCode?.identifier == "zh"
+        return isZh ? instructionsChinese : instructions
+    }
+
     /// Duration of this exercise in seconds.
     var duration: Int {
         switch self {

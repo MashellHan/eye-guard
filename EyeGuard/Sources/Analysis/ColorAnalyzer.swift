@@ -47,16 +47,16 @@ final class ColorAnalyzer: ColorAnalyzing {
         case orange
         case neutral  // Gray, black, white — no strong color
 
-        /// Display name in Chinese.
-        var displayNameZH: String {
+        /// Localized display name (en + zh-Hans via catalog).
+        var displayName: String {
             switch self {
-            case .blue: return "蓝色"
-            case .red: return "红色"
-            case .green: return "绿色"
-            case .yellow: return "黄色"
-            case .purple: return "紫色"
-            case .orange: return "橙色"
-            case .neutral: return "中性色"
+            case .blue: return L("color.family.blue")
+            case .red: return L("color.family.red")
+            case .green: return L("color.family.green")
+            case .yellow: return L("color.family.yellow")
+            case .purple: return L("color.family.purple")
+            case .orange: return L("color.family.orange")
+            case .neutral: return L("color.family.neutral")
             }
         }
 
@@ -89,43 +89,12 @@ final class ColorAnalyzer: ColorAnalyzing {
 
     // MARK: - Suggestion Messages
 
-    /// Color-specific suggestion messages (Chinese + emoji).
-    nonisolated static let suggestions: [ColorFamily: [(message: String, emoji: String)]] = [
-        .blue: [
-            ("看了很多蓝色屏幕，试试看看绿色植物吧", "🌿"),
-            ("蓝光看多了，望望窗外的绿色放松一下", "🌲"),
-            ("屏幕偏蓝，看看暖色调的东西缓解眼睛", "🌅"),
-        ],
-        .red: [
-            ("屏幕偏红色调，看看绿色植物平衡一下", "🌿"),
-            ("红色看多了，试试看看蓝天白云", "☁️"),
-            ("暖色调屏幕看久了，看看清凉的颜色吧", "🏔️"),
-        ],
-        .green: [
-            ("虽然绿色护眼，也要注意休息哦", "👀"),
-            ("屏幕偏绿，看看蓝天白云放松一下", "☁️"),
-            ("绿色看够了，欣赏一下其他颜色吧", "🌈"),
-        ],
-        .yellow: [
-            ("屏幕偏暖色调，看看蓝天白云放松一下", "☁️"),
-            ("黄色调看多了，试试看看紫色的花", "🌸"),
-            ("暖色看久了，望望远处的冷色调景物", "🏔️"),
-        ],
-        .purple: [
-            ("屏幕偏紫色调，看看明亮的黄绿色平衡", "🌻"),
-            ("紫色看多了，试试看看阳光明媚的景色", "☀️"),
-            ("深色调看久了，看看明亮温暖的颜色", "🌼"),
-        ],
-        .orange: [
-            ("屏幕偏橙色调，看看蓝色天空放松一下", "🌊"),
-            ("暖色调看多了，看看清凉的蓝绿色", "🐬"),
-            ("橙色看久了，试试望望远处的蓝天", "⛅"),
-        ],
-        .neutral: [
-            ("屏幕颜色很均衡，继续保持！", "👍"),
-            ("眼睛需要看看色彩丰富的东西", "🌈"),
-            ("试试看看窗外的自然风景吧", "🏞️"),
-        ],
+    /// Number of localized suggestion variants per color family. Keys live in
+    /// `Localizable.strings` as `color.suggestion.<family>.<index>` for
+    /// `index in 0..<count` — keep this map in sync with the catalog.
+    nonisolated static let suggestionCounts: [ColorFamily: Int] = [
+        .blue: 3, .red: 3, .green: 3, .yellow: 3,
+        .purple: 3, .orange: 3, .neutral: 3,
     ]
 
     // MARK: - Initialization
@@ -179,16 +148,23 @@ final class ColorAnalyzer: ColorAnalyzing {
     }
 
     /// Returns a color suggestion message based on the dominant color.
+    ///
+    /// The catalog stores a fully-formatted "<emoji> <message>" line per
+    /// variant; we no longer split emoji from message at this layer. The
+    /// returned tuple keeps the protocol shape: `emoji` is empty and
+    /// `message` carries the full localized line. Callers that just need
+    /// the bubble text should use `suggestionBubbleText()`.
     func currentSuggestion() -> (message: String, emoji: String) {
         let family = dominantColorFamily
-        let suggestions = Self.suggestions[family] ?? Self.suggestions[.neutral]!
-        return suggestions.randomElement()!
+        let count = Self.suggestionCounts[family] ?? Self.suggestionCounts[.neutral] ?? 1
+        let index = Int.random(in: 0..<max(count, 1))
+        let line = L("color.suggestion.\(family.rawValue).\(index)")
+        return (message: line, emoji: "")
     }
 
     /// Returns the full suggestion text for the mascot speech bubble.
     func suggestionBubbleText() -> String {
-        let suggestion = currentSuggestion()
-        return "\(suggestion.emoji) \(suggestion.message)"
+        return currentSuggestion().message
     }
 
     /// Resets daily statistics.

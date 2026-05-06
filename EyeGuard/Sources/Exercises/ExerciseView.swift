@@ -70,13 +70,9 @@ struct ExerciseView: View {
                 .foregroundStyle(.teal)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(exercise.name)
+                Text(exercise.localizedName)
                     .font(.headline)
                     .foregroundStyle(.primary)
-
-                Text(exercise.chineseName)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
             }
         }
     }
@@ -176,7 +172,7 @@ struct ExerciseView: View {
                 .frame(width: 8, height: 8)
 
             // Label
-            Text(circleScale > 0.6 ? "Near 近" : "Far 远")
+            Text(circleScale > 0.6 ? L("exercise.distance.near.short") : L("exercise.distance.far.short"))
                 .font(.caption)
                 .foregroundStyle(.blue)
                 .offset(y: 80)
@@ -294,19 +290,13 @@ struct ExerciseView: View {
     // MARK: - Instruction Text
 
     private var instructionText: some View {
-        let instructions = exercise.instructions
-        let chineseInstructions = exercise.instructionsChinese
-        let safeStep = min(currentStep, instructions.count - 1, chineseInstructions.count - 1)
+        let instructions = exercise.localizedInstructions
+        let safeStep = min(currentStep, instructions.count - 1)
 
         return VStack(spacing: 4) {
             Text(instructions[max(0, safeStep)])
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(.primary)
-                .multilineTextAlignment(.center)
-
-            Text(chineseInstructions[max(0, safeStep)])
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
         .padding(.horizontal, 12)

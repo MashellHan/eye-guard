@@ -27,17 +27,9 @@ enum NotificationTier: String, Codable, Sendable, CaseIterable, Comparable {
 
     var displayName: String {
         switch self {
-        case .system:     return "System Notification"
-        case .floating:   return "Floating Popup"
-        case .fullScreen: return "Full Screen"
-        }
-    }
-
-    var displayNameChinese: String {
-        switch self {
-        case .system:     return "系统通知"
-        case .floating:   return "浮动弹窗"
-        case .fullScreen: return "全屏覆盖"
+        case .system:     return L("tier.system")
+        case .floating:   return L("tier.floating")
+        case .fullScreen: return L("tier.fullscreen")
         }
     }
 }
@@ -57,17 +49,9 @@ enum DismissPolicy: Codable, Sendable, Equatable {
 
     var displayName: String {
         switch self {
-        case .skippable:     return "Skippable"
-        case .postponeOnly:  return "Postpone Only"
-        case .mandatory:     return "Mandatory"
-        }
-    }
-
-    var displayNameChinese: String {
-        switch self {
-        case .skippable:     return "可跳过"
-        case .postponeOnly:  return "仅可延后"
-        case .mandatory:     return "强制执行"
+        case .skippable:     return L("dismiss.skippable")
+        case .postponeOnly:  return L("dismiss.postpone_only")
+        case .mandatory:     return L("dismiss.mandatory")
         }
     }
 }
@@ -154,45 +138,19 @@ enum ReminderMode: String, Codable, Sendable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .gentle:     return "Gentle"
-        case .aggressive: return "Aggressive"
-        case .strict:     return "Strict"
-        case .custom:     return "Custom"
-        }
-    }
-
-    var displayNameChinese: String {
-        switch self {
-        case .gentle:     return "温和"
-        case .aggressive: return "积极"
-        case .strict:     return "严格"
-        case .custom:     return "自定义"
+        case .gentle:     return L("reminder_mode.gentle.name")
+        case .aggressive: return L("reminder_mode.aggressive.name")
+        case .strict:     return L("reminder_mode.strict.name")
+        case .custom:     return L("reminder_mode.custom.name")
         }
     }
 
     var description: String {
         switch self {
-        case .gentle:
-            return "Gentle notifications — easy to dismiss"
-        case .aggressive:
-            return "Prominent popups — hard to ignore"
-        case .strict:
-            return "Full-screen enforcement — must complete breaks"
-        case .custom:
-            return "Configure each break type manually"
-        }
-    }
-
-    var descriptionChinese: String {
-        switch self {
-        case .gentle:
-            return "温和提醒，容易关闭"
-        case .aggressive:
-            return "显眼弹窗，不易忽略"
-        case .strict:
-            return "全屏强制，必须完成休息"
-        case .custom:
-            return "手动配置每种休息的提醒方式"
+        case .gentle:     return L("reminder_mode.gentle.description")
+        case .aggressive: return L("reminder_mode.aggressive.description")
+        case .strict:     return L("reminder_mode.strict.description")
+        case .custom:     return L("reminder_mode.custom.description")
         }
     }
 

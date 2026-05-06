@@ -22,8 +22,8 @@ enum AppMode: String, CaseIterable, Identifiable, Sendable {
 
     var displayName: String {
         switch self {
-        case .apu:   return "Apu Mascot"
-        case .notch: return "Dynamic Notch"
+        case .apu:   return L("mode.apu")
+        case .notch: return L("mode.notch")
         }
     }
 

@@ -17,6 +17,6 @@ struct PlaceholderCollapsed: View {
                 .frame(width: 6, height: 6)
             Spacer()
         }
-        .accessibilityLabel("Notch collapsed indicator")
+        .accessibilityLabel(L("placeholder.collapsed.a11y"))
     }
 }

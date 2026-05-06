@@ -102,7 +102,7 @@ final class OverlayWindowController: NSObject {
 
         self.window = overlayWindow
 
-        Log.notification.info("Overlay window shown for \(breakType.displayName)")
+        Log.notification.info("Overlay window shown for \(breakType.logName)")
     }
 
     /// Shows a full-screen overlay on every connected monitor (v2.4).
@@ -171,8 +171,8 @@ final class OverlayWindowController: NSObject {
                         onPostponed()
                     }
                 },
-                onStartExercises: onStartExercises.map { callback in
-                    { [weak self] in
+                onStartExercises: onStartExercises.map { (callback: @escaping @Sendable () -> Void) -> @Sendable () -> Void in
+                    { @Sendable [weak self] in
                         Task { @MainActor in
                             self?.dismissFullScreen()
                             callback()

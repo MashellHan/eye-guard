@@ -27,13 +27,13 @@ struct QuickActionsRow: View {
         HStack(spacing: 8) {
             quickButton(
                 icon: "figure.cooldown",
-                label: "Exercise"
+                label: L("notch.action.exercise")
             ) {
                 bridge.triggerExercise()
             }
             quickButton(
                 icon: "lightbulb",
-                label: "Tip"
+                label: L("notch.action.tip")
             ) {
                 bridge.showRandomTip(inline: true)
             }

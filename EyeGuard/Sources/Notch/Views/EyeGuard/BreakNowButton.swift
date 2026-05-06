@@ -17,7 +17,7 @@ struct BreakNowButton: View {
             HStack(spacing: 6) {
                 Image(systemName: "play.circle.fill")
                     .font(.system(size: 13))
-                Text("Take a Break Now")
+                Text(L("notch.action.take_break_now"))
                     .font(.system(size: 13, weight: .semibold))
             }
             .frame(maxWidth: .infinity)

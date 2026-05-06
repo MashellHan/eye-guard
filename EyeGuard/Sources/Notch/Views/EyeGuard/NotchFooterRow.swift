@@ -27,7 +27,7 @@ struct NotchFooterRow: View {
         HStack(spacing: 6) {
             footerButton(
                 icon: "chart.bar.fill",
-                label: "Dashboard"
+                label: L("notch.footer.dashboard")
             ) {
                 DashboardWindowController.shared.showDashboard(
                     scheduler: bridge.underlyingScheduler
@@ -35,13 +35,13 @@ struct NotchFooterRow: View {
             }
             footerButton(
                 icon: "gearshape.fill",
-                label: "Settings"
+                label: L("notch.footer.settings")
             ) {
                 PreferencesWindowController.shared.showPreferences()
             }
             footerButton(
                 icon: "power",
-                label: "Quit"
+                label: L("notch.footer.quit")
             ) {
                 NSApplication.shared.terminate(nil)
             }

@@ -45,8 +45,18 @@ enum BreakType: String, Codable, Sendable, CaseIterable {
         }
     }
 
-    /// Short display name.
+    /// Short display name (localized; safe for UI only).
     var displayName: String {
+        switch self {
+        case .micro:     return L("breaktype.micro")
+        case .macro:     return L("breaktype.macro")
+        case .mandatory: return L("breaktype.mandatory")
+        }
+    }
+
+    /// Stable English identifier for logs / grep / persisted strings.
+    /// Never localize — log call-sites must be greppable across locales.
+    var logName: String {
         switch self {
         case .micro:     return "Micro Break"
         case .macro:     return "Macro Break"

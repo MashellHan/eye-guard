@@ -26,25 +26,25 @@ struct CompactStatsStrip: View {
                 icon: "checkmark.circle.fill",
                 color: .green,
                 value: "\(bridge.breaksTakenToday)",
-                label: "Done"
+                label: L("notch.compact_stats.done")
             )
             stat(
                 icon: "xmark.circle.fill",
                 color: .orange,
                 value: "\(bridge.breaksSkippedToday)",
-                label: "Skip"
+                label: L("notch.compact_stats.skip")
             )
             stat(
                 icon: "figure.cooldown",
                 color: .teal,
                 value: "\(bridge.exerciseSessionsToday)/\(bridge.recommendedExerciseSessions)",
-                label: "Exercise"
+                label: L("notch.compact_stats.exercise")
             )
             stat(
                 icon: "clock.fill",
                 color: AppColors.notchSecondaryText,
                 value: bridge.screenTimeFormattedShort,
-                label: "Screen"
+                label: L("notch.compact_stats.screen")
             )
         }
         .frame(maxWidth: .infinity)

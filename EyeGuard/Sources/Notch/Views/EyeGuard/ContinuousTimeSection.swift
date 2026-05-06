@@ -16,7 +16,7 @@ struct ContinuousTimeSection: View {
                 Image(systemName: bridge.tier.symbolName)
                     .foregroundStyle(bridge.tier.color)
                     .font(.system(size: 12))
-                Text("Continuous Use")
+                Text(L("notch.continuous.title"))
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(AppColors.notchSecondaryText)
             }
@@ -31,7 +31,7 @@ struct ContinuousTimeSection: View {
                         .foregroundStyle(.white)
                         .monospacedDigit()
                 }
-                Text("/ 20:00")
+                Text(L("notch.continuous.target"))
                     .font(.system(size: 13))
                     .foregroundStyle(AppColors.notchTertiaryText)
             }

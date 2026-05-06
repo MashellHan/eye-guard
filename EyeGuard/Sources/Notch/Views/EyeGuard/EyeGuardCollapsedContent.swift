@@ -54,23 +54,23 @@ struct EyeGuardCollapsedContent: View {
 
     /// Tiny suffix label that explains what the countdown means.
     private var countdownLabel: String {
-        bridge.isInBreak ? "rest" : "→ break"
+        bridge.isInBreak ? L("notch.collapsed.suffix.rest") : L("notch.collapsed.suffix.break")
     }
 
     private var a11yLabel: String {
         if bridge.isInBreak {
-            return "Resting, \(bridge.continuousTimeFormatted) elapsed"
+            return L("notch.collapsed.resting", bridge.continuousTimeFormatted)
         }
-        return "Next break in \(bridge.nextBreakInFormatted), \(a11yTierLabel)"
+        return L("notch.collapsed.next_break_in", bridge.nextBreakInFormatted) + ", " + a11yTierLabel
     }
 
     private var a11yTierLabel: String {
         switch bridge.tier {
-        case .fresh:    return "fresh"
-        case .warming:  return "warming"
-        case .stressed: return "stressed"
-        case .overdue:  return "overdue — take a break"
-        case .resting:  return "resting"
+        case .fresh:    return L("notch.collapsed.state.fresh")
+        case .warming:  return L("notch.collapsed.state.warming")
+        case .stressed: return L("notch.collapsed.state.stressed")
+        case .overdue:  return L("notch.collapsed.state.overdue")
+        case .resting:  return L("notch.collapsed.state.resting")
         }
     }
 }

@@ -28,7 +28,7 @@ struct TipBubbleView: View {
                         .font(.system(size: 14))
                         .foregroundStyle(.teal)
 
-                    Text("Eye Health Tip 护眼贴士")
+                    Text(L("tip_bubble.header"))
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(.teal)
 
@@ -45,14 +45,14 @@ struct TipBubbleView: View {
                     }
                 }
 
-                // Tip title (bilingual)
+                // Tip title (locale-aware)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(tip.title)
+                    Text(tip.localizedTitle)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.primary)
                         .lineLimit(2)
 
-                    Text(tip.titleChinese)
+                    Text(tip.localizedDescription)
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -60,7 +60,7 @@ struct TipBubbleView: View {
 
                 // Source citation
                 HStack(spacing: 4) {
-                    Text("Source: \(tip.source)")
+                    Text(L("tip_bubble.source_format", tip.source))
                         .font(.system(size: 8))
                         .foregroundStyle(.tertiary)
 
@@ -70,7 +70,7 @@ struct TipBubbleView: View {
                     if let onNextTip {
                         Button(action: onNextTip) {
                             HStack(spacing: 2) {
-                                Text("Next")
+                                Text(L("tip_bubble.next"))
                                     .font(.system(size: 9))
                                 Image(systemName: "arrow.right")
                                     .font(.system(size: 8))

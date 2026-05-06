@@ -38,7 +38,7 @@ struct ColorSuggestionView: View {
                             Circle()
                                 .strokeBorder(.white.opacity(0.3), lineWidth: 1)
                         )
-                    Text("当前")
+                    Text(L("color_suggest.current"))
                         .font(.system(size: 8))
                         .foregroundStyle(.secondary)
                 }
@@ -57,7 +57,7 @@ struct ColorSuggestionView: View {
                                 .strokeBorder(.white.opacity(0.3), lineWidth: 1)
                         )
                         .shadow(color: colorForFamily(suggestedFamily).opacity(0.4), radius: 3)
-                    Text("建议")
+                    Text(L("color_suggest.suggested"))
                         .font(.system(size: 8))
                         .foregroundStyle(.secondary)
                 }

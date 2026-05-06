@@ -1,22 +1,12 @@
 import SwiftUI
 import os
 
-/// Pool of eye care tips displayed during breaks.
+/// Pool of eye care tips displayed during breaks (locale-aware).
+/// Resolved through `L()` so the same 12 keys render in en or zh-Hans.
 /// Sourced from ophthalmologist-recommended exercises (AAO, WHO).
-private let eyeCareTips: [String] = [
-    "有意识地连续眨眼 20 次，让泪膜重新覆盖角膜",
-    "闭眼，双手搓热后轻覆眼睛 20 秒（掌心热敷法）",
-    "看向窗外最远的物体，保持 20 秒，放松睫状肌",
-    "眼球画 ∞ 字：缓慢追踪一个 8 字形，正反各 5 次",
-    "近远交替对焦：看手指 5 秒 → 看远处 5 秒，重复 4 次",
-    "闭眼缓慢转动眼球画圆，顺时针 5 圈再逆时针 5 圈",
-    "轻柔按压睛明穴（鼻梁两侧）10 秒，缓解酸胀",
-    "双手拇指按揉太阳穴，同时闭眼深呼吸 3 次",
-    "站起来活动一下，远眺窗外绿植或天空",
-    "用力闭眼 3 秒再睁开，重复 5 次，刺激泪腺分泌",
-    "上下左右各看 3 秒，锻炼眼外肌群",
-    "喝一杯水吧！充足的水分有助于缓解干眼",
-]
+private var eyeCareTips: [String] {
+    (1...12).map { L("fullscreen.tip.\($0)") }
+}
 
 /// A full-screen overlay for break notifications.
 ///
@@ -75,25 +65,25 @@ struct FullScreenOverlayView: View {
         (breakType == .macro || breakType == .mandatory) && onStartExercises != nil
     }
 
-    /// Formatted total duration label (e.g. "共 5:00").
+    /// Formatted total duration label.
     private var totalDurationText: String {
         let minutes = totalDuration / 60
         let seconds = totalDuration % 60
         if minutes > 0 {
-            return String(format: "共 %d:%02d", minutes, seconds)
+            return L("fullscreen.duration.with_minutes_format", minutes, seconds)
         }
-        return "共 \(seconds) 秒"
+        return L("fullscreen.duration.seconds_format", seconds)
     }
 
     /// Break-type-specific title message.
     private var titleMessage: String {
         switch breakType {
         case .micro:
-            return "阿普提醒你：休息 20 秒 👀"
+            return L("fullscreen.title.micro")
         case .macro:
-            return "阿普提醒你：站起来活动 5 分钟 ☕"
+            return L("fullscreen.title.macro")
         case .mandatory:
-            return "阿普提醒你：该好好休息了 🚶"
+            return L("fullscreen.title.mandatory")
         }
     }
 
@@ -173,7 +163,7 @@ struct FullScreenOverlayView: View {
                     Image(systemName: "heart.fill")
                         .foregroundStyle(healthScore >= 80 ? .green : healthScore >= 50 ? .yellow : .red)
                         .font(.caption)
-                    Text("眼睛健康分: \(healthScore)/100")
+                    Text(L("fullscreen.score_format", healthScore))
                         .font(.system(size: 13))
                         .foregroundStyle(.white.opacity(0.6))
                 }
@@ -194,7 +184,7 @@ struct FullScreenOverlayView: View {
                     stopTimer()
                     onSkipped()
                 } label: {
-                    Text("跳过休息")
+                    Text(L("fullscreen.button.skip"))
                         .font(.system(size: 14))
                         .foregroundStyle(.white.opacity(0.5))
                         .padding(.horizontal, 20)
@@ -219,7 +209,7 @@ struct FullScreenOverlayView: View {
         }
         .onAppear {
             let duration = Int(breakType.duration)
-            Log.notification.info("FullScreenOverlay appeared id=\(instanceID.uuidString) breakType=\(breakType.displayName) duration=\(duration)s isPrimary=\(isPrimary)")
+            Log.notification.info("FullScreenOverlay appeared id=\(instanceID.uuidString) breakType=\(breakType.logName) duration=\(duration)s isPrimary=\(isPrimary)")
             // B10: if screen locked before SwiftUI mounted us, bail immediately
             // so the per-window Timer never starts (macOS does not suspend
             // user-space Timers during lock screen).
@@ -251,7 +241,7 @@ struct FullScreenOverlayView: View {
             startCountdownTimer()
         }
         .onDisappear {
-            Log.notification.info("FullScreenOverlay disappeared: \(breakType.displayName), remaining=\(remainingSeconds)s")
+            Log.notification.info("FullScreenOverlay disappeared: \(breakType.logName), remaining=\(remainingSeconds)s")
             stopTimer()
         }
         // B10: dismiss on screen lock so the overlay vanishes when the user
@@ -280,7 +270,7 @@ struct FullScreenOverlayView: View {
                 Image(systemName: "figure.cooldown")
                     .font(.caption)
                     .foregroundStyle(.teal)
-                Text("今日眼保健操: \(exerciseSessionsToday)/\(recommendedExerciseSessions)")
+                Text(L("fullscreen.exercises_today_format", exerciseSessionsToday, recommendedExerciseSessions))
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.7))
             }
@@ -289,7 +279,7 @@ struct FullScreenOverlayView: View {
                 stopTimer()
                 onStartExercises?()
             } label: {
-                Label("开始眼保健操", systemImage: "eye.trianglebadge.exclamationmark")
+                Label(L("fullscreen.button.start_exercise"), systemImage: "eye.trianglebadge.exclamationmark")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 20)

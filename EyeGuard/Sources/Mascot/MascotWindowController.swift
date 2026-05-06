@@ -262,7 +262,7 @@ final class MascotWindowController {
         }
         cancelAutoHide() // Stay visible during pre-alert
 
-        Log.mascot.info("Pre-alert started for \(breakType.displayName): \(seconds)s")
+        Log.mascot.info("Pre-alert started for \(breakType.logName): \(seconds)s")
     }
 
     /// Handles countdown updates during pre-alert.
@@ -407,7 +407,7 @@ final class MascotWindowController {
     private func handleExerciseSessionStart() {
         viewModel?.restingMode = .exercising
         viewModel?.transition(to: .resting)
-        viewModel?.showMessage("👁️ 跟着做眼保健操吧！", duration: 30)
+        viewModel?.showMessage(L("mascot.bubble.exercise_prompt_long"), duration: 30)
     }
 
     /// Called by `ExercisePresenter` when the user completes the session.
@@ -415,7 +415,7 @@ final class MascotWindowController {
     /// presenter (R1: business effect not duplicated in the view module).
     private func handleExerciseSessionComplete() {
         viewModel?.transition(to: .celebrating)
-        viewModel?.showMessage("👏 眼保健操做完了！好棒！")
+        viewModel?.showMessage(L("mascot.bubble.exercise_session_complete"))
     }
 
     /// Called by `ExercisePresenter` when the user skips. Just return to idle

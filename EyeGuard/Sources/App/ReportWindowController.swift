@@ -75,18 +75,18 @@ struct ReportViewerView: View {
                     Button {
                         NSWorkspace.shared.activateFileViewerSelecting([url])
                     } label: {
-                        Label("Reveal in Finder", systemImage: "folder")
+                        Label(L("report_window.reveal"), systemImage: "folder")
                     }
                     Button {
                         let pb = NSPasteboard.general
                         pb.clearContents()
                         pb.setString(markdown, forType: .string)
                     } label: {
-                        Label("Copy Markdown", systemImage: "doc.on.doc")
+                        Label(L("report_window.copy"), systemImage: "doc.on.doc")
                     }
                 }
                 Spacer()
-                Button("Close") {
+                Button(L("report_window.close")) {
                     NSApp.keyWindow?.close()
                 }
                 .keyboardShortcut(.cancelAction)

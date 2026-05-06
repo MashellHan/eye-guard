@@ -19,9 +19,9 @@ enum ScoreTrend: String, Codable, Sendable {
     /// Display label.
     var displayName: String {
         switch self {
-        case .improving: return "Improving"
-        case .stable:    return "Stable"
-        case .declining: return "Declining"
+        case .improving: return L("trend.improving")
+        case .stable:    return L("trend.stable")
+        case .declining: return L("trend.declining")
         }
     }
 }
@@ -316,16 +316,16 @@ struct HealthScoreCalculator: Sendable {
 
     private func complianceExplanation(_ events: [BreakEvent]) -> String {
         guard !events.isEmpty else {
-            return "今天还没有安排休息。\n如何拿满:按计划完成休息提醒就行。"
+            return L("report.explanation.compliance.no_breaks")
         }
         let taken = events.filter(\.wasTaken).count
         let total = events.count
         let percent = Int(Double(taken) / Double(total) * 100)
         let missed = total - taken
         if missed == 0 {
-            return "完成了 \(taken)/\(total) 次休息(100%)。\n保持下去就是满分。"
+            return L("report.explanation.compliance.perfect_format", taken, total)
         }
-        return "完成了 \(taken)/\(total) 次休息(\(percent)%),错过 \(missed) 次。\n如何改善:错过的休息无法撤销,但最近 10 次按 2 倍权重计入,所以接下来不再跳过,这一项会较快回升。明日重新计算。"
+        return L("report.explanation.compliance.partial_format", taken, total, percent, missed)
     }
 
     private func disciplineExplanation(_ longestSession: TimeInterval, events: [BreakEvent]) -> String {
@@ -333,6 +333,7 @@ struct HealthScoreCalculator: Sendable {
         let microMin = Int(EyeGuardConstants.microBreakInterval / 60)
         let mandatoryMin = Int(EyeGuardConstants.mandatoryBreakInterval / 60)
         let base = baseDisciplineScore(longestSession)
+        let maxPts = EyeGuardConstants.continuousUseDisciplineMaxPoints
         let streak = currentTakenStreak(events: events)
         let threshold = EyeGuardConstants.disciplineRecoveryStreakThreshold
         let recovery = streak / threshold
@@ -340,20 +341,20 @@ struct HealthScoreCalculator: Sendable {
 
         let header: String
         if longestSession <= EyeGuardConstants.microBreakInterval {
-            header = "今天最长一次连续用眼 \(minutes) 分钟,没超过 \(microMin) 分钟,基础分 \(base)/\(EyeGuardConstants.continuousUseDisciplineMaxPoints)。"
+            header = L("report.explanation.discipline.header.under_micro_format", minutes, microMin, base, maxPts)
         } else if longestSession <= EyeGuardConstants.mandatoryBreakInterval {
-            header = "今天最长一次连续用眼 \(minutes) 分钟,超过了 \(microMin) 分钟门槛,基础分 \(base)/\(EyeGuardConstants.continuousUseDisciplineMaxPoints)。"
+            header = L("report.explanation.discipline.header.over_micro_format", minutes, microMin, base, maxPts)
         } else {
-            header = "今天最长一次连续用眼 \(minutes) 分钟,超过了 \(mandatoryMin) 分钟硬性上限,基础分 0。"
+            header = L("report.explanation.discipline.header.over_mandatory_format", minutes, mandatoryMin)
         }
 
         let recoveryLine: String
-        if base >= EyeGuardConstants.continuousUseDisciplineMaxPoints {
-            recoveryLine = "已是满分,保持下去就好。"
+        if base >= maxPts {
+            recoveryLine = L("report.explanation.discipline.recovery.maxed")
         } else if streak == 0 {
-            recoveryLine = "恢复机制:连续 3 次按时完成休息可 +1 分。当前连续完成 0 次(上一次被跳过/推迟,streak 已清零),从下一次开始累计。"
+            recoveryLine = L("report.explanation.discipline.recovery.zero")
         } else {
-            recoveryLine = "恢复机制:连续 3 次按时完成休息可 +1 分。当前已连续完成 \(streak) 次,获得 +\(recovery) 恢复分;再坚持 \(untilNextRecovery) 次可再 +1。跳过任意一次会清零 streak。"
+            recoveryLine = L("report.explanation.discipline.recovery.streak_format", streak, recovery, untilNextRecovery)
         }
 
         return header + "\n" + recoveryLine
@@ -364,11 +365,11 @@ struct HealthScoreCalculator: Sendable {
         let minutes = Int((totalTime.truncatingRemainder(dividingBy: 3600)) / 60)
         let recommended = Int(EyeGuardConstants.recommendedMaxScreenTime / 3600)
         if totalTime <= EyeGuardConstants.recommendedMaxScreenTime * 0.5 {
-            return "今天屏幕时间 \(hours)h \(minutes)m,远低于推荐上限 \(recommended)h。\n保持下去就是满分。"
+            return L("report.explanation.screentime.under_format", hours, minutes, recommended)
         } else if totalTime <= EyeGuardConstants.recommendedMaxScreenTime {
-            return "今天屏幕时间 \(hours)h \(minutes)m,接近推荐上限 \(recommended)h,得分按比例衰减。\n这一项今天只会下降不会回升:已累计的时间不会清零。\n避免变更糟:今天减少屏幕时间,明日重新计算。"
+            return L("report.explanation.screentime.near_format", hours, minutes, recommended)
         } else {
-            return "今天屏幕时间 \(hours)h \(minutes)m,超过推荐上限 \(recommended)h。\n这一项今天已锁定,无法恢复。\n建议:今天剩下时间多远眺/休息,明日注意控制总时长。"
+            return L("report.explanation.screentime.over_format", hours, minutes, recommended)
         }
     }
 
@@ -378,30 +379,31 @@ struct HealthScoreCalculator: Sendable {
         let takenBreaks = events.filter(\.wasTaken)
         let didExercise = exerciseSessions > 0
 
-        // Base portion (休息时长是否做满) — uses the same averageBreakQuality
-        // helper as `calculateBreakQuality` so the two never drift.
+        // Base portion — uses the same averageBreakQuality helper as
+        // `calculateBreakQuality` so the two never drift.
         let baseLine: String
         if let avg = averageBreakQuality(takenBreaks) {
             let baseScore = Int(avg * Double(baseMax))
             let avgPercent = Int(avg * 100)
             if baseScore >= baseMax {
-                baseLine = "基础分 \(baseScore)/\(baseMax):休息时长平均 \(avgPercent)%,已拿满。"
+                baseLine = L("report.explanation.quality.base.full_format", baseScore, baseMax, avgPercent)
             } else {
-                baseLine = "基础分 \(baseScore)/\(baseMax):休息时长平均只有 \(avgPercent)%,过去提前关掉的休息无法补回。\n→ 接下来:倒计时走完再回去工作,这一项的均值会逐步上升。"
+                baseLine = L("report.explanation.quality.base.partial_format", baseScore, baseMax, avgPercent)
             }
         } else {
-            baseLine = "基础分 \(baseMax)/\(baseMax):还没完成休息,默认按满分计。"
+            baseLine = L("report.explanation.quality.base.none_format", baseMax, baseMax)
         }
 
-        // Bonus portion (是否做眼保健操) — 这部分今天就能补回来
+        // Bonus portion — recoverable today by completing an exercise session.
         let bonusLine: String
         if didExercise {
-            bonusLine = "眼保健操奖励 +\(exerciseBonus)/+\(exerciseBonus):今天已完成 \(exerciseSessions) 次,已拿到。"
+            bonusLine = L("report.explanation.quality.bonus.done_format", exerciseBonus, exerciseSessions)
         } else {
-            bonusLine = "眼保健操奖励 +0/+\(exerciseBonus):今天还没做。\n→ 今天就能补:从托盘菜单的「眼保健操」入口完成 1 次,这 4 分立刻补回。"
+            bonusLine = L("report.explanation.quality.bonus.none_format", exerciseBonus)
         }
 
-        return "Quality = 基础分(最多 \(baseMax)) + 眼保健操奖励(0 或 +\(exerciseBonus))\n\n" + baseLine + "\n\n" + bonusLine
+        let header = L("report.explanation.quality.header_format", baseMax, exerciseBonus)
+        return header + "\n\n" + baseLine + "\n\n" + bonusLine
     }
 
     // MARK: - Summary Text

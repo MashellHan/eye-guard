@@ -126,11 +126,11 @@ struct ExerciseSessionView: View {
                 .scaleEffect(1.3)
                 .frame(height: 80)
 
-                Text("👋 眼保健操时间到！")
+                Text(L("exercise_session.intro.greeting"))
                     .font(.title3.bold())
                     .foregroundStyle(.primary)
 
-                Text("Eye Exercise Time!")
+                Text(L("exercise_session.intro.subtitle"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -138,11 +138,11 @@ struct ExerciseSessionView: View {
 
             // Session info
             VStack(spacing: 6) {
-                Text("共 \(exercises.count) 组练习")
+                Text(L("exercise_session.intro.count_format", exercises.count))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
 
-                Text("预计时间：约 \(totalSessionSeconds / 60) 分 \(totalSessionSeconds % 60) 秒")
+                Text(L("exercise_session.intro.duration_format", totalSessionSeconds / 60, totalSessionSeconds % 60))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
 
@@ -157,14 +157,14 @@ struct ExerciseSessionView: View {
             VStack(spacing: 10) {
                 // Audio guidance toggle (v2.4)
                 Toggle(isOn: $isAudioGuidanceEnabled) {
-                    Label("语音指导", systemImage: "speaker.wave.2")
+                    Label(L("exercise_session.intro.audio_guidance"), systemImage: "speaker.wave.2")
                         .font(.subheadline)
                 }
                 .toggleStyle(.switch)
                 .padding(.horizontal, 24)
 
                 Button(action: startSession) {
-                    Label("开始练习", systemImage: "play.fill")
+                    Label(L("exercise_session.intro.start"), systemImage: "play.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -172,7 +172,7 @@ struct ExerciseSessionView: View {
                 .controlSize(.large)
 
                 Button(action: onSkip) {
-                    Text("跳过")
+                    Text(L("exercise_session.intro.skip"))
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.regular)
@@ -193,17 +193,13 @@ struct ExerciseSessionView: View {
                         .frame(width: 20)
                         .foregroundStyle(.teal)
 
-                    Text(exercise.name)
+                    Text(exercise.localizedName)
                         .font(.caption)
                         .foregroundStyle(.primary)
 
-                    Text(exercise.chineseName)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-
                     Spacer()
 
-                    Text("\(exercise.duration)s")
+                    Text(L("exercise_session.duration_format", exercise.duration))
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                 }
@@ -258,7 +254,7 @@ struct ExerciseSessionView: View {
 
             // Progress text
             HStack {
-                Text("第 \(currentExerciseIndex + 1)/\(exercises.count) 组")
+                Text(L("exercise_session.progress.step_format", currentExerciseIndex + 1, exercises.count))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
 
@@ -301,7 +297,7 @@ struct ExerciseSessionView: View {
         HStack(spacing: 12) {
             // Skip exercise
             Button(action: skipCurrentExercise) {
-                Text("跳过")
+                Text(L("exercise_session.nav.skip"))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)
@@ -310,7 +306,7 @@ struct ExerciseSessionView: View {
             // Next exercise (or finish)
             if currentExerciseIndex < exercises.count - 1 {
                 Button(action: nextExercise) {
-                    Label("下一个", systemImage: "forward.fill")
+                    Label(L("exercise_session.nav.next"), systemImage: "forward.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -318,7 +314,7 @@ struct ExerciseSessionView: View {
                 .controlSize(.regular)
             } else {
                 Button(action: completeSession) {
-                    Label("完成", systemImage: "checkmark.circle.fill")
+                    Label(L("exercise_session.nav.finish"), systemImage: "checkmark.circle.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -344,15 +340,15 @@ struct ExerciseSessionView: View {
             .frame(height: 80)
 
             VStack(spacing: 8) {
-                Text("🎉 太棒了！")
+                Text(L("exercise_session.complete.headline"))
                     .font(.title.bold())
                     .foregroundStyle(.primary)
 
-                Text("眼保健操完成！")
+                Text(L("exercise_session.complete.subtitle"))
                     .font(.title3)
                     .foregroundStyle(.secondary)
 
-                Text("你的眼睛已经得到了充分的放松！")
+                Text(L("exercise_session.complete.detail"))
                     .font(.subheadline)
                     .foregroundStyle(.tertiary)
             }
@@ -360,18 +356,18 @@ struct ExerciseSessionView: View {
             // Stats
             VStack(spacing: 4) {
                 HStack {
-                    Text("完成练习：")
+                    Text(L("exercise_session.complete.completed_label"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text("\(exercises.count) 组")
+                    Text(L("exercise_session.complete.completed_value_format", exercises.count))
                         .font(.caption.bold())
                         .foregroundStyle(.teal)
                 }
                 HStack {
-                    Text("用时：")
+                    Text(L("exercise_session.complete.duration_label"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text("\(elapsedSessionSeconds / 60) 分 \(elapsedSessionSeconds % 60) 秒")
+                    Text(L("exercise_session.complete.duration_value_format", elapsedSessionSeconds / 60, elapsedSessionSeconds % 60))
                         .font(.caption.bold())
                         .foregroundStyle(.teal)
                 }
@@ -384,7 +380,7 @@ struct ExerciseSessionView: View {
             Spacer()
 
             Button(action: onComplete) {
-                Label("关闭", systemImage: "checkmark.circle.fill")
+                Label(L("exercise_session.complete.close"), systemImage: "checkmark.circle.fill")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)

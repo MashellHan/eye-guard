@@ -205,7 +205,7 @@ final class NotificationManager: NotificationSending {
         dismissAllOverlays()
 
         Log.notification.info(
-            "Postponed \(breakType.displayName) (\(currentCount + 1) times)."
+            "Postponed \(breakType.logName) (\(currentCount + 1) times)."
         )
 
         clearCallbacks()
@@ -229,7 +229,7 @@ final class NotificationManager: NotificationSending {
         clearCallbacks()
 
         Log.notification.info(
-            "Snoozed \(breakType.displayName) for \(Int(EyeGuardConstants.maxSnoozeDuration))s."
+            "Snoozed \(breakType.logName) for \(Int(EyeGuardConstants.maxSnoozeDuration))s."
         )
 
         // Reschedule after snooze duration (BUG-006)
@@ -240,7 +240,7 @@ final class NotificationManager: NotificationSending {
 
             await MainActor.run {
                 Log.notification.info(
-                    "Snooze expired for \(breakType.displayName), re-notifying."
+                    "Snooze expired for \(breakType.logName), re-notifying."
                 )
                 onDue()
             }
@@ -293,7 +293,7 @@ final class NotificationManager: NotificationSending {
                 }
             )
 
-            Log.notification.info("Floating overlay shown: \(breakType.displayName)")
+            Log.notification.info("Floating overlay shown: \(breakType.logName)")
 
         case .fullScreen:
             overlayController.dismiss()
@@ -346,7 +346,7 @@ final class NotificationManager: NotificationSending {
                 onStartExercises: exerciseAction
             )
 
-            Log.notification.info("Full-screen overlay shown: \(breakType.displayName)")
+            Log.notification.info("Full-screen overlay shown: \(breakType.logName)")
         }
     }
 
@@ -404,7 +404,7 @@ final class NotificationManager: NotificationSending {
         }
 
         let content = UNMutableNotificationContent()
-        content.title = "Time for a \(breakType.displayName)"
+        content.title = L("notification.tier1.title_format", breakType.displayName)
         content.body = breakType.ruleDescription
         content.sound = .default
 
@@ -420,7 +420,7 @@ final class NotificationManager: NotificationSending {
             }
         }
 
-        Log.notification.info("Tier 1 notification sent: \(breakType.displayName)")
+        Log.notification.info("Tier 1 notification sent: \(breakType.logName)")
     }
 
     // MARK: - Private: Cleanup

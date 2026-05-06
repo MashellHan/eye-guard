@@ -26,15 +26,15 @@ struct ReminderModeSummaryView: View {
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
                 // Header row
                 GridRow {
-                    Text("Break Type")
+                    Text(L("reminder.column.break_type"))
                         .font(.caption)
                         .fontWeight(.semibold)
                         .foregroundStyle(.secondary)
-                    Text("Notification")
+                    Text(L("reminder.column.notification"))
                         .font(.caption)
                         .fontWeight(.semibold)
                         .foregroundStyle(.secondary)
-                    Text("Dismiss")
+                    Text(L("reminder.column.dismiss"))
                         .font(.caption)
                         .fontWeight(.semibold)
                         .foregroundStyle(.secondary)
@@ -42,9 +42,9 @@ struct ReminderModeSummaryView: View {
 
                 Divider()
 
-                behaviorRow("Micro (20 min)", behavior: profile.microBreak)
-                behaviorRow("Macro (60 min)", behavior: profile.macroBreak)
-                behaviorRow("Mandatory (2 hr)", behavior: profile.mandatoryBreak)
+                behaviorRow(L("reminder.row.micro"), behavior: profile.microBreak)
+                behaviorRow(L("reminder.row.macro"), behavior: profile.macroBreak)
+                behaviorRow(L("reminder.row.mandatory"), behavior: profile.mandatoryBreak)
             }
 
             // Escalation strategy
@@ -52,7 +52,7 @@ struct ReminderModeSummaryView: View {
                 Image(systemName: "arrow.up.right")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text("Escalation: \(escalationLabel)")
+                Text(L("reminder.escalation_format", escalationLabel))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -86,9 +86,9 @@ struct ReminderModeSummaryView: View {
     private var escalationLabel: String {
         switch profile.escalationStrategy {
         case .direct:
-            return "Direct (no waiting)"
+            return L("reminder.escalation.direct")
         case .tiered(let t1, let t2):
-            return "Tiered (\(Int(t1 / 60))m → \(Int(t2 / 60))m)"
+            return L("reminder.escalation.tiered_format", Int(t1 / 60), Int(t2 / 60))
         }
     }
 

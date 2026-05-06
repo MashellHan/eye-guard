@@ -15,7 +15,7 @@ struct NextBreakSection: View {
             Image(systemName: "timer")
                 .foregroundStyle(AppColors.notchSecondaryText)
                 .font(.system(size: 14))
-            Text("Next Break")
+            Text(L("notch.next_break.title"))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(AppColors.notchSecondaryText)
             Spacer()

@@ -24,7 +24,7 @@ struct MandatoryShakeModifier: ViewModifier {
             .offset(x: shakeOffset)
             .overlay(alignment: .bottom) {
                 if showHint {
-                    Text("⚠️ 强制休息期间无法关闭")
+                    Text(L("shake.mandatory_warning"))
                         .font(useLargeFont ? .subheadline : .caption)
                         .foregroundStyle(.orange)
                         .padding(.horizontal, 12)

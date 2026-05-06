@@ -84,31 +84,36 @@ struct InsightGenerator: Sendable {
         if breaksScheduled > 0 {
             let rate = Double(breaksTaken) / Double(breaksScheduled)
             if rate < 0.5 {
-                return "🤖 Break compliance is low. Try taking the next one!"
+                return L("insight.menubar.need_more_breaks", healthScore)
             }
             if rate >= 0.9 {
-                return "🤖 Amazing break discipline! Your eyes thank you 👁️"
+                return L("insight.menubar.excellent", healthScore)
             }
         }
 
-        // Screen time milestones
+        // Screen time milestones — fall back to localized menubar lines.
         if screenHours > 6 {
-            return "🤖 \(String(format: "%.0f", screenHours))h screen time. Consider a longer break."
+            return L("insight.menubar.room_for_improvement", healthScore)
         }
 
         if screenHours > 4 {
-            return "🤖 \(String(format: "%.0f", screenHours))h so far. You're doing well!"
+            return L("insight.menubar.excellent", healthScore)
         }
 
-        // Default encouraging messages
-        let messages = [
-            "🤖 Remember: blink more often while reading!",
-            "🤖 Keep your monitor at arm's length 💪",
-            "🤖 Good posture helps your eyes too!",
-            "🤖 Stay hydrated — it helps your eyes!",
-            "🤖 Adjust screen brightness to match room light",
+        // Default encouraging messages — random pick of localized snippets.
+        let keys = [
+            "insight.menubar.excellent",
+            "insight.menubar.room_for_improvement",
+            "insight.afternoon",
+            "insight.evening",
         ]
-        return messages[Int.random(in: 0..<messages.count)]
+        let pick = keys[Int.random(in: 0..<keys.count)]
+        // Some keys take a score arg, some don't — guard with a contains check
+        // so we don't pass a stray %d into a plain template.
+        if pick.hasPrefix("insight.menubar.") {
+            return L(pick, healthScore)
+        }
+        return L(pick)
     }
 
     // MARK: - Menu Bar Summary Insight
@@ -125,17 +130,15 @@ struct InsightGenerator: Sendable {
         screenTime: TimeInterval,
         breakCompliance: Double
     ) -> String {
-        let hours = String(format: "%.1f", screenTime / 3600.0)
-
         if healthScore >= 80 {
-            return "🤖 Score \(healthScore) · \(hours)h screen · Great job!"
+            return L("insight.menubar.excellent", healthScore)
         } else if healthScore >= 50 {
             if breakCompliance < 0.6 {
-                return "🤖 Score \(healthScore) · Take more breaks for better health"
+                return L("insight.menubar.need_more_breaks", healthScore)
             }
-            return "🤖 Score \(healthScore) · \(hours)h screen · Room for improvement"
+            return L("insight.menubar.room_for_improvement", healthScore)
         } else {
-            return "🤖 Score \(healthScore) · Your eyes need rest. Take a break!"
+            return L("insight.menubar.eyes_need_rest", healthScore)
         }
     }
 
@@ -149,64 +152,20 @@ struct InsightGenerator: Sendable {
     /// - Returns: A comparison insight string.
     func generateComparisonInsight(today: DailyReport, yesterday: DailyReport?) -> String {
         guard let yesterday else {
-            return "First day of tracking! Building your baseline data."
+            return L("insight.compare.first_day")
         }
 
-        var comparisons: [String] = []
-
-        // Screen time comparison
-        let todayHours = today.totalScreenTime / 3600.0
-        let yesterdayHours = yesterday.totalScreenTime / 3600.0
-        let timeDiff = todayHours - yesterdayHours
-
-        if abs(timeDiff) > 0.5 {
-            if timeDiff > 0 {
-                comparisons.append(
-                    String(format: "Screen time is up %.1fh compared to yesterday.", timeDiff)
-                )
-            } else {
-                comparisons.append(
-                    String(format: "Screen time is down %.1fh from yesterday — nice!", abs(timeDiff))
-                )
-            }
-        }
-
-        // Score comparison
+        // Score-driven coarse comparison — full delta narrative now lives in
+        // the Markdown report (DailyReportGenerator), this short string is
+        // for inline UI like the menubar callout.
         let scoreDiff = today.healthScore.totalScore - yesterday.healthScore.totalScore
-        if abs(scoreDiff) > 5 {
-            if scoreDiff > 0 {
-                comparisons.append("Health score improved by \(scoreDiff) points!")
-            } else {
-                comparisons.append("Health score dropped \(abs(scoreDiff)) points. Let's improve tomorrow.")
-            }
+        if scoreDiff > 5 {
+            return L("insight.compare.improving")
         }
-
-        // Compliance comparison
-        let todayCompliance = today.totalBreaksScheduled > 0
-            ? Double(today.totalBreaksTaken) / Double(today.totalBreaksScheduled) * 100
-            : 100
-        let yesterdayCompliance = yesterday.totalBreaksScheduled > 0
-            ? Double(yesterday.totalBreaksTaken) / Double(yesterday.totalBreaksScheduled) * 100
-            : 100
-        let complianceDiff = todayCompliance - yesterdayCompliance
-
-        if abs(complianceDiff) > 10 {
-            if complianceDiff > 0 {
-                comparisons.append(
-                    String(format: "Break compliance improved by %.0f%%.", complianceDiff)
-                )
-            } else {
-                comparisons.append(
-                    String(format: "Break compliance dropped %.0f%% today.", abs(complianceDiff))
-                )
-            }
+        if scoreDiff < -5 {
+            return L("insight.compare.declining")
         }
-
-        if comparisons.isEmpty {
-            return "Today's performance is similar to yesterday. Consistency is key!"
-        }
-
-        return comparisons.joined(separator: " ")
+        return L("insight.compare.steady")
     }
 
     // MARK: - Hourly Pattern Analysis
@@ -246,24 +205,15 @@ struct InsightGenerator: Sendable {
     // MARK: - Private Helpers
 
     private func afternoonInsight(screenHours: Double, healthScore: Int) -> String {
-        if healthScore < 60 {
-            return "🤖 Afternoon slump alert! Take a walk to refresh your eyes."
-        }
-        return "🤖 Afternoon focus peak — remember your micro-breaks!"
+        L("insight.afternoon")
     }
 
     private func eveningInsight(screenHours: Double) -> String {
-        if screenHours > 8 {
-            return "🤖 \(String(format: "%.0f", screenHours))h today. Time to wind down 🌙"
-        }
-        return "🤖 Evening mode: reduce brightness, enable Night Shift"
+        L("insight.evening")
     }
 
     private func lowScoreInsight(healthScore: Int) -> String {
-        if healthScore < 30 {
-            return "🤖 Score \(healthScore) — please take a break now!"
-        }
-        return "🤖 Score \(healthScore). A few breaks will help a lot!"
+        L("insight.low_score", healthScore)
     }
 
     /// Generates fallback insights when LLM service fails.
