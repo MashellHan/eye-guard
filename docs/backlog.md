@@ -3,7 +3,7 @@
 > 合并 `docs/bugs.md` + 已知技术债。按优先级排，从上往下做。
 > 修的时候用 `/feature <描述>` 走完整流程。
 
-更新时间：2026-04-27（B12 已完成）
+更新时间：2026-04-27（I2 i18n 已完成）
 
 ---
 
@@ -36,6 +36,15 @@
 ---
 
 ## 已完成
+
+- **I2** EyeGuard 全量本地化（zh-Hans 默认 + en）（task `20260506-1118-i18n`，2026-04-27）
+  - 完成于 2026-04-27，commits `b3e1541` (catalog+infra) / `f5a3610` (view sweep) / `56087ee` (tests)，test report `.agent_workspace/tests/20260506-1118-i18n/report-iter2.md`
+  - 新增：`Resources/{en,zh-Hans}.lproj/Localizable.strings` (619 keys 1:1 parity)、`L()` helper (Bundle.module)、`LanguageManager` + Preferences Language picker（Follow System / 中文 / English，写 AppleLanguages 后弹 NSAlert 重启）、`I18nBootstrap.didInject` 在 EyeGuardApp.init 之前 fire（必须早于 SwiftUI scene 解析任何本地化字符串）
+  - 业务层修：HealthScoreCalculator 4 个 explanation funcs / DailyReportGenerator 全段 markdown / InsightGenerator 所有分支 case / Mascot bubble (MascotStateSync + MascotWindowController) / NightModeManager（locale-aware tuple selection）/ ColorAnalyzer (displayName + suggestion table 28 keys) / EyeHealthTip + EyeExercise 用 bilingual data tuples
+  - View 层 sweep ~30 文件：menubar / notch panel / break overlay (Tier 1-3) / dashboard / report window / preferences / a11y labels — grep `Text("[A-Za-z\u4e00-\u9fff]+")` view 层 = 0
+  - build-app.sh 加资源 bundle 拷贝 + zh-hans→zh-Hans 重命名（SPM 把 lproj 文件夹小写化）+ PlistBuddy 写 CFBundleLocalizations / CFBundleAllowMixedLocalizations / CFBundleDevelopmentRegion=zh-Hans + 失败 smoke check
+  - 4 轮 dev / 2 轮 reviewer (r2 CHANGES_REQUESTED 4 critical → r3 PASS) / 2 轮 tester (iter1 FAIL 3 critical 跑 build/Bundle.module 不解析 zh → iter2 PASS)
+  - tester PASS (249/249 unit, build clean, 0 critical 0 warning, perf 内：launch < thresholds, RSS / CPU 不退化)；reviewer 4 累计无 critical
 
 - **B12** Notch 展开/收起动画两阶段化（参照灵动岛）（task `20260427-1646-notch-island-animation`，2026-04-27）
   - 完成于 2026-04-27，commit `9882527`，test report `.agent_workspace/tests/20260427-1646-notch-island-animation/report.md`
