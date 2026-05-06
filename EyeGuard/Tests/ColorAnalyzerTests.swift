@@ -11,7 +11,7 @@ struct ColorAnalyzerTests {
     @Test("All color families have display names")
     func colorFamiliesHaveDisplayNames() {
         for family in ColorAnalyzer.ColorFamily.allCases {
-            #expect(!family.displayNameZH.isEmpty)
+            #expect(!family.displayName.isEmpty)
         }
     }
 
@@ -56,21 +56,23 @@ struct ColorAnalyzerTests {
         #expect(ColorAnalyzer.ColorFamily.yellow.complementary == .purple)
     }
 
-    @Test("Suggestions dictionary has entries for all color families")
+    @Test("Suggestion-count map has entries for all color families")
     func suggestionsHaveAllFamilies() {
         for family in ColorAnalyzer.ColorFamily.allCases {
-            let suggestions = ColorAnalyzer.suggestions[family]
-            #expect(suggestions != nil, "Missing suggestions for \(family.rawValue)")
-            #expect(suggestions!.count >= 2, "Too few suggestions for \(family.rawValue)")
+            let count = ColorAnalyzer.suggestionCounts[family]
+            #expect(count != nil, "Missing suggestion count for \(family.rawValue)")
+            #expect((count ?? 0) >= 2, "Too few suggestions for \(family.rawValue)")
         }
     }
 
-    @Test("All suggestion messages have non-empty content")
+    @Test("All localized suggestion variants resolve to non-empty strings")
     func allSuggestionMessagesValid() {
-        for (_, suggestions) in ColorAnalyzer.suggestions {
-            for suggestion in suggestions {
-                #expect(!suggestion.message.isEmpty)
-                #expect(!suggestion.emoji.isEmpty)
+        for (family, count) in ColorAnalyzer.suggestionCounts {
+            for index in 0..<count {
+                let line = L("color.suggestion.\(family.rawValue).\(index)")
+                #expect(!line.isEmpty)
+                // Resolved string should differ from the raw key (catalog hit).
+                #expect(line != "color.suggestion.\(family.rawValue).\(index)")
             }
         }
     }
@@ -106,8 +108,9 @@ struct ColorAnalyzerTests {
     func currentSuggestionValid() {
         let analyzer = ColorAnalyzer.shared
         let suggestion = analyzer.currentSuggestion()
+        // Localized line carries the full "<emoji> <message>" — emoji
+        // intentionally empty after i18n rework (lives inside the line).
         #expect(!suggestion.message.isEmpty)
-        #expect(!suggestion.emoji.isEmpty)
     }
 
     @Test("Most frequent recent color returns neutral when history is empty")

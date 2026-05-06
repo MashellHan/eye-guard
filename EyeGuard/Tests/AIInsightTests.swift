@@ -117,7 +117,8 @@ struct InsightGeneratorTests {
         )
         #expect(insight.contains("🤖"))
         #expect(insight.contains("90"))
-        #expect(insight.contains("Great"))
+        // Catalog uses "Excellent" wording; older test asserted "Great".
+        #expect(insight.localizedCaseInsensitiveContains("excellent"))
     }
 
     @Test("Generates menu bar insight for low score")
