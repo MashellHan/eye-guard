@@ -60,14 +60,14 @@ final class ModeManager {
     /// Coordinator wires this to activate/deactivate NotchModule / Apu.
     var onModeChanged: (@MainActor (AppMode) -> Void)?
 
-    /// Initialize from UserDefaults (default .apu for backward compat).
-    /// Allows dependency injection for tests.
+    /// Initialize from UserDefaults (default .notch — Notch island is
+    /// now the primary surface). Allows dependency injection for tests.
     init(defaults: UserDefaults = .standard) {
         if let raw = defaults.string(forKey: Self.defaultsKey),
            let mode = AppMode(rawValue: raw) {
             self.currentMode = mode
         } else {
-            self.currentMode = .apu
+            self.currentMode = .notch
         }
     }
 
