@@ -37,7 +37,7 @@ EyeGuard ships with **two mutually-exclusive display surfaces**. Pick the one th
 ### 阿普精灵 (Apu mascot, default)
 The mint-green creature that lives in the corner of your screen, reacts to your break cadence, and floats a speech bubble with health tips. Best when you want a warm, always-visible companion.
 
-### 灵动岛 (Dynamic Notch / Island-merge, v4.0)
+### 灵动岛 (Dynamic Notch)
 Inspired by [MioIsland](https://github.com/MioMioOS/MioIsland), the Notch mode reuses the MacBook's camera-housing area as a glanceable status surface.
 
 - **Collapsed**: a color-coded status dot (green → yellow → red as continuous-use time crosses 10 / 15 / 20 min) next to the `MM:SS` timer.
