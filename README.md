@@ -1,5 +1,7 @@
 # EyeGuard
 
+English | [简体中文](./README.zh-CN.md)
+
 > **Protect your eyes — backed by medical guidelines, not vibes.**
 
 EyeGuard is a macOS menu-bar companion that translates published ophthalmology and occupational-health research into a smart break schedule. Every interval, every notification tier, and every exercise routine in this app is anchored to a citable source — the **AAO 20-20-20 rule** (Jeffrey Anshel), **OSHA Computer Workstation Guidelines**, the **EU Screen Equipment Directive 90/270/EEC**, and **NIOSH** eye-strain prevention guidance.
